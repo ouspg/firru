@@ -269,3 +269,21 @@ class TestHostIdentity:
                              self._policy(tmp_path / "H1.yml", "h1")], defs)
         assert zones["NET_DMZ"]["hosts"] == {"H1"}
         assert "no addresses for 'siem-server'" in capsys.readouterr().err
+
+
+def test_intrazone_ports_mixing_tokens_and_numbers_merge(defs):
+    """A hand-edited host policy can name one intra-zone port by service token
+    and another by number; the explicit denies sorted the two together and
+    raised TypeError (found by test_merge_zones_properties)."""
+    z = zone_networks("NET_DMZ", defs)
+    terms = [{"name": "a", "protocol": "tcp", "destination-port": 8080,
+              "source-address": "H2", "action": "accept"},
+             {"name": "b", "protocol": "tcp", "destination-port": "SSH",
+              "source-address": "H2", "action": "accept"}]
+    ingress, intrazone, egress = collect_terms("H1", "NET_DMZ", z, _filters(terms, []), defs)
+    assert len(intrazone) == 2
+    doc = emit_zone_yaml("NET_DMZ", {"ingress": ingress, "intrazone": intrazone,
+                                     "egress": egress, "hosts": {"H1"}},
+                         terminal="drop", defs=defs)
+    denies = [t for t in doc["filters"][0]["terms"] if t["name"].startswith("deny-ext")]
+    assert {t["destination-port"] for t in denies} == {8080, "SSH"}
