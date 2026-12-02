@@ -159,7 +159,8 @@ def is_placeholder_egress(terms):
 def term_key(term):
     port = term.get("destination-port")
     if isinstance(port, list):
-        port = tuple(sorted(port))
+        # A hand-edited list can mix service tokens and bare numbers.
+        port = tuple(sorted(port, key=str))
     return (
         term.get("protocol"),
         port,
@@ -503,7 +504,10 @@ def build_explicit_denies(intrazone_terms):
         names.setdefault(key, term.get("name", ""))
 
     denies = []
-    for (proto, port), hosts in sorted(groups.items()):
+    # Ports are service tokens or, hand-edited, bare numbers: sort as text so
+    # a zone holding both does not compare str with int.
+    for (proto, port), hosts in sorted(groups.items(),
+                                       key=lambda kv: (str(kv[0][0]), str(kv[0][1]))):
         sorted_hosts = sorted(hosts)
         dst = (" ".join(normalize_token(h) for h in sorted_hosts)
                if len(sorted_hosts) > 1

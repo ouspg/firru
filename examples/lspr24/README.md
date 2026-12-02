@@ -22,6 +22,9 @@ What it shows:
 - **Synthesis on real loot.** 59 hosts, 1,000 sockets, each policy term named by
   a definition with a source, and every port nothing names noted rather than
   opened.
+- **The zone merge, verified.** Every zone policy admits, from outside the
+  zone, exactly what its host policies do: checked exhaustively in IPv4 and
+  IPv6, and by Batfish in IPv4.
 - **Block-early.** Source tightening denies none of the red team's admitted
   traffic; removing never-used services denies 10.9% of it. Everything else
   came in from outside over the public services, which no ingress rule can
@@ -317,6 +320,16 @@ hosts, which are all outside; once the red team works from a compromised
 internal host, that host's traffic is labelled clean. Lateral movement inside
 the zones is therefore in the clean column, not the attacker one, and this
 counterfactual cannot score it.
+
+### The zone merge, verified
+
+`make verify-merge` checks every zone policy in `zones/` against each of its
+host policies: for traffic from outside the zone, the zone admits exactly
+what the host does. It is exhaustive, IPv4 and IPv6, and Batfish confirms the
+IPv4 half (`make verify-merge-batfish`). All 225 (zone, host) pairs across the
+four variants are equivalent; [`verify/README.md`](verify/README.md) has the
+method, the cross-check on mutated policies, and the results in
+[`reports/verify/`](reports/verify/).
 
 ## Assumptions, and why each holds
 

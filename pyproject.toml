@@ -28,7 +28,7 @@ Baselines = "https://github.com/ouspg/firru-os-baselines"
 # jsonschema validates flow records against docs/flow-record.schema.json;
 # tests/test_flow_record.py checks the same records without it too, so a
 # venv lacking it still exercises the contract.
-test = ["pytest", "pyarrow", "duckdb>=1.1", "jsonschema"]
+test = ["pytest", "pyarrow", "duckdb>=1.1", "jsonschema", "hypothesis"]
 # the parquet flow store: zeek-to-flows --out-parquet, and reading a store
 # anywhere flows are read
 parquet = ["duckdb>=1.1", "pyarrow"]

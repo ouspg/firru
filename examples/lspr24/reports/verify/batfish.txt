@@ -1,0 +1,4 @@
+r1-synthesized {'equal': 57}
+r2-tightened {'equal': 57}
+r3-apparent {'equal': 54}
+r4-block-early {'equal': 57}

@@ -1,0 +1,3 @@
+IPv4 verdicts agree on 200 of 200 mutants
+exact, IPv4: {'completeness': 91, 'equal': 50, 'soundness': 59}
+exact, IPv6: {'completeness': 74, 'equal': 53, 'no-addresses': 11, 'soundness': 62}
