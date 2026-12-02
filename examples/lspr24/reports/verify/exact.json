@@ -1,0 +1,4484 @@
+[
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 484
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 352
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 935
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 869
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 632
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 957
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 696
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 891
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 648
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 308
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 224
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 308
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 224
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 882
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 588
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 441
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 392
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 748
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 544
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 748
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 544
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 748
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 544
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 682
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 496
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 770
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 560
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 770
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 560
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 770
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 560
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 682
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 496
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 704
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 512
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 704
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 512
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 704
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 512
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 704
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 512
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 704
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 512
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 583
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 424
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 860
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 405
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 450
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 405
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 450
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 154
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 112
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 176
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 128
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp01_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 66
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp01_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp02_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 66
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp02_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp03_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 66
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp03_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 484
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 352
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 935
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 869
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 632
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 957
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 696
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 891
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 648
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 308
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 224
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 308
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 224
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1862
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 2058
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 931
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1372
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1156
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1360
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1156
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1360
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1156
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1360
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1054
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1240
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1190
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1400
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1190
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1400
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1190
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1400
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1054
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1240
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1088
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1280
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1088
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1280
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1088
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1280
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1088
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1280
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1088
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1280
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 742
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 848
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 860
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 405
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 450
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 405
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 450
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 387
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 430
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 154
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 112
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 176
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 128
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp01_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 78
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp01_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp02_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 78
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp02_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp03_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 78
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp03_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 80
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 128
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 80
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 128
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 150
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 180
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 75
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 90
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 144
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 440
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 220
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 50
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 80
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 50
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 80
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 110
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_15",
+  "host": "c4i-ads_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 80
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 264
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "mail_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 192
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 264
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "ticketdesk_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 192
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 286
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "ws1-baf01_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 264
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 192
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 132
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 96
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 132
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_17",
+  "host": "gas-hmi_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 96
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "inventory_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 1026
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-control-plane_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 1134
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker01_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker02_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker03_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "k8s-worker04_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "maintenance_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "news_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "owncloud_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 513
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_5",
+  "host": "salt-master_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 756
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "adcs-beg_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "dc1_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "dc2_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "lemonldapng_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 714
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws1-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 840
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 714
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws1-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 840
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 714
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws2-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 840
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws2-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg01_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg02_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg03_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg04_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 680
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "beg_int_12",
+  "host": "ws3-beg05_int_beg_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 800
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc01_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc02_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc03_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc04_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc05_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc06_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc07_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc08_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "hq-gsc09_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 140
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_20",
+  "host": "mcs_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 160
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "alert-system_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "entry_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 240
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "imagery_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "keycloak_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "lims_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "nextcloud_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "ns1_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "ns2_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "visitor_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "whistleblowhub_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "www_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 108
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_5",
+  "host": "xroad-securityserver_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 120
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 66
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_int",
+  "host": "cctv-ai-monitor_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 48
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 66
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_int",
+  "host": "ws6-m365_int_bgp_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 48
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp01_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 78
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp01_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp02_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 78
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp02_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp03_sac_bgp_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 78
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "bgp_sac_8",
+  "host": "fiveg-ue-bgp03_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ }
+]

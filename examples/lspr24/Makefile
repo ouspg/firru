@@ -9,6 +9,11 @@
 #   make hourly         d2 an hour at a time, for the hosts in reports/hourly/
 #   make check-live     the night-trained policies against d2's first hour, for
 #                       the same hosts, into reports/check/
+#   make verify-merge   every zone policy against its host policies, IPv4 and
+#                       IPv6, exhaustively, into reports/verify/ (no download)
+#   make verify-merge-batfish  the same in IPv4 with Batfish (needs its container
+#                       on localhost and pybatfish, see verify/README.md)
+#   make verify-merge-mutants  both checkers on mutated policies: do they agree?
 #
 # Committed, because regenerating them needs the 7 GB download and the point
 # is that a reader who has not downloaded anything can inspect the output:
@@ -26,7 +31,7 @@ LOOT     ?= loot-assumed
 # The window tightening learns from, one of firru.toml's.
 LEARN  ?= night
 
-.PHONY: help all clean fetch verify-inputs defs stock-defs services identity assumptions flows tighten block-early enforced enforced-diff merged loot-ossec policies ladder listening-split hourly
+.PHONY: help all clean fetch verify-inputs defs stock-defs services identity assumptions flows tighten block-early enforced enforced-diff merged loot-ossec policies ladder listening-split hourly verify-merge verify-merge-batfish verify-merge-mutants
 
 # A bare `make` prints the targets above. It used to run the first target,
 # `defs`, which rewrites committed definitions and leaves the rest stale.
@@ -213,3 +218,27 @@ clean:
 	rm -rf $(MEASURED)/ $(LOOT)/ policies/ zones/ data/flows/ loot-synth/
 	rm -f def/networks.yml def/host_metadata.json def/services-observed.yml \
 	    $(addprefix def/,$(STOCK_DEFS))
+
+# Zone-merge verification (verify/README.md). Reads only the committed
+# policies/ and zones/, so it needs neither dataset file.
+VERIFY_TMP ?= /tmp/lspr24-verify
+PYBATFISH  ?= python3
+MUTANTS    ?= 200
+SEED       ?= 2
+verify-merge:
+	mkdir -p reports/verify
+	python3 verify/exact.py . reports/verify/exact.json | tee reports/verify/exact.txt
+
+verify-merge-batfish:
+	mkdir -p reports/verify
+	python3 verify/render.py . $(VERIFY_TMP)/real
+	$(PYBATFISH) verify/check.py $(VERIFY_TMP)/real | tee reports/verify/batfish.txt
+
+verify-merge-mutants:
+	mkdir -p reports/verify
+	rm -rf $(VERIFY_TMP)/mtree $(VERIFY_TMP)/mut
+	python3 verify/mutate.py . $(VERIFY_TMP)/mtree $(MUTANTS) $(SEED)
+	python3 verify/render.py $(VERIFY_TMP)/mtree $(VERIFY_TMP)/mut
+	python3 verify/exact.py $(VERIFY_TMP)/mtree $(VERIFY_TMP)/mut/exact.json > /dev/null
+	$(PYBATFISH) verify/check.py $(VERIFY_TMP)/mut > /dev/null
+	python3 verify/agree.py $(VERIFY_TMP)/mtree $(VERIFY_TMP)/mut | tee reports/verify/mutants.txt

@@ -1,0 +1,10 @@
+IPv4 r1-synthesized {'equal': 57}
+IPv4 r2-tightened {'equal': 57}
+IPv4 r3-apparent {'equal': 54}
+IPv4 r4-block-early {'equal': 57}
+IPv6 r1-synthesized {'equal': 54, 'no-addresses': 3}
+IPv6 r2-tightened {'equal': 54, 'no-addresses': 3}
+IPv6 r3-apparent {'equal': 54}
+IPv6 r4-block-early {'equal': 54, 'no-addresses': 3}
+windows hosts where first-match and block precedence disagree: none
+450 checks, 202,954 points evaluated, max 2,058 per check
