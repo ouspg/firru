@@ -275,3 +275,99 @@ class TestPortRuns:
             flat = " ".join(r["bpf"].split())
             assert subprocess.run(["tcpdump", "-d", "-y", "EN10MB", flat],
                                   capture_output=True).returncode == 0, flat[:120]
+
+
+def _write_pcap(path, frames):
+    """Minimal Ethernet pcap from raw frames."""
+    import struct
+    with open(path, "wb") as f:
+        f.write(struct.pack("<IHHiIII", 0xa1b2c3d4, 2, 4, 0, 0, 65535, 1))
+        for i, fr in enumerate(frames):
+            f.write(struct.pack("<IIII", i, 0, len(fr), len(fr)))
+            f.write(fr)
+
+
+def _v6_frame(src, dst, next_header, payload):
+    import ipaddress
+    import struct
+    eth = b"\x00\x11\x22\x33\x44\x55" + b"\x66\x77\x88\x99\xaa\xbb" + b"\x86\xdd"
+    ip6 = struct.pack("!IHBB", 6 << 28, len(payload), next_header, 64)
+    ip6 += ipaddress.IPv6Address(src).packed + ipaddress.IPv6Address(dst).packed
+    return eth + ip6 + payload
+
+
+@pytest.mark.skipif(shutil.which("tcpdump") is None, reason="tcpdump not available")
+class TestV6FlagsNeedTcp:
+    """ip6[53] is a byte offset, not a TCP field: without a next-header check
+    an ICMPv6 or UDP packet whose 14th payload byte carries the SYN and ACK
+    bits matches the catch-all. Only the TCP packet may match."""
+
+    def test_only_the_tcp_packet_matches(self, tmp_path):
+        import struct
+        from firru.cli.aerleon_to_bpf import bpf_uncovered
+        host, peer = "2001:db8::7", "2001:db8:5::1"
+        tcp = struct.pack("!HHIIBBHHH", 8080, 40000, 1, 1, 5 << 4, 0x12, 1024, 0, 0)
+        icmp = bytes(13) + b"\x12" + bytes(6)  # byte 13 of the payload = 0x12
+        pcap = tmp_path / "t.pcap"
+        _write_pcap(pcap, [_v6_frame(host, peer, 6, tcp),
+                           _v6_frame(host, peer, 58, icmp)])
+        expr = " ".join(bpf_uncovered([host], [22], []).split())
+        out = subprocess.run(["tcpdump", "-nn", "-r", str(pcap), expr],
+                             capture_output=True, text=True)
+        assert out.returncode == 0, out.stderr
+        lines = out.stdout.strip().splitlines()
+        assert len(lines) == 1 and "Flags [S.]" in lines[0]
+
+
+class TestCombinedWithNothingToEmit:
+    """--combined goes straight into a tcpdump command line, where a comment
+    line is a syntax error and an empty string matches every packet."""
+
+    def test_exits_non_zero_with_nothing_on_stdout(self, tmp_path, defs, capsys, monkeypatch):
+        import sys
+        from firru.cli import aerleon_to_bpf
+        pol = tmp_path / "p.yml"
+        pol.write_text("metadata: {host: NOWHERE}\nfilters: []\n")
+        monkeypatch.setattr(sys, "argv", ["aerleon-to-bpf", "--policy", str(pol),
+                                          "--defs", str(tmp_path / "def"), "--combined"])
+        with pytest.raises(SystemExit) as e:
+            aerleon_to_bpf.main()
+        assert e.value.code == 1
+        assert capsys.readouterr().out == ""
+
+
+class TestSiblingsShareAnAddress:
+    """A host and its namespaces can share an address under separate
+    policies. Alone, each policy's catch-all calls the others' ports
+    uncovered and fires on traffic a sibling admits."""
+
+    def _dir(self, tmp_path):
+        import yaml
+        d = tmp_path / "pol"
+        d.mkdir()
+        mk = lambda name, svc: {"metadata": {"host": "H1"}, "filters": [
+            {"header": {"targets": {"nftables": "mixed input DROP"}},
+             "terms": [{"name": f"allow-tcp-{svc}", "protocol": "tcp",
+                        "destination-port": svc, "action": "accept"}]}]}
+        (d / "h1.yml").write_text(yaml.safe_dump(mk("h1", "SSH")))
+        (d / "h1-ns.yml").write_text(yaml.safe_dump(mk("h1-ns", "HTTPS")))
+        return d
+
+    def test_the_catch_all_covers_a_siblings_port(self, tmp_path, defs):
+        import yaml
+        from firru.cli.aerleon_to_bpf import sibling_coverage
+        d = self._dir(tmp_path)
+        ips = get_host_ips("H1", defs)
+        pol = yaml.safe_load((d / "h1.yml").read_text())
+        alone = generate_filters(pol, defs, ips)[-1]
+        assert 443 not in alone["covered_tcp"]
+        tcp, udp, names = sibling_coverage(d / "h1.yml", d, defs, ips)
+        assert names == ["h1-ns"] and 443 in tcp
+        both = generate_filters(pol, defs, ips, extra_covered=(tcp, udp))[-1]
+        assert {22, 443} <= both["covered_tcp"]
+
+    def test_a_policy_on_another_address_adds_nothing(self, tmp_path, defs):
+        from firru.cli.aerleon_to_bpf import sibling_coverage
+        d = self._dir(tmp_path)
+        tcp, udp, names = sibling_coverage(d / "h1.yml", d, defs, get_host_ips("HD", defs))
+        assert names == [] and not tcp
