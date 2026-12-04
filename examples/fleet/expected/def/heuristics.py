@@ -53,7 +53,12 @@ LINK_LOCAL_TOKENS = {
 # can change at each start. The policy header names them, and this hook may
 # give an owner a rule. A term with no port is only as narrow as its owner
 # match, and only Windows targets can match a program (with an Aerleon that
-# knows windows-rpc and windows-program, the PowerShell target). Elsewhere
+# knows windows-rpc and windows-program, the PowerShell target). On Windows,
+# pin what can be pinned (AD replication and Netlogon take fixed ports from
+# the registry, KB224196), narrow the RPC range on the host (netsh int ipv4
+# set dynamicport) and name it in site.yml as WINDOWS-RPC-DYNAMIC-<lo>-<hi>,
+# and still match with windows-rpc, which admits only the ports the endpoint
+# mapper handed out; a centralized firewall can only use the range. Elsewhere
 # give the rule a port range instead: the whole dynamic range, from trusted
 # hosts only (NFSv3's mountd, statd and lockd, say, with a range token from
 # site.yml as "options": {"destination-port": ["LINUX-DYNAMIC"]}). Better
