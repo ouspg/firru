@@ -51,11 +51,14 @@ LINK_LOCAL_TOKENS = {
 
 # Listeners in the host's dynamic port range get no per-port term: their port
 # can change at each start. The policy header names them, and this hook may
-# give an owner a rule, matched by program rather than port. A term with no
-# port is only as narrow as its owner match, and only Windows targets can
-# match a program (with an Aerleon that knows windows-rpc and windows-program,
-# the PowerShell target), so give rules there alone. Elsewhere, pin the
-# service's port in its own configuration and name that port instead.
+# give an owner a rule. A term with no port is only as narrow as its owner
+# match, and only Windows targets can match a program (with an Aerleon that
+# knows windows-rpc and windows-program, the PowerShell target). Elsewhere
+# give the rule a port range instead: the whole dynamic range, from trusted
+# hosts only (NFSv3's mountd, statd and lockd, say, with a range token from
+# site.yml as "options": {"destination-port": ["LINUX-DYNAMIC"]}). Better
+# still, pin the port in the service's configuration and name it, or drop
+# the dynamic part altogether (NFSv4 needs only 2049).
 # owner is {"program", "name", "services"}; None emits nothing.
 # def dynamic_rules(host, protocol, owner, listeners, metadata):
 #     if protocol == "tcp" and "NTDS" in owner["services"]:   # a DC's RPC
