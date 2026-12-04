@@ -437,14 +437,14 @@ class TestLootSide:
     """`firru diff pol.yml loot.json` synthesizes the loot in memory with the
     current code and diffs the result — observed × intended without writing."""
 
-    def _loot(self, tmp_path, ports, hostname="h1", unknown_port=None):
+    def _loot(self, tmp_path, ports, hostname="h1", unknown_port=None, unknown_proto="tcp"):
         import json
         entries = [{"protocol": "tcp", "port": p, "bind_address": "0.0.0.0/0",
                     "process": {"name": "svc", "cmdline": "", "exe": "",
                                 "services": [], "user": None, "pid": "1"},
                     "flags": ["world-listen"]} for p in ports]
         if unknown_port:
-            entries.append({"protocol": "tcp", "port": unknown_port,
+            entries.append({"protocol": unknown_proto, "port": unknown_port,
                             "bind_address": "0.0.0.0/0",
                             "process": {"name": "mystery", "cmdline": "", "exe": "",
                                         "services": [], "user": None, "pid": "2"},
@@ -485,16 +485,28 @@ class TestLootSide:
         assert "undefined (1)" in out and "4242" in out and "mystery" in out
 
     def test_a_dynamic_range_listener_is_left_out_as_synthesis_does_and_said(self, tmp_path, capsys):
-        # 42424 is in Linux's ephemeral range: synthesis gives it no term, so
-        # neither does the diff, and the diff says it left one out.
+        # udp/42424 is in Linux's ephemeral range, usually a client socket: synthesis
+        # gives it no term, so neither does the diff, which says it left one out.
+        defs = _defs(tmp_path)
+        pol = _write(tmp_path, "pol.yml", _pol([_t("allow-tcp-SSH", "SSH"), DROP]))
+        loot = self._loot(tmp_path, [22], unknown_port=42424, unknown_proto="udp")
+        cmd_diff(argparse.Namespace(old=pol, new=loot, defs=defs,
+                                    output="human", direction="in"))
+        out = capsys.readouterr().out
+        assert "undefined" not in out and "added" not in out
+        assert "dynamic range: 1 listener(s)" in out
+
+    def test_a_tcp_listener_in_the_dynamic_range_is_asked_about(self, tmp_path, capsys):
+        # tcp/42424 listens, so it is a service: no term until someone says
+        # whether its port is fixed, and the diff lists it to be named.
         defs = _defs(tmp_path)
         pol = _write(tmp_path, "pol.yml", _pol([_t("allow-tcp-SSH", "SSH"), DROP]))
         loot = self._loot(tmp_path, [22], unknown_port=42424)
         cmd_diff(argparse.Namespace(old=pol, new=loot, defs=defs,
                                     output="human", direction="in"))
         out = capsys.readouterr().out
-        assert "undefined" not in out and "added" not in out
-        assert "dynamic range: 1 listener(s)" in out
+        assert "added" not in out
+        assert "TCP_42424 42424/tcp  # undefined, dynamic range: only if the port is fixed" in out
 
     def test_reviewed_sources_are_kept_not_widened(self, tmp_path, capsys):
         # The review narrowed SSH; synthesis from loot says ANY. Loot carries

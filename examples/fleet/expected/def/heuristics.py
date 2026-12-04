@@ -48,3 +48,26 @@ LINK_LOCAL_TOKENS = {
 #         return [{"action": "accept", "source": [f"{zone.upper()}_APP_SERVERS"]},
 #                 {"action": "accept", "source": None, "logging": True, "suffix": "rest"}]
 #     return suggested
+
+# Listeners in the host's dynamic port range get no per-port term: their port
+# can change at each start. The policy header names them, and this hook may
+# give an owner a rule. A term with no port is only as narrow as its owner
+# match, and only Windows targets can match a program (with an Aerleon that
+# knows windows-rpc and windows-program, the PowerShell target). On Windows,
+# pin what can be pinned (AD replication and Netlogon take fixed ports from
+# the registry, KB224196), narrow the RPC range on the host (netsh int ipv4
+# set dynamicport) and name it in site.yml as WINDOWS-RPC-DYNAMIC-<lo>-<hi>,
+# and still match with windows-rpc, which admits only the ports the endpoint
+# mapper handed out; a centralized firewall can only use the range. Elsewhere
+# give the rule a port range instead: the whole dynamic range, from trusted
+# hosts only (NFSv3's mountd, statd and lockd, say, with a range token from
+# site.yml as "options": {"destination-port": ["LINUX-DYNAMIC"]}). Better
+# still, pin the port in the service's configuration and name it, or drop
+# the dynamic part altogether (NFSv4 needs only 2049).
+# owner is {"program", "name", "services"}; None emits nothing.
+# def dynamic_rules(host, protocol, owner, listeners, metadata):
+#     if protocol == "tcp" and "NTDS" in owner["services"]:   # a DC's RPC
+#         return {"action": "accept", "source": ["DOMAIN_MEMBERS"],
+#                 "options": {"windows-rpc": "dynamic",
+#                             "windows-program": owner["program"]}}
+#     return None

@@ -40,3 +40,21 @@ def test_the_hosts_own_range_wins_per_protocol(defs):
     exch = {"tcp": [6005, 64325], "udp": [49152, 64325]}
     got = ports(defs, "windows", [("tcp", 23456), ("udp", 23456), ("tcp", 65000)], exch)
     assert got == {("udp", 23456), ("tcp", 65000)}
+
+
+def test_what_the_range_left_out_is_named_in_the_policy(defs):
+    # Nothing in the dynamic range vanishes: a Windows RPC endpoint and a UDP
+    # client get no term, but the policy says which listeners those were.
+    import io
+    from firru.cli.synth import synth_host, yaml_handler
+    doc = {"metadata": {"hostname": "w", "os": "windows"}, "listen_ports": [
+        {"protocol": "tcp", "port": 49670, "bind_address": "0.0.0.0/0",
+         "process": {"name": "lsass.exe"}},
+        {"protocol": "udp", "port": 50001, "bind_address": "0.0.0.0/0",
+         "process": {"name": "svchost.exe"}}]}
+    _, pol, unknown = synth_host(doc, defs)
+    buf = io.StringIO()
+    yaml_handler.dump(pol, buf)
+    assert ("dynamic range, no term: tcp 49670 (lsass.exe); udp 50001 (svchost.exe)"
+            in buf.getvalue())
+    assert not unknown                    # an RPC endpoint is not asked about
