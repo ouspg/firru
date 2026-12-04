@@ -23,6 +23,7 @@ filters:
         source-address:
           - MDNS_SOURCES_V4
           - MDNS_SOURCES_V6
+      # [auto] dynamic range, no term: udp 33356, 56068 (avahi-daemon)
       - name: drop-ANY
         action: deny
         counter: drop-ANY
