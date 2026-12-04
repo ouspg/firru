@@ -169,6 +169,7 @@ filters:
         source-address:
           - LLMNR_SOURCES_V4
           - LLMNR_SOURCES_V6
+      # [auto] dynamic range, no term: tcp 64088 (dfsrs); tcp 49696 (dns); tcp 49664, 49668, 49674 (lsass); tcp 49678 (services); tcp 49675 (spoolsv); tcp 49666, 49667 (svchost); tcp 49665 (wininit); udp 49152, 49153, 49154, 49155, 49156, 49157 +4996 more (dns); udp 59142 (svchost)
       - name: drop-ANY
         action: deny
         platform-exclude:
