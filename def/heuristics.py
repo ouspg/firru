@@ -48,3 +48,18 @@ LINK_LOCAL_TOKENS = {
 #         return [{"action": "accept", "source": [f"{zone.upper()}_APP_SERVERS"]},
 #                 {"action": "accept", "source": None, "logging": True, "suffix": "rest"}]
 #     return suggested
+
+# Listeners in the host's dynamic port range get no per-port term: their port
+# can change at each start. The policy header names them, and this hook may
+# give an owner a rule, matched by program rather than port. A term with no
+# port is only as narrow as its owner match, and only Windows targets can
+# match a program (with an Aerleon that knows windows-rpc and windows-program,
+# the PowerShell target), so give rules there alone. Elsewhere, pin the
+# service's port in its own configuration and name that port instead.
+# owner is {"program", "name", "services"}; None emits nothing.
+# def dynamic_rules(host, protocol, owner, listeners, metadata):
+#     if protocol == "tcp" and "NTDS" in owner["services"]:   # a DC's RPC
+#         return {"action": "accept", "source": ["DOMAIN_MEMBERS"],
+#                 "options": {"windows-rpc": "dynamic",
+#                             "windows-program": owner["program"]}}
+#     return None
