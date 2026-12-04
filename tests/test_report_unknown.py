@@ -35,11 +35,12 @@ def _write(tmp_path, name, doc):
     return p
 
 
-def test_unknown_leaves_out_what_synthesis_drops(tmp_path, defs):
+def test_unknown_lists_what_synthesis_asks_about(tmp_path, defs):
     linux = _write(tmp_path, "lin", {
         "metadata": {"hostname": "lin", "os": "linux"},
         "listen_ports": [_listen("tcp", 22), _listen("tcp", 8443),
-                         _listen("tcp", 41234)]})             # ephemeral client bind
+                         _listen("tcp", 41234),               # dynamic range: asked about
+                         _listen("udp", 41235)]})             # dynamic range: usually a client
     win = _write(tmp_path, "win", {
         "metadata": {"hostname": "win"},                          # os from host metadata
         "listen_ports": [
@@ -47,7 +48,10 @@ def test_unknown_leaves_out_what_synthesis_drops(tmp_path, defs):
     meta = {"win": {"os": "windows"}}
     known, unknown = build_service_surface([linux, win], defs, meta)
     assert set(known) == {"SSH"}
-    assert set(unknown) == {("tcp", 8443)}
+    # Windows lsass is an RPC endpoint and the UDP socket usually a client: noted,
+    # not asked about. The Linux TCP listener is a service of unknown port.
+    assert set(unknown) == {("tcp", 8443), ("tcp", 41234)}
+    assert unknown[("tcp", 41234)].get("dynamic") and not unknown[("tcp", 8443)].get("dynamic")
 
 
 def test_report_and_synthesis_agree_on_unknown(tmp_path, defs):

@@ -577,6 +577,8 @@ def _merge_unknown(*unknowns):
             slot = merged.setdefault(key, {"procs": Counter(), "hosts": set()})
             slot["procs"].update(info.get("procs") or {})
             slot["hosts"].update(info.get("hosts") or ())
+            if info.get("dynamic"):
+                slot["dynamic"] = True
     return merged
 
 
@@ -596,7 +598,9 @@ def _report_undefined(undefined, defs_dir, sh=False):
         procs = ", ".join(f"{n}×{c}" for n, c in info["procs"].most_common(3)) or "?"
         line = (f"firru edit-services add {defs_dir}/services.yml "
                 f"{proto.upper()}_{port} {port}/{proto}")
-        print(f"{prefix}{line}  # undefined: {procs}")
+        why = ("undefined, dynamic range: only if the port is fixed"
+               if info.get("dynamic") else "undefined")
+        print(f"{prefix}{line}  # {why}: {procs}")
 
 
 def _fmt_peers(term, direction):

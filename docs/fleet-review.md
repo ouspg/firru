@@ -44,6 +44,15 @@ explain is short, and that short list is what a person has to look at.
    below). Accept or question each `# !` and `# +`.
 
 4. **Synthesize once**, for the whole fleet (the `firru synth` line).
+   Listeners in a host's dynamic range get no per-port term, and each
+   policy's header names the ones it left out. UDP ones are usually client
+   sockets; a UDP service there can be named like any other port.
+   A TCP one is a service whose port may be fixed or chosen at each start: it
+   is listed with the undefined ports, marked `dynamic range: only if the port
+   is fixed`. Name it if the port is fixed, and it gets a term on the next
+   run; if the port moves, give its owner a `dynamic_rules` entry in the
+   profile. On Windows they are RPC endpoints, which only a `windows-rpc`
+   rule by owner can match.
 
 5. **Review per host** with the `firru diff` lines, in this order:
    - hosts with `# !` or unnamed additions: that's where the findings are

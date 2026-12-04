@@ -430,11 +430,15 @@ def build_policy(host_token, terms, os_type, host_meta, notes=(), generator=None
 # Unknown service registry
 # ---------------------------------------------------------------------------
 
-def record_unknown(unknown, host_token, proto, port, listen_entries):
-    """Add an unknown (proto, port) to the unknown services registry."""
+def record_unknown(unknown, host_token, proto, port, listen_entries, dynamic=False):
+    """Add an unknown (proto, port) to the unknown services registry.
+    `dynamic` marks a listener synthesis left out for sitting in the dynamic
+    range (dynamic_for_review): define it only if its port is fixed."""
     key = (proto, int(port))
     if key not in unknown:
         unknown[key] = {'procs': Counter(), 'hosts': set()}
+    if dynamic:
+        unknown[key]['dynamic'] = True
 
     for entry in listen_entries:
         if isinstance(entry, dict):
@@ -462,12 +466,50 @@ def emit_unknown_services(unknown):
         token = f"{proto.upper()}_{port}"
         root['services'][token] = [{'port': port, 'protocol': proto}]
         comment = (
-            f"Procs: {dict(info['procs'])} | "
+            ("dynamic range: define only if the port is fixed | "
+             if info.get('dynamic') else "")
+            + f"Procs: {dict(info['procs'])} | "
             f"Hosts: {sorted(info['hosts'])}"
         )
         root['services'].yaml_add_eol_comment(comment, key=token)
 
     yaml_handler.dump(root, sys.stdout)
+
+
+def dynamic_for_review(dynamic, os_type):
+    """The dynamic-range listeners that go to the unknown-services review.
+
+    A TCP client never listens, so a TCP listener in the dynamic range is a
+    service. Synthesis cannot tell from one snapshot whether its port is fixed
+    (a Java server configured on 40000) or chosen afresh at each start
+    (containerd), so it gives it no term and asks: a definition for a fixed
+    port gives it a term on the next run, since a named port is kept wherever
+    it lies, and a dynamic one takes a profile dynamic_rules entry. On Windows
+    they are RPC endpoints, which take a windows-rpc rule by owner instead, and
+    UDP ones are usually client sockets; both are only noted (dynamic_note),
+    and a UDP service in the range is named like any other port.
+    """
+    if (os_type or "").lower().startswith("windows"):
+        return []
+    return [e for e in dynamic if (e.get("protocol") or "").lower() == "tcp"]
+
+
+def dynamic_note(dynamic, limit=6):
+    """One policy-header note naming the dynamic-range listeners that got no
+    term, by owner, so a reviewer sees what synthesis left out."""
+    if not dynamic:
+        return None
+    by = {}
+    for e in dynamic:
+        proc = ((e.get("process") or {}).get("name") or "").strip() or "unowned"
+        by.setdefault(((e.get("protocol") or "").lower(), proc), set()).add(int(e["port"]))
+    parts = []
+    for (proto, proc), ports in sorted(by.items()):
+        ps = sorted(ports)
+        shown = ", ".join(str(p) for p in ps[:limit])
+        more = f" +{len(ps) - limit} more" if len(ps) > limit else ""
+        parts.append(f"{proto} {shown}{more} ({proc})")
+    return "dynamic range, no term: " + "; ".join(parts)
 
 
 def build_service_surface(json_files, defs, all_metadata=None, keep_ephemeral=False,
@@ -489,9 +531,12 @@ def build_service_surface(json_files, defs, all_metadata=None, keep_ephemeral=Fa
         except (OSError, json.JSONDecodeError) as e:
             print(f"Warning: could not read {json_path}: {e}", file=sys.stderr)
             continue
-        hostname, _os, _meta, grouped, _eph, _excluded = synth_entries(
+        hostname, os_type, _meta, grouped, dynamic, _excluded = synth_entries(
             data, defs, all_metadata, Path(json_path).stem, keep_ephemeral, ephemeral_override)
         host = normalize_token(hostname)
+        for entry in dynamic_for_review(dynamic, os_type):
+            record_unknown(unknown, host, entry["protocol"], entry["port"], [entry],
+                           dynamic=True)
         for entry in (e for entries in grouped.values() for e in entries):
             proto = entry.get('protocol')
             port  = entry.get('port')
@@ -656,12 +701,17 @@ def synth_entries(data, defs, all_metadata=None, fallback_name=None,
     if 'os' not in file_meta and 'os' in host_meta:
         os_type = host_meta['os']
 
-    # An ephemeral bind is a client socket the snapshot happened to catch, not
-    # a service, and the range is the host's own: Linux hands out 32768-60999,
-    # Windows 49152-65535. A profile's dynamic_rules may still give them terms,
-    # by owner rather than by number.
-    # The host's own range per protocol when its loot recorded one, else its
-    # OS's default (firru.ephemeral.ephemeral_for).
+    # A bind in the dynamic range gets no per-port term. UDP there is usually a
+    # client socket the snapshot happened to catch; TCP there is a service, but
+    # one whose port may be chosen afresh at each start (Windows RPC endpoints,
+    # containerd), so a term for today's number would go stale. None of them
+    # vanishes: the policy header names them (dynamic_note), TCP ones off
+    # Windows are asked about (dynamic_for_review), and a profile's
+    # dynamic_rules may give them terms by owner rather than by number.
+    # The range is usually 32768-60999 on Linux and 49152-65535 on Windows,
+    # but a role can move it, so the loot stores the host's measured range per
+    # protocol and that wins; the OS default is only the fallback
+    # (firru.ephemeral.ephemeral_for).
     def eph_range(protocol):
         if keep_ephemeral:
             return None
@@ -736,13 +786,20 @@ def synth_host(data, defs, all_metadata=None, fallback_name=None,
         except naming.UndefinedPortError:
             record_unknown(unknown, host_token, proto, port, entries)
 
-    terms.extend(dynamic_terms(host_token, get_dynamic_rules(
-        host_token, dynamic, host_meta, profile)))
+    ruled = get_dynamic_rules(host_token, dynamic, host_meta, profile)
+    terms.extend(dynamic_terms(host_token, ruled))
+    covered_ids = {id(l) for _, _, listeners, _ in ruled for l in listeners}
+    left = [e for e in dynamic if id(e) not in covered_ids]
+    for e in dynamic_for_review(left, os_type):
+        record_unknown(unknown, host_token, e["protocol"], e["port"], [e], dynamic=True)
     notes = []
     if role:
         terms[:0] = role_terms(*role, synthesized=terms)
         if covered:
             notes.append(f"role {role[0]} covers {', '.join(covered)}: no synthesized term")
+    note = dynamic_note(left)
+    if note:
+        notes.append(note)
     residual = data.get('residual')
     if residual:
         notes.append(f"from the residual over baseline {residual['baseline']}: "
@@ -831,7 +888,8 @@ Examples:
                              "project's site/host_metadata.json, else def/host_metadata.json)")
     parser.add_argument('--keep-ephemeral', action='store_true',
                         help="emit terms for ports in the host's ephemeral range; "
-                             "they are client sockets a snapshot caught, not services")
+                             "usually client sockets a snapshot caught; TCP ones are "
+                             "services whose port may move")
     parser.add_argument('--ephemeral', metavar='LO-HI', default=None,
                         help='override the per-OS ephemeral range for every host')
     parser.add_argument('--role', action='append', default=[], metavar='[GLOB=]FILE',
