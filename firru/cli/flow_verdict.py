@@ -82,7 +82,10 @@ from firru.policy import (DIR_IN, filter_directions, is_input_filter,
                           is_transit_filter, target_names)
 from aerleon.lib import naming
 
-ANY_TOKENS = {"ANY", "ANY_V4", "ANY_V6", "INTERNET", "WORLD", "OFF_NET"}
+ANY_TOKENS = {"ANY", "INTERNET", "WORLD", "OFF_NET"}
+# Every address of one family: Aerleon compiles a term with source ANY_V4 to
+# `ip saddr 0.0.0.0/0`, which an IPv6 packet never matches.
+FAMILY_ANY = {"ANY_V4": ip_network("0.0.0.0/0"), "ANY_V6": ip_network("::/0")}
 
 # libyaml where PyYAML was built with it: a run reads every policy in up to
 # three trees, and the pure-Python parser was a quarter of a short run.
@@ -118,6 +121,9 @@ def resolve_nets(token, defs):
         if tok in ANY_TOKENS:
             nets = None
             break
+        if tok in FAMILY_ANY:
+            nets.append(FAMILY_ANY[tok])
+            continue
         try:
             for n in defs.GetNetAddr(tok):
                 nets.append(ip_network(str(n), strict=False))

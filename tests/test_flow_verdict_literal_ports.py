@@ -71,3 +71,21 @@ def test_cache_key_is_hashable_for_every_shape():
     d = FakeDefs()
     for shape in (829, "829", ["SSH", 829], ("SSH",), "1812-1813"):
         fv.resolve_ports(shape, "tcp", d)
+
+
+class NetDefs:
+    def GetNetAddr(self, tok):
+        raise KeyError(tok)
+
+
+def test_family_wide_source_matches_only_its_family():
+    """ANY_V4 compiles to `ip saddr 0.0.0.0/0`: an IPv6 source never matches."""
+    fv._NETS_CACHE.clear()
+    v4 = {"name": "t", "source-address": "ANY_V4", "action": "accept"}
+    v6 = {"name": "t", "source-address": "ANY_V6", "action": "accept"}
+    assert fv.term_matches(v4, "tcp", 22, "192.0.2.1", NetDefs())
+    assert not fv.term_matches(v4, "tcp", 22, "2001:db8::1", NetDefs())
+    assert fv.term_matches(v6, "tcp", 22, "2001:db8::1", NetDefs())
+    assert not fv.term_matches(v6, "tcp", 22, "192.0.2.1", NetDefs())
+    assert fv.term_matches({"name": "t", "source-address": "ANY"}, "tcp", 22, "2001:db8::1", NetDefs())
+    fv._NETS_CACHE.clear()
