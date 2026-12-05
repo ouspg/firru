@@ -42,7 +42,11 @@ from firru.policy import DIR_IN, filter_directions
 
 yaml_handler = YAML()
 
-ANY_TOKENS = {"ANY", "ANY_V4", "ANY_V6", "INTERNET", "WORLD", "OFF_NET"}
+ANY_TOKENS = {"ANY", "INTERNET", "WORLD", "OFF_NET"}
+# Every address of one family. Aerleon compiles a source of ANY_V4 to
+# `ip saddr 0.0.0.0/0`, so the term admits no IPv6 source: an IPv6 SYN to its
+# port is still a violation.
+FAMILY_ANY = {"ANY_V4": "0.0.0.0/0", "ANY_V6": "::/0"}
 
 
 def ip_in_nets(ip_str, nets):
@@ -100,10 +104,13 @@ def resolve_nets(token_or_list, defs):
     if not token_or_list:
         return None
     tokens = [token_or_list] if isinstance(token_or_list, str) else list(token_or_list)
-    if any(t in ANY_TOKENS for t in tokens):
+    if any(t in ANY_TOKENS for t in tokens) or FAMILY_ANY.keys() <= set(tokens):
         return None
     result = []
     for tok in tokens:
+        if tok in FAMILY_ANY:
+            result.append(FAMILY_ANY[tok])
+            continue
         try:
             nets = defs.GetNetAddr(tok)
             result.extend(str(n) for n in nets)
@@ -192,6 +199,12 @@ def _family_nets(nets, family):
     return [n for n in nets if _is_v6(n) == (family == 6)] or None
 
 
+def _admits_family(nets):
+    """True when the family's allowed nets cover every address (ANY_V4 for
+    IPv4, ANY_V6 for IPv6): no source of that family is a violation."""
+    return any(n.endswith("/0") for n in nets or [])
+
+
 def _or_arms(arms):
     return arms[0] if len(arms) == 1 else "(" + " or ".join(arms) + ")"
 
@@ -203,6 +216,8 @@ def bpf_tcp_syn(host_ips, port, allowed_nets):
         parts = [_bpf_dst_host(hosts), _bpf_port("tcp", port, "dst"),
                  f"{_tcp_flags(fam)} & 0x12 == 0x02"]
         nets = _family_nets(allowed_nets, fam)
+        if _admits_family(nets):
+            continue
         if nets:
             parts.append(_bpf_not_src_nets(nets))
         arms.append("(" + " and ".join(parts) + ")")
@@ -216,6 +231,8 @@ def bpf_tcp_synack(host_ips, port, allowed_nets):
         parts = [_bpf_src_host(hosts), _bpf_port("tcp", port, "src"),
                  f"{_tcp_flags(fam)} & 0x12 == 0x12"]
         nets = _family_nets(allowed_nets, fam)
+        if _admits_family(nets):
+            continue
         if nets:
             parts.append(_bpf_not_nets(nets))
         arms.append("(" + " and ".join(parts) + ")")
@@ -478,8 +495,11 @@ def generate_filters(policy, defs, default_host_ips):
             covered_tcp.update(tcp_ports)
             covered_udp.update(udp_ports)
 
-            if allowed_nets is None:
-                # No source restriction → no violation filter needed
+            if allowed_nets is None or all(
+                    _admits_family(_family_nets(allowed_nets, fam))
+                    for fam, _ in _by_family(term_host_ips)):
+                # No source restriction for any family the host has → no
+                # violation filter needed
                 continue
 
             for run in _port_ranges(tcp_ports):
