@@ -109,5 +109,5 @@ def test_cases_agree_with_flow_verdict(src):
     matcher = fv.build_matcher([DOC], defs)
     for (dst, proto, port), expected in cases(src).items():
         host = fv.lookup_host(dst, matcher)
-        verdict, term = fv.ingress_verdict(host, matcher, proto, port, src, defs)
+        verdict, term = fv.ingress_verdict(host, matcher, proto, port, src, defs, dst)
         assert verdict == ("allow" if expected == "open" else "deny"), (dst, port, term)

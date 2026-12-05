@@ -115,7 +115,9 @@ def resolve_nets(token, defs):
     key = token if isinstance(token, str) else tuple(token)
     if key in _NETS_CACHE:
         return _NETS_CACHE[key]
-    tokens = [token] if isinstance(token, str) else list(token)
+    # Aerleon reads a string of several tokens ("A_HOSTS MGMT_HOSTS") as all
+    # of them, and a hand edit writes it that way as readily as a list.
+    tokens = token.split() if isinstance(token, str) else list(token)
     nets = []
     for tok in tokens:
         if tok in ANY_TOKENS:
@@ -328,7 +330,19 @@ def _parse_addr(ip_str, _cache={}):
         return addr
 
 
-def term_matches(term, proto, dport, src_ip, defs):
+def _addr_in(ip_str, token, defs):
+    nets = resolve_nets(token, defs)
+    if nets is None:
+        return True
+    addr = _parse_addr(ip_str)
+    return addr is not None and any(addr in n for n in nets)
+
+
+def term_matches(term, proto, dport, src_ip, defs, dst_ip=None):
+    """Does the term match the flow? A term's destination-address is checked
+    when dst_ip is given: a host policy may scope a term to some of its
+    addresses, or name another host's, and the compiled rule then matches only
+    packets addressed there."""
     tproto = term.get("protocol")
     if tproto:
         tprotos = [tproto] if isinstance(tproto, str) else tproto
@@ -337,13 +351,11 @@ def term_matches(term, proto, dport, src_ip, defs):
     ports = resolve_ports(term.get("destination-port"), proto, defs)
     if ports is not None and dport not in ports:
         return False
-    nets = resolve_nets(term.get("source-address"), defs)
-    if nets is not None:
-        addr = _parse_addr(src_ip)
-        if addr is None:
-            return False
-        if not any(addr in n for n in nets):
-            return False
+    if term.get("source-address") and not _addr_in(src_ip, term["source-address"], defs):
+        return False
+    if (dst_ip is not None and term.get("destination-address")
+            and not _addr_in(dst_ip, term["destination-address"], defs)):
+        return False
     return True
 
 
@@ -357,29 +369,35 @@ _VERDICT_MATCHERS = 16
 _VERDICT_KEYS = 1 << 18
 
 
-def ingress_verdict(host, matcher, proto, dport, src_ip, defs):
+def ingress_verdict(host, matcher, proto, dport, src_ip, defs, dst_ip=None):
     k = (id(matcher), id(defs))
     entry = _VERDICTS.get(k)
     if entry is None:
         if len(_VERDICTS) >= _VERDICT_MATCHERS:
             del _VERDICTS[next(iter(_VERDICTS))]
-        entry = _VERDICTS[k] = (matcher, defs, {})
+        # Hosts with a destination-scoped term: only their verdicts depend on
+        # which of the host's addresses the flow went to.
+        scoped = {h for h, terms in matcher[2].items()
+                  if any(t.get("destination-address") for t in terms)}
+        entry = _VERDICTS[k] = (matcher, defs, {}, scoped)
     memo = entry[2]
-    key = (host, proto, dport, src_ip)
+    if host not in entry[3]:
+        dst_ip = None
+    key = (host, proto, dport, src_ip, dst_ip)
     try:
         return memo[key]
     except KeyError:
         pass
     if len(memo) >= _VERDICT_KEYS:
         memo.clear()
-    memo[key] = out = _first_match(host, matcher, proto, dport, src_ip, defs)
+    memo[key] = out = _first_match(host, matcher, proto, dport, src_ip, defs, dst_ip)
     return out
 
 
-def _first_match(host, matcher, proto, dport, src_ip, defs):
+def _first_match(host, matcher, proto, dport, src_ip, defs, dst_ip=None):
     _, _, host_terms = matcher
     for term in host_terms.get(host, []):
-        if term_matches(term, proto, dport, src_ip, defs):
+        if term_matches(term, proto, dport, src_ip, defs, dst_ip):
             action = term.get("action", "accept").lower()
             return ("allow" if action == "accept" else "deny"), term.get("name")
     return "deny", None
@@ -470,7 +488,7 @@ def variant_verdict(flow, matcher, defs):
         return "no-policy"
     verdict, _term = ingress_verdict(
         host, matcher, (flow.get("protocol") or "").lower(),
-        flow.get("dst_port"), flow.get("src_ip"), defs)
+        flow.get("dst_port"), flow.get("src_ip"), defs, dst_ip)
     return verdict
 
 
@@ -483,7 +501,7 @@ def evaluate(flow, matcher, defs, rt, ztries=None):
     if host is not None:
         flow["direction"], flow["host"] = "ingress", host
         flow["policy_verdict"], flow["matched_term"] = ingress_verdict(
-            host, matcher, proto, dport, src_ip, defs)
+            host, matcher, proto, dport, src_ip, defs, dst_ip)
     elif src_ip and lookup_host(src_ip, matcher):
         flow["direction"] = "egress"
         flow["host"] = lookup_host(src_ip, matcher)
