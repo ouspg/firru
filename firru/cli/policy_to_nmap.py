@@ -24,6 +24,8 @@ import sys
 import yaml
 from aerleon.lib import naming
 
+from firru.policy import is_input_filter, is_output_filter
+
 
 SKIP_TOKENS = {"ANY", "ANY_V4", "ANY_V6", "LOOPBACK"}
 
@@ -65,15 +67,26 @@ def token_matches_source(token, src_ip, defs):
     return False
 
 
+# Source tokens that stand for every address, of one family or both. Any other
+# token, LOOPBACK included, is matched by the addresses it resolves to: a probe
+# from the network never comes from 127.0.0.1, so an allow-loopback term must
+# not admit it.
+ANY_SOURCE = {"ANY": (4, 6), "ANY_V4": (4,), "ANY_V6": (6,)}
+
+
 def src_matches(term_src, src_ip, defs):
-    """True if src_ip is covered by the term's source-address."""
-    if not term_src or (isinstance(term_src, str) and term_src in SKIP_TOKENS):
-        return True  # ANY
-    if isinstance(term_src, list):
-        return any(token_matches_source(t, src_ip, defs)
-                   for t in term_src if t not in SKIP_TOKENS)
-    tokens = [t for t in term_src.split() if t not in SKIP_TOKENS]
-    return any(token_matches_source(t, src_ip, defs) for t in tokens)
+    """True if src_ip is covered by the term's source-address (absent = any)."""
+    if not term_src:
+        return True
+    version = ipaddress.ip_address(src_ip).version
+    tokens = term_src if isinstance(term_src, list) else str(term_src).split()
+    for t in tokens:
+        if t in ANY_SOURCE:
+            if version in ANY_SOURCE[t]:
+                return True
+        elif token_matches_source(t, src_ip, defs):
+            return True
+    return False
 
 
 def dst_ips(token, defs, af=None):
@@ -87,78 +100,121 @@ def dst_ips(token, defs, af=None):
     return result
 
 
+def _term_protos(term):
+    """The term's protocols, lowercased; None when it names none (any)."""
+    p = term.get("protocol") or term.get("proto")
+    if not p:
+        return None
+    return [str(x).lower() for x in ([p] if isinstance(p, str) else p)]
+
+
+def _term_ports(term, proto, defs):
+    """Port strings the term's destination-port resolves to for proto, or
+    None when the term names no port (it matches every port)."""
+    tok = term.get("destination-port")
+    if not tok:
+        return None
+    ports = set()
+    for t in (tok if isinstance(tok, list) else str(tok).split()):
+        ports.update(str(p) for p in resolve_service_ports(t, proto, defs))
+    return ports
+
+
+def _port_in(port, ports):
+    n = int(port)
+    for p in ports:
+        lo, _, hi = str(p).partition("-")
+        if int(lo) <= n <= int(hi or lo):
+            return True
+    return False
+
+
+def _enforced_terms(doc):
+    """Terms in policy order, from every filter that can see inbound traffic:
+    ingress and transit (zone) filters, and those whose direction the document
+    does not state. An egress-only filter never decides a probe from outside."""
+    for filt in doc.get("filters", []):
+        if is_output_filter(filt) and not is_input_filter(filt):
+            continue
+        yield from filt.get("terms", [])
+
+
+def _term_targets(term, doc, defs, af):
+    dst = term.get("destination-address") or doc.get("metadata", {}).get("host")
+    if not dst:
+        return []
+    out = []
+    for dt in (dst if isinstance(dst, list) else str(dst).split()):
+        if dt not in SKIP_TOKENS:
+            out.extend((ip, dt) for ip in dst_ips(dt, defs, af))
+    return out
+
+
+def _verdict(terms, dst_ip, proto, port, src_ip, defs, targets):
+    """First match, as the firewall evaluates it: the action of the first term
+    whose target, protocol, port and source all match; closed if none does."""
+    for k, term in enumerate(terms):
+        if dst_ip not in targets[k]:
+            continue
+        protos = _term_protos(term)
+        if protos is not None and proto not in protos:
+            continue
+        ports = _term_ports(term, proto, defs)
+        if ports is not None and not _port_in(port, ports):
+            continue
+        if not src_matches(term.get("source-address"), src_ip, defs):
+            continue
+        excl = term.get("source-exclude")
+        if excl and src_matches(excl, src_ip, defs):
+            continue
+        action = str(term.get("action", "accept")).lower()
+        return "closed" if action in ("drop", "deny", "reject") else "open"
+    return "closed"
+
+
 def collect_testcases(docs, src_ip, defs, all_zone_names):
     """
     Returns list of dicts:
         {dst_ip, proto, ports, expected: 'open'|'closed'}
 
-    SHOULD BE OPEN:   policy allows traffic from src_ip to that port/host.
-    SHOULD BE CLOSED: policy allows that port/host for *some* source, but not src_ip.
-                      The firewall's default deny should block it — good test case.
+    The candidates are the fixed ports some accept term opens on a target in
+    the source's own address family (nmap cannot probe across families). Each
+    is then decided for src_ip by first match over the policy's terms in
+    order, deny terms included:
+
+    SHOULD BE OPEN:   the first matching term accepts src_ip.
+    SHOULD BE CLOSED: a deny term matches first, or no term admits src_ip, so
+                      the firewall's default deny should block it.
     """
-    # (dst_ip, proto) -> set of port strings
-    all_allow = collections.defaultdict(set)   # any allow rule, any source
-    our_allow = collections.defaultdict(set)   # allow rules matching our source IP
-    # dst_ip -> token name (last one wins, just for display)
+    af = ipaddress.ip_address(src_ip).version
+    found = collections.defaultdict(lambda: collections.defaultdict(set))
     ip_label = {}
 
     for _, doc in docs:
-        for filt in doc.get("filters", []):
-            for term in filt.get("terms", []):
-                action = term.get("action", "accept").lower()
-                if action in ("drop", "deny", "reject"):
-                    continue  # default deny covers these; no need to track explicitly
-
-                proto = term.get("proto") or term.get("protocol")
-                port_token = term.get("destination-port")
-                src = term.get("source-address")
-                dst = term.get("destination-address")
-
-                if not dst:
-                    dst = doc.get("metadata", {}).get("host")
-                if not dst or not port_token:
-                    continue
-
-                matches = src_matches(src, src_ip, defs)
-
-                dst_tokens = dst if isinstance(dst, list) else dst.split()
-                for dt in dst_tokens:
-                    if dt in SKIP_TOKENS:
-                        continue
-                    for ip in dst_ips(dt, defs):
-                        ip_label[ip] = dt
-                        all_ports = resolve_service_ports(port_token, proto or "tcp", defs)
-                        fixed = [p for p in all_ports if "-" not in str(p)]
-                        ports = fixed if fixed else []
-                        if not ports:
-                            continue
-                        key = (ip, proto or "tcp")
-                        all_allow[key].update(ports)
-                        if matches:
-                            our_allow[key].update(ports)
+        terms = list(_enforced_terms(doc))
+        targets = [{ip for ip, _ in _term_targets(t, doc, defs, af)} for t in terms]
+        candidates = set()
+        for k, term in enumerate(terms):
+            if str(term.get("action", "accept")).lower() in ("drop", "deny", "reject"):
+                continue
+            if not term.get("destination-port"):
+                continue
+            for proto in _term_protos(term) or ["tcp"]:
+                fixed = [p for p in _term_ports(term, proto, defs) if "-" not in p]
+                for ip, label in _term_targets(term, doc, defs, af):
+                    ip_label[ip] = label
+                    candidates.update((ip, proto, p) for p in fixed)
+        for ip, proto, port in candidates:
+            verdict = _verdict(terms, ip, proto, port, src_ip, defs, targets)
+            found[(ip, proto)][verdict].add(port)
 
     cases = []
-    seen = set()
-
-    for (dst_ip, proto), ports in sorted(our_allow.items()):
-        if not ports:
-            continue
-        k = (dst_ip, proto, tuple(sorted(ports)), "open")
-        if k not in seen:
-            seen.add(k)
-            cases.append({"dst_ip": dst_ip, "label": ip_label.get(dst_ip, dst_ip),
-                          "proto": proto, "ports": sorted(ports), "expected": "open"})
-
-    for (dst_ip, proto), ports in sorted(all_allow.items()):
-        closed = ports - our_allow.get((dst_ip, proto), set())
-        if not closed:
-            continue
-        k = (dst_ip, proto, tuple(sorted(closed)), "closed")
-        if k not in seen:
-            seen.add(k)
-            cases.append({"dst_ip": dst_ip, "label": ip_label.get(dst_ip, dst_ip),
-                          "proto": proto, "ports": sorted(closed), "expected": "closed"})
-
+    for expected in ("open", "closed"):
+        for (dst_ip, proto), by in sorted(found.items()):
+            if by[expected]:
+                cases.append({"dst_ip": dst_ip, "label": ip_label.get(dst_ip, dst_ip),
+                              "proto": proto, "expected": expected,
+                              "ports": sorted(by[expected], key=int)})
     return cases
 
 

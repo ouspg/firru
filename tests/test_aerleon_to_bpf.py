@@ -159,6 +159,26 @@ class TestAddressFamilies:
         assert len(udp_arms) == 1
         assert "10.1.0.7" in udp_arms[0] and "2001:db8::7" in udp_arms[0]
 
+    # ANY_V4 compiles to `ip saddr 0.0.0.0/0`: the term admits every IPv4
+    # source and no IPv6 one, so only an IPv6 SYN to its port is a violation.
+    def _ssh(self, defs, host, src):
+        results = generate_filters(_pol_for(host, src), defs, get_host_ips(host, defs))
+        return "\n".join(r["bpf"] for r in results if r["name"] == "allow-tcp-SSH")
+
+    def test_any_v4_on_a_dual_stack_host_watches_ipv6_only(self, defs):
+        bpf = self._ssh(defs, "HD", "ANY_V4")
+        assert "ip6[53]" in bpf and "tcp[13]" not in bpf
+
+    def test_any_v4_on_a_v4_only_host_needs_no_detector(self, defs):
+        assert self._ssh(defs, "H1", "ANY_V4") == ""
+
+    def test_any_v6_on_a_v4_only_host_watches_every_source(self, defs):
+        bpf = self._ssh(defs, "H1", "ANY_V6")
+        assert "tcp[13]" in bpf and "src net" not in bpf
+
+    def test_both_family_wildcards_mean_any(self, defs):
+        assert self._ssh(defs, "HD", ["ANY_V4", "ANY_V6"]) == ""
+
 
 import shutil
 import subprocess
