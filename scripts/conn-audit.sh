@@ -30,6 +30,33 @@ set -uo pipefail
 AUDIT_DIR=/var/lib/firru
 AUDIT_UNIT=firru-conn-audit
 
+# The record is root's and nobody else's: it names every process's peers. An
+# export directory another user prepared would let that user read or swap the
+# files, or plant symlinks that root's writes follow. So files are private,
+# and OUTDIR is used only if it is new, or root's own, private, and in a parent
+# no one else can rename it out of. It may hold an earlier export (export,
+# then stop, into the same directory). loot-host.sh has the same check.
+umask 077
+_private_outdir() {
+    local d=$1 parent pmode puid
+    _refuse() { echo "conn-audit: refusing $d: $1" >&2; exit 1; }
+    parent=$(dirname -- "$d")
+    [ -d "$parent" ] || _refuse "its parent does not exist"
+    pmode=$(stat -c %a "$parent")
+    puid=$(stat -c %u "$parent")
+    [ "$puid" = 0 ] || [ "$puid" = "$(id -u)" ] \
+        || _refuse "its parent belongs to another user"
+    if (( 8#$pmode & 8#022 )) && ! (( 8#$pmode & 8#1000 )); then
+        _refuse "others can write to its parent"
+    fi
+    mkdir -m 700 -- "$d" 2>/dev/null && return
+    [ -L "$d" ] && _refuse "it is a symlink"
+    [ -d "$d" ] || _refuse "it exists and is not a directory"
+    [ -O "$d" ] || _refuse "it belongs to another user"
+    (( 8#$(stat -c %a "$d") & 8#022 )) && _refuse "others can write to it"
+    chmod 700 -- "$d"
+}
+
 # The audit program. Kept in this file so the script stays one file to copy.
 _audit_program() {
     cat <<'BPFTRACE'
@@ -174,6 +201,7 @@ start() {
             echo "connection audit: $AUDIT_UNIT already running" >&2; exit 1 ;;
     esac
     mkdir -p "$AUDIT_DIR"
+    chmod 700 "$AUDIT_DIR"
     # bpftrace's static release is an AppImage, which mounts itself with FUSE;
     # on some releases that fails even as root with fuse3 installed (Ubuntu
     # 22.04 and 26.04 server). The same release unpacked beside it
@@ -224,7 +252,7 @@ start() {
 export_to() {
     local OUTDIR=$1
     [ -f "$AUDIT_DIR/conn-audit.jsonl" ] || { echo "connection audit: nothing recorded" >&2; return 1; }
-    mkdir -p "$OUTDIR"
+    _private_outdir "$OUTDIR"
     # Only bpftrace's JSON lines: newer versions print warnings into the same stream.
     grep '^{' "$AUDIT_DIR/conn-audit.jsonl" > "$OUTDIR/conn-audit.jsonl"
     cp "$AUDIT_DIR/conn-audit.meta" "$OUTDIR/conn-audit.meta" 2>/dev/null || true

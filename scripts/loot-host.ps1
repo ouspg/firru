@@ -60,12 +60,52 @@ param(
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding $false
 
+# The output is for administrators only. Run as SYSTEM, $env:TEMP is
+# C:\Windows\Temp, where any user can create a folder: one prepared there under
+# a predictable name would let that user read the command lines and rules, or
+# swap the files before they are fetched. So the default name is random, the
+# folder gets an ACL for Administrators, SYSTEM and the caller only, and an
+# existing folder must be a plain folder owned by one of them.
+
 $cs = Get-CimInstance Win32_ComputerSystem
 $fqdn = if ($cs.PartOfDomain) { "$($cs.DNSHostName).$($cs.Domain)" } else { $cs.DNSHostName }
 $fqdn = $fqdn.ToLower()
-if (-not $OutDir) { $OutDir = Join-Path $env:TEMP "loot-$fqdn" }
-New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
-$OutDir = (Resolve-Path $OutDir).Path
+# (The same function is in conn-audit.ps1; each script is copied to hosts on
+# its own.)
+function New-PrivateFolder([string]$path, [bool]$mustBeEmpty) {
+    $me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $trusted = @('S-1-5-32-544', 'S-1-5-18', $me) | Select-Object -Unique
+    $acl = New-Object System.Security.AccessControl.DirectorySecurity
+    $acl.SetAccessRuleProtection($true, $false)
+    foreach ($sid in $trusted) {
+        $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule(
+            (New-Object Security.Principal.SecurityIdentifier $sid), 'FullControl',
+            'ContainerInherit,ObjectInherit', 'None', 'Allow')))
+    }
+    $new = -not (Test-Path -LiteralPath $path)
+    if ($new) {
+        New-Item -ItemType Directory -Path $path | Out-Null
+    } else {
+        $item = Get-Item -LiteralPath $path -Force
+        if (-not $item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw "refusing ${path}: not a plain folder"
+        }
+        $owner = (Get-Acl -LiteralPath $path).GetOwner([Security.Principal.SecurityIdentifier]).Value
+        if ($trusted -notcontains $owner) { throw "refusing ${path}: owned by $owner" }
+    }
+    Set-Acl -LiteralPath $path -AclObject $acl
+    # Checked once the ACL is in place, so nothing can be added after the check.
+    if (($new -or $mustBeEmpty) -and
+        (Get-ChildItem -LiteralPath $path -Force | Select-Object -First 1)) {
+        throw "refusing ${path}: not empty"
+    }
+    (Resolve-Path -LiteralPath $path).Path
+}
+if (-not $OutDir) {
+    $OutDir = Join-Path $env:TEMP ("loot-$fqdn-" + [IO.Path]::GetRandomFileName())
+}
+# Empty, so that one run's files never mix with another's.
+$OutDir = New-PrivateFolder $OutDir $true
 Write-Host "Collecting $fqdn -> $OutDir"
 
 $errors = New-Object System.Collections.Generic.List[string]

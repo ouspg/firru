@@ -30,6 +30,12 @@ sudo scripts/loot-host.sh /tmp/loot         # Linux: the host and every network 
 powershell -ExecutionPolicy Bypass -File scripts\loot-host.ps1 C:\loot   # Windows, elevated
 ```
 
+The output directory must be new, or empty and private to administrators. The
+collectors refuse one that another user could have prepared, and they make it
+readable by administrators only. A second run needs a new directory. Without
+an argument each run gets a fresh one under `/tmp` or `%TEMP%`, named in the
+last line printed.
+
 A collection is the listening sockets with their processes, the addresses, the
 routes and the firewall as it is running. It takes seconds and is about a
 megabyte. Nothing is installed on the host.
