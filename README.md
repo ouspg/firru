@@ -79,9 +79,10 @@ unnamed.
 
 The collector below adds the network namespaces, the running firewall and fuller
 process detail, all of which the drift and audit steps need. It is one shell
-script. It reads, and it writes one directory. Its header lists every command it
-runs and everything it collects, so a reader, or a model asked to check it, can
-verify it before running it as root.
+script. It reads, and it writes one directory, readable by root only; it
+refuses a directory another user could have prepared, and a second run needs a
+new one. Its header lists every command it runs and everything it collects, so
+a reader, or a model asked to check it, can verify it before running it as root.
 
 ```sh
 # on each host, as root; bring the directory back as hosts/<hostname>/loot-host/
