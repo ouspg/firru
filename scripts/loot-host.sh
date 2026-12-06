@@ -7,8 +7,11 @@
 #
 # It reads, and it writes one directory.
 #   - Every file it creates is inside the output directory (argument 1, by
-#     default /tmp/loot-<hostname>). Its only deletions are `rm -f` of files in
-#     that directory that came out empty or failed to write.
+#     default a new /tmp/loot-<hostname>.XXXXXX). Its only deletions are
+#     `rm -f` of files in that directory that came out empty or failed to
+#     write. The directory and its files are readable by root only. A named
+#     directory must be new, or empty and private; the script refuses one
+#     that another user could have prepared.
 #   - It changes nothing on the host: no firewall rule, sysctl, service,
 #     package or file outside the output directory.
 #   - It makes no network connection and sends nothing anywhere. Getting the
@@ -76,15 +79,48 @@
 #
 # Usage:
 #   sudo ./loot-host.sh [outdir]
-#   outdir defaults to /tmp/loot-$(hostname -f)
+#   outdir defaults to a new /tmp/loot-$(hostname -f).XXXXXX; the last line
+#   printed names it
 
 set -uo pipefail
 
 # Minimal installs and containers may lack hostname(1); the kernel knows the
 # short name.
 HOSTNAME=$(hostname -f 2>/dev/null || cat /proc/sys/kernel/hostname)
-OUTDIR="${1:-/tmp/loot-$HOSTNAME}"
-mkdir -p "$OUTDIR"
+
+# The output is root's and nobody else's. A predictable directory in /tmp that
+# a local user created first would let that user read the command lines and
+# rules, swap the files before they are fetched, or plant symlinks that root's
+# writes follow. So: files are private, the default is a fresh mktemp
+# directory, and a named one is used only if it is new, or empty and private,
+# in a parent no one else can rename it out of.
+umask 077
+_refuse() { echo "loot-host: refusing $OUTDIR: $1" >&2; exit 1; }
+_mode() { stat -c %a "$1"; }
+if [ -n "${1:-}" ]; then
+    OUTDIR=$1
+    parent=$(dirname -- "$OUTDIR")
+    [ -d "$parent" ] || _refuse "its parent does not exist"
+    pmode=$(_mode "$parent")
+    puid=$(stat -c %u "$parent")
+    [ "$puid" = 0 ] || [ "$puid" = "$(id -u)" ] \
+        || _refuse "its parent belongs to another user"
+    if (( 8#$pmode & 8#022 )) && ! (( 8#$pmode & 8#1000 )); then
+        _refuse "others can write to its parent"
+    fi
+    if ! mkdir -m 700 -- "$OUTDIR" 2>/dev/null; then
+        [ -L "$OUTDIR" ] && _refuse "it is a symlink"
+        [ -d "$OUTDIR" ] || _refuse "it exists and is not a directory"
+        [ -O "$OUTDIR" ] || _refuse "it belongs to another user"
+        (( 8#$(_mode "$OUTDIR") & 8#022 )) && _refuse "others can write to it"
+        chmod 700 -- "$OUTDIR"
+        # Empty, so that one run's files never mix with another's (a netns
+        # left over from a run that found more of them).
+        [ -z "$(ls -A -- "$OUTDIR")" ] || _refuse "it is not empty"
+    fi
+else
+    OUTDIR=$(mktemp -d "${TMPDIR:-/tmp}/loot-$HOSTNAME.XXXXXX") || exit 1
+fi
 
 echo "Collecting $HOSTNAME → $OUTDIR"
 

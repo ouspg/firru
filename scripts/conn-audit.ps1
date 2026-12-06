@@ -59,11 +59,50 @@ $utf8 = New-Object System.Text.UTF8Encoding $false
 $cs = Get-CimInstance Win32_ComputerSystem
 $fqdn = if ($cs.PartOfDomain) { "$($cs.DNSHostName).$($cs.Domain)" } else { $cs.DNSHostName }
 $fqdn = $fqdn.ToLower()
+# Both folders this script writes are for administrators only: one another
+# user prepared under a predictable name (C:\Windows\Temp when run as SYSTEM,
+# C:\ProgramData, where any user can create a folder) would let that user read
+# or swap the export, or edit the setting Stop restores. Each folder gets an
+# ACL for Administrators, SYSTEM and the caller only, and an existing one must
+# be a plain folder owned by one of them. An export folder may already hold an
+# earlier export (Export, then Stop, into the same folder).
+# (The same function is in loot-host.ps1; each script is copied to hosts on
+# its own.)
+function New-PrivateFolder([string]$path, [bool]$mustBeEmpty) {
+    $me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $trusted = @('S-1-5-32-544', 'S-1-5-18', $me) | Select-Object -Unique
+    $acl = New-Object System.Security.AccessControl.DirectorySecurity
+    $acl.SetAccessRuleProtection($true, $false)
+    foreach ($sid in $trusted) {
+        $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule(
+            (New-Object Security.Principal.SecurityIdentifier $sid), 'FullControl',
+            'ContainerInherit,ObjectInherit', 'None', 'Allow')))
+    }
+    $new = -not (Test-Path -LiteralPath $path)
+    if ($new) {
+        New-Item -ItemType Directory -Path $path | Out-Null
+    } else {
+        $item = Get-Item -LiteralPath $path -Force
+        if (-not $item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw "refusing ${path}: not a plain folder"
+        }
+        $owner = (Get-Acl -LiteralPath $path).GetOwner([Security.Principal.SecurityIdentifier]).Value
+        if ($trusted -notcontains $owner) { throw "refusing ${path}: owned by $owner" }
+    }
+    Set-Acl -LiteralPath $path -AclObject $acl
+    # Checked once the ACL is in place, so nothing can be added after the check.
+    if (($new -or $mustBeEmpty) -and
+        (Get-ChildItem -LiteralPath $path -Force | Select-Object -First 1)) {
+        throw "refusing ${path}: not empty"
+    }
+    (Resolve-Path -LiteralPath $path).Path
+}
 # Start writes nothing but the saved setting; Export and Stop write OutDir.
 if ($Action -ne 'Start') {
-    if (-not $OutDir) { $OutDir = Join-Path $env:TEMP "conn-audit-$fqdn" }
-    New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
-    $OutDir = (Resolve-Path $OutDir).Path
+    if (-not $OutDir) {
+        $OutDir = Join-Path $env:TEMP ("conn-audit-$fqdn-" + [IO.Path]::GetRandomFileName())
+    }
+    $OutDir = New-PrivateFolder $OutDir $false
     Write-Host "Exporting $fqdn -> $OutDir"
 }
 
@@ -129,7 +168,7 @@ if ($Action -eq 'Start') {
             dns_log_bytes      = [long]$dl.MaximumSizeInBytes
             started            = (Get-Date).ToUniversalTime().ToString('o')
         }
-        New-Item -ItemType Directory -Force -Path (Split-Path $auditState) | Out-Null
+        New-PrivateFolder (Split-Path $auditState) $false | Out-Null
         [System.IO.File]::WriteAllText($auditState, (ConvertTo-Json $state), $utf8)
         # Failure too: under an egress firewall the blocked attempt (5157) is
         # the record of what the host wanted.
@@ -287,6 +326,8 @@ if ($Action -ne 'Start') {
 if ($Action -eq 'Stop') {
     Step 'connection audit stop' {
         if (-not (Test-Path $auditState)) { throw "no ${auditState}: nothing was started, nothing restored" }
+        # Refuses a folder another user owns, before its file is believed.
+        New-PrivateFolder (Split-Path $auditState) $false | Out-Null
         $st = Get-Content $auditState -Raw | ConvertFrom-Json
         $succ = if ($st.setting -match 'Success') { 'enable' } else { 'disable' }
         $fail = if ($st.setting -match 'Failure') { 'enable' } else { 'disable' }
