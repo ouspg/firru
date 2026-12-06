@@ -258,7 +258,7 @@ def main():
             "metadata": {"host": names.get(tok, tok), "zone": m.get("zone"),
                          "provenance": "flows_to_enforced.py — INFERRED, "
                                        "not a recovered configuration"},
-            "filters": [{"header": {"targets": {"nftables": "mixed input DROP"}},
+            "filters": [{"header": {"targets": {"nftables": "mixed input DROP noverbose"}},
                          "terms": terms + [{"name": "drop-ANY", "action": "deny"}]}],
         }
         # Named by the inventory token, as synthesis is, so `firru diff` can

@@ -72,3 +72,19 @@ def test_linux_counts_what_falls_through(defs):
     nft = compile_host("linux", defs)
     m = re.search(r"chain drop-ANY \{\n(.*?)\n\s*\}", nft, re.S)
     assert m and "counter" in m.group(1), nft
+
+
+def test_comments_stay_out_of_the_ruleset(defs):
+    """The headers carry noverbose, so a term comment stays in the policy file.
+    Compiled in, anyone who can list the host's ruleset reads it, and nftables
+    refuses one over 128 characters, which fails the whole file."""
+    _, pol, _ = synth_host({"metadata": {"hostname": "h", "os": "linux"},
+                            "listen_ports": LISTEN}, defs)
+    buf = io.StringIO()
+    YAML().dump(pol, buf)
+    doc = YAML(typ="safe").load(buf.getvalue())
+    for f in doc["filters"]:
+        assert f["header"]["targets"]["nftables"].split()[-1] == "noverbose"
+        for t in f["terms"]:
+            t["comment"] = "x" * 200
+    assert "comment" not in compile_doc(doc, defs)

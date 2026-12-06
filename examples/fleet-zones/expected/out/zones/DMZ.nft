@@ -51,12 +51,10 @@ table inet filtering_policies {
         ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::a/128 tcp dport 443 ct state new accept
     }
     chain drop-ghost-hosts {
-        comment "Ghost host catch-all: drops traffic to IPs in DMZ not matched by any allow term above.  All legitimate hosts should appear in policies/pol/ and be covered by explicit allow terms."
         ip daddr 10.20.1.0/24 drop
         ip6 daddr 2001:db8:20:1::/64 drop
     }
     chain log-drop-ANY {
-        comment "SETTLING: drop + log unmatched traffic to catch false positives. Promote to drop (--terminal drop) when the log has been quiet."
         log prefix "log-drop-ANY" drop
     }
     chain root0 {

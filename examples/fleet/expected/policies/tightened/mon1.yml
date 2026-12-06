@@ -6,7 +6,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
 
 # [auto] 288 flows total | 288 hits: MONITORING (192.168.150.250) | via: MUNIN/tcp/4949
@@ -43,7 +43,7 @@ filters:
 
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         action: accept

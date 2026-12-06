@@ -625,6 +625,44 @@ def build_zones(host_yamls, defs):
     return zones
 
 
+def dump_zone_yaml(doc, stream):
+    """Write a zone policy, each term's note as a `#` line above the term.
+
+    The notes are for whoever reviews the zone file. As a term `comment:`,
+    aclgen would compile them into the ruleset, where anyone who can list it
+    reads them (and nftables refuses one over 128 characters).
+    """
+    from ruyaml import YAML
+    from ruyaml.comments import CommentedMap, CommentedSeq
+
+    def convert(obj):
+        if isinstance(obj, dict):
+            m = CommentedMap()
+            for k, v in obj.items():
+                if k != "comment":
+                    m[k] = convert(v)
+            if obj.get("comment") and "action" in obj:
+                m.yaml_set_start_comment(str(obj["comment"]))
+            elif obj.get("comment"):
+                m["comment"] = obj["comment"]
+            return m
+        if isinstance(obj, (list, tuple)):
+            return CommentedSeq(convert(v) for v in obj)
+        return obj
+
+    y = YAML()
+    y.default_flow_style = False
+    y.representer.ignore_aliases = lambda data: True
+    y.indent(mapping=2, sequence=2, offset=0)
+    y.width = 4096
+    y.dump(convert(doc), stream)
+
+
+def _options(target, options):
+    """Header options; nftables gets noverbose (see synth's header)."""
+    return f"{options} noverbose" if target == "nftables" else options
+
+
 def emit_zone_yaml(zone_name, data, terminal="log-accept", target="nftables", defs=None):
     merged_terms, warnings = merge_terms(data["ingress"], zone_name, data["hosts"], defs=defs)
 
@@ -642,7 +680,7 @@ def emit_zone_yaml(zone_name, data, terminal="log-accept", target="nftables", de
 
     filters = [
         {
-            "header": {"targets": {target: "mixed input"}},
+            "header": {"targets": {target: _options(target, "mixed input")}},
             "terms":  ingress_terms,
         }
     ]
@@ -659,7 +697,7 @@ def emit_zone_yaml(zone_name, data, terminal="log-accept", target="nftables", de
         eg_terminal["name"] += "-egress"
         egress_terms.append(eg_terminal)
         filters.append({
-            "header": {"targets": {target: "mixed output"}},
+            "header": {"targets": {target: _options(target, "mixed output")}},
             "terms":  egress_terms,
         })
 
@@ -709,16 +747,11 @@ def main():
 
     zones = build_zones(host_yamls, defs)
 
-    class NoAliasDumper(yaml.Dumper):
-        def ignore_aliases(self, data):
-            return True
-
     for zone_name, data in zones.items():
         out = emit_zone_yaml(zone_name, data, terminal=args.terminal, target=args.target, defs=defs)
         outpath = os.path.join(args.outdir, f"{zone_name}.yml")
         with open(outpath, "w") as f:
-            yaml.dump(out, f, Dumper=NoAliasDumper,
-                      default_flow_style=False, sort_keys=False)
+            dump_zone_yaml(out, f)
         allow_count = sum(
             1 for t in out["filters"][0]["terms"]
             if t.get("action", "accept").lower() not in ("drop", "deny")

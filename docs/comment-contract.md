@@ -19,6 +19,15 @@ Because they are indistinguishable text, "regenerate the comments" is unsafe:
 it cannot refresh the stale derived view without also destroying hand-written
 intent. The file has become a database with one untyped column.
 
+## Notes stay in the file
+
+firru writes its notes as `#` lines, never as a term's `comment:` key, and its
+nftables headers carry `noverbose`, so aclgen compiles no comment into the
+ruleset. A note is for the reviewer. On the host, anyone who can list the
+ruleset reads it, an intruder with root included, and nftables refuses a rule
+comment over 128 characters, which fails the whole file. A `comment:` an
+operator writes by hand is left out of the ruleset by the same header.
+
 ## The rule
 
 **Every comment line is typed by the source that regenerates it.** The type is
