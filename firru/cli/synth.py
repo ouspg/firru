@@ -360,10 +360,15 @@ def build_policy(host_token, terms, os_type, host_meta, notes=(), generator=None
     if zone:
         policy['metadata']['zone'] = zone
 
+    # nftables headers carry noverbose: aclgen then compiles no term comment
+    # into the ruleset. The comments are for the reviewer, in this file. On
+    # the host anyone who can list the ruleset reads them, which includes an
+    # intruder with root, and a comment over 128 characters makes nft refuse
+    # the whole file.
     # Input filter
     in_header = CommentedMap()
     if os_type == 'linux':
-        in_header['targets'] = {'nftables': 'mixed input DROP'}
+        in_header['targets'] = {'nftables': 'mixed input DROP noverbose'}
     elif os_type == 'windows':
         # `mixed` renders both families, icmpv6 included, from one filter;
         # `block` is the default deny, set as the profile's inbound policy,
@@ -371,7 +376,7 @@ def build_policy(host_token, terms, os_type, host_meta, notes=(), generator=None
         # Both need the aerleon fork (tests/test_aerleon_upstream.py).
         in_header['targets'] = {'windows_advfirewall': 'in mixed block'}
     else:
-        in_header['targets'] = {'nftables': 'mixed input DROP'}
+        in_header['targets'] = {'nftables': 'mixed input DROP noverbose'}
 
     # Windows gets no loopback term. The Windows Filtering Platform permits
     # loopback traffic implicitly -- a packet to 127.0.0.1 never reaches the
@@ -404,12 +409,12 @@ def build_policy(host_token, terms, os_type, host_meta, notes=(), generator=None
     # Output filter
     out_header = CommentedMap()
     if os_type == 'linux':
-        out_header['targets'] = {'nftables': 'mixed output'}
+        out_header['targets'] = {'nftables': 'mixed output noverbose'}
     elif os_type == 'windows':
         # no default: outbound keeps the host's own
         out_header['targets'] = {'windows_advfirewall': 'out mixed'}
     else:
-        out_header['targets'] = {'nftables': 'mixed output'}
+        out_header['targets'] = {'nftables': 'mixed output noverbose'}
 
     if generator:
         for header in (in_header, out_header):

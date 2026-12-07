@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/k8s-worker02_beg_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:57Z
 # Source suggestions changed: 3 | Log-drop candidates: 4
 metadata:
@@ -7,7 +7,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
 
 # [auto] 620 flows total | 369 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34, 2a07:1182:5:20::34) | 251 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33, 2a07:1182:5:20::33) | via: BGP/tcp/179
@@ -99,7 +99,7 @@ filters:
 
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         action: accept
@@ -186,20 +186,16 @@ filters:
           - k8s-worker04
         action: accept
 # [auto] 283 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (283 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (283 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (56 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 214 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 165 hits: k8s-worker04_beg_05_berylia_org (2a07:1182:5:20::34)
       - name: allow-tcp-WINDOWS-RPC-DYNAMI
@@ -210,12 +206,10 @@ filters:
           - k8s-worker04
         action: accept
 # [auto] 25656 hits: EXTERNAL (2a07:1181:95:95::4, 100.95.95.4) [never answered]
+# [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 2a07:1181:95:95::4/128 (12905 hits), 100.95.95.4/32 (12751 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
       - name: allow-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
-        comment: 'ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32:
-          2a07:1181:95:95::4/128 (12905 hits), 100.95.95.4/32 (12751 hits) -- 1 of
-          2 sit in one group, so a named group would cover most of this'
         action: accept
 # [auto] 303 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34) | 95 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30) | 94 hits: k8s-worker01_beg_05_berylia_org (100.97.5.31) | 27 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33)
       - name: allow-udp-DOCKER-SWARM

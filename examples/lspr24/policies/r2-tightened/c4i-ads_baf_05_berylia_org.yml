@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/c4i-ads_baf_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:59Z
 # Source suggestions changed: 2 | Log-drop candidates: 16
 metadata:
@@ -7,7 +7,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
 
 # [auto] 232569 flows total | 232569 hits: baf_15 (10.5.15.33) | via: CEPH-OSD/tcp/7000
@@ -169,7 +169,7 @@ filters:
 
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         action: accept
@@ -200,38 +200,28 @@ filters:
         destination-address: map-ads_baf_05_berylia_org
         action: accept
 # [auto] 283 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (283 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (283 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (56 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 5984 hits: EXTERNAL (100.95.95.4, 2a07:1181:95:95::4, 192.5.5.241, 192.36.148.17 and 20 more) [never answered]
+# [auto] ANY covers 24 unresolved dst: 24 addresses in 24 blocks, widest /4: 100.95.95.4/32 (2960 hits), 2a07:1181:95:95::4/128 (2958 hits), 2001::/20 (11 dst, 36 hits), 192.0.0.0/4 (11 dst, 30 hits) -- one group per address, so no summary narrows it and ANY stays
       - name: allow-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
-        comment: 'ANY covers 24 unresolved dst: 24 addresses in 24 blocks, widest
-          /4: 100.95.95.4/32 (2960 hits), 2a07:1181:95:95::4/128 (2958 hits), 2001::/20
-          (11 dst, 36 hits), 192.0.0.0/4 (11 dst, 30 hits) -- one group per address,
-          so no summary narrows it and ANY stays'
         action: accept
 # [auto] 183 hits: EXTERNAL (193.40.134.137, 193.40.133.134, 2a04:6f00:4::141, 2a10:1fc0:1::34f9:5fcf) [never answered]
+# [auto] ANY covers 4 unresolved dst: 4 addresses in 4 blocks, widest /32: 193.40.134.137/32 (48 hits), 193.40.133.134/32 (45 hits), 2a04:6f00:4::141/128 (45 hits), 2a10:1fc0:1::34f9:5fcf/128 (45 hits) -- one group per address, so no summary narrows it and ANY stays
       - name: allow-udp-NTP
         protocol: udp
         destination-port: NTP
-        comment: 'ANY covers 4 unresolved dst: 4 addresses in 4 blocks, widest /32:
-          193.40.134.137/32 (48 hits), 193.40.133.134/32 (45 hits), 2a04:6f00:4::141/128
-          (45 hits), 2a10:1fc0:1::34f9:5fcf/128 (45 hits) -- one group per address,
-          so no summary narrows it and ANY stays'
         action: accept
 # [auto] 389 hits: baf_15 (10.5.15.31) [never answered]
       - name: allow-udp-UDP_5000

@@ -211,6 +211,7 @@ filters:
         source-address:
           - LLMNR_SOURCES_V4
           - LLMNR_SOURCES_V6
+      # [auto] dynamic range, no term: tcp 62623 (MSExchangeDelivery.exe); tcp 62425, 64261, 64266 (MSExchangeMailboxAssistants.exe); tcp 55871, 62413, 62601 (w3wp.exe)
       - name: drop-ANY
         action: deny
         platform-exclude:

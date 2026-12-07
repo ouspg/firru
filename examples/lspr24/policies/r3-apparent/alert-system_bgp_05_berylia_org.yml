@@ -5,7 +5,7 @@ metadata:
 filters:
 - header:
     targets:
-      nftables: mixed input DROP
+      nftables: mixed input DROP noverbose
   terms:
   - name: allow-tcp-SSH
     protocol: tcp

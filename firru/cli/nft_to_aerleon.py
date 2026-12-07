@@ -221,7 +221,7 @@ def convert(doc, defs, zone_prefix=None, counters=True, host=None, zone=None):
         if zone:
             meta["zone"] = zone
         doc_out["metadata"] = meta
-    doc_out["filters"] = [{"header": {"targets": {"nftables": "mixed input"}},
+    doc_out["filters"] = [{"header": {"targets": {"nftables": "mixed input noverbose"}},
                            "terms": terms}]
     return doc_out, stats
 

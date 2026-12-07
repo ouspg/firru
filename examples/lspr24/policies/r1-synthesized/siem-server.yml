@@ -4,7 +4,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK
@@ -47,6 +47,7 @@ filters:
         destination-port: SYSLOG
         action: accept
         source-address: ANY_V4
+      # [auto] dynamic range, no term: tcp 55000 (python3)
       - name: drop-ANY
         action: deny
         counter: drop-ANY
@@ -54,7 +55,7 @@ filters:
 # egress
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK

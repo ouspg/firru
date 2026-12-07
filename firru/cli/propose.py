@@ -1017,7 +1017,7 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
             else f"allow-{proto}-{svc[:18]}"
         )
         t = CommentedMap()
-        t.yaml_set_start_comment(tagged(TAG_AUTO, comment))
+        notes = [comment]
         t["name"]     = term_name
         t["protocol"] = proto
         if svc.upper() != proto.upper():
@@ -1030,11 +1030,15 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
 
         # Raw unresolved destinations go in a comment (aerleon takes no inline
         # addresses). A CDN has no common prefix by design, so the ASN grouping
-        # is the one that says anything here.
+        # is the one that says anything here. The note is for the reviewer, so
+        # it goes with the other review lines above the term, not in the
+        # term's `comment:`, which aclgen compiles into the rule: nftables
+        # refuses a rule comment over 128 characters, and `nft -f` then loads
+        # none of the file.
         note = unresolved_note(ip_counter, annotator, dns_store=dns_store,
                                asn_db=asn_db, noun="dst")
         if note:
-            t["comment"] = note
+            notes.append(note)
             if any_rows is not None:
                 any_rows.append((host_token, term_name,
                                  external_counts(ip_counter, annotator)))
@@ -1042,7 +1046,8 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
             raw_note = ", ".join(
                 f"{ip} ({h}h)" for ip, h in sorted(raw_ips.items(), key=lambda x: -x[1])[:4]
             )
-            t["comment"] = f"unresolved: {raw_note}"
+            notes.append(f"unresolved: {raw_note}")
+        t.yaml_set_start_comment("\n".join(tagged(TAG_AUTO, n) for n in notes))
 
         t["action"] = "accept"
         terms.append(t)

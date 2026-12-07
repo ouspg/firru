@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/lemonldapng_int_beg_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:49Z
 # Source suggestions changed: 2 | Log-drop candidates: 0
 metadata:
@@ -9,7 +9,7 @@ metadata:
 filters:
 - header:
     targets:
-      nftables: mixed input DROP
+      nftables: mixed input DROP noverbose
   terms:
 
 # [auto] 3611 flows total | 3611 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: HTTP/tcp/80
@@ -57,7 +57,7 @@ filters:
 
 - header:
     targets:
-      nftables: mixed output
+      nftables: mixed output noverbose
   terms:
   - name: allow-loopback
     action: accept
@@ -84,20 +84,16 @@ filters:
     - dc2_int_beg_05_berylia_org
     action: accept
 # [auto] 283 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (283 hits) -- a single destination: name it or deny it, ANY is not the answer either way
   - name: allow-tcp-TCP_1514
     protocol: tcp
     destination-port: TCP_1514
-    comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-      (283 hits) -- a single destination: name it or deny it, ANY is not the answer
-      either way'
     action: accept
 # [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
   - name: allow-tcp-TCP_1515
     protocol: tcp
     destination-port: TCP_1515
-    comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-      (56 hits) -- a single destination: name it or deny it, ANY is not the answer
-      either way'
     action: accept
 # [auto] 181 hits: dc2_int_beg_05_berylia_org (10.5.12.3, 2a07:1182:5:12::3) [3 unanswered] | 162 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2, 10.5.12.2)
   - name: allow-udp-DNS-UDP

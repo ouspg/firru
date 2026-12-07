@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/siem-server.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/siem-server.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], none for this host
 # Source suggestions changed: 0 | Log-drop candidates: 5
 metadata:
@@ -9,7 +9,7 @@ metadata:
 filters:
 - header:
     targets:
-      nftables: mixed input DROP
+      nftables: mixed input DROP noverbose
   terms:
 
 # [auto] no flows observed in window — source unchanged
@@ -34,7 +34,7 @@ filters:
 
 - header:
     targets:
-      nftables: mixed output
+      nftables: mixed output noverbose
   terms:
   - name: allow-loopback
     action: accept

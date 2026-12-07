@@ -8,34 +8,28 @@ metadata:
 filters:
 - header:
     targets:
-      nftables: mixed input
+      nftables: mixed input noverbose
   terms:
   - name: allow-icmp-any-shared
     protocol: icmp
     action: accept
-    destination-address: fiveg-ue-bgp01_sac_bgp_05_berylia_org fiveg-ue-bgp02_sac_bgp_05_berylia_org
-      fiveg-ue-bgp03_sac_bgp_05_berylia_org
+    destination-address: fiveg-ue-bgp01_sac_bgp_05_berylia_org fiveg-ue-bgp02_sac_bgp_05_berylia_org fiveg-ue-bgp03_sac_bgp_05_berylia_org
   - name: allow-icmpv6-any-shared
     protocol: icmpv6
     action: accept
-    destination-address: fiveg-ue-bgp01_sac_bgp_05_berylia_org fiveg-ue-bgp02_sac_bgp_05_berylia_org
-      fiveg-ue-bgp03_sac_bgp_05_berylia_org
+    destination-address: fiveg-ue-bgp01_sac_bgp_05_berylia_org fiveg-ue-bgp02_sac_bgp_05_berylia_org fiveg-ue-bgp03_sac_bgp_05_berylia_org
   - name: allow-tcp-SSH-shared
     protocol: tcp
     destination-port: SSH
     action: accept
     source-address:
     - MGMT_HOSTS
-    destination-address: fiveg-ue-bgp01_sac_bgp_05_berylia_org fiveg-ue-bgp02_sac_bgp_05_berylia_org
-      fiveg-ue-bgp03_sac_bgp_05_berylia_org
+    destination-address: fiveg-ue-bgp01_sac_bgp_05_berylia_org fiveg-ue-bgp02_sac_bgp_05_berylia_org fiveg-ue-bgp03_sac_bgp_05_berylia_org
+# Ghost host catch-all: drops traffic to IPs in bgp_sac_8 not matched by any allow term above.  All legitimate hosts should appear in policies/pol/ and be covered by explicit allow terms.
   - name: drop-ghost-hosts
     action: deny
     destination-address: bgp_sac_8
-    comment: 'Ghost host catch-all: drops traffic to IPs in bgp_sac_8 not matched
-      by any allow term above.  All legitimate hosts should appear in policies/pol/
-      and be covered by explicit allow terms.'
+# INITIAL DEPLOYMENT: accept + log all unmatched traffic. Promote to log-drop (--terminal log-drop) once rules are stable.
   - name: log-accept-ANY
     action: accept
     logging: true
-    comment: 'INITIAL DEPLOYMENT: accept + log all unmatched traffic. Promote to log-drop
-      (--terminal log-drop) once rules are stable.'

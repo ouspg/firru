@@ -4,7 +4,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK
@@ -46,7 +46,7 @@ filters:
 # egress
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK

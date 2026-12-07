@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/ws1-beg02_int_beg_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:59Z
 # Source suggestions changed: 1 | Log-drop candidates: 11
 metadata:
@@ -117,20 +117,16 @@ filters:
     - dc2_int_beg_05_berylia_org
     action: accept
 # [auto] 7 hits: EXTERNAL (2a02:26f0:e2::5f65:8e20)
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /128: 2a02:26f0:e2::5f65:8e20/128 (7 hits) -- a single destination: name it or deny it, ANY is not the answer either way
   - name: allow-tcp-HTTP
     protocol: tcp
     destination-port: HTTP
-    comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /128: 2a02:26f0:e2::5f65:8e20/128
-      (7 hits) -- a single destination: name it or deny it, ANY is not the answer
-      either way'
     action: accept
 # [auto] 12 hits: EXTERNAL (1.0.0.1, 1.1.1.1, 8.8.4.4, 8.8.8.8 and 2 more) [never answered]
+# [auto] ANY covers 6 unresolved dst: 6 addresses in 6 blocks, widest /15: 1.0.0.0/15 (2 dst, 4 hits), 8.8.0.0/20 (2 dst, 4 hits), 9.9.9.9/32 (2 hits), 149.112.112.112/32 (2 hits) -- one group per address, so no summary narrows it and ANY stays
   - name: allow-tcp-HTTPS
     protocol: tcp
     destination-port: HTTPS
-    comment: 'ANY covers 6 unresolved dst: 6 addresses in 6 blocks, widest /15: 1.0.0.0/15
-      (2 dst, 4 hits), 8.8.0.0/20 (2 dst, 4 hits), 9.9.9.9/32 (2 hits), 149.112.112.112/32
-      (2 hits) -- one group per address, so no summary narrows it and ANY stays'
     action: accept
 # [auto] 39 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2)
   - name: allow-tcp-KERBEROS-TCP

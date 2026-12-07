@@ -4,7 +4,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK
@@ -49,6 +49,7 @@ filters:
         destination-port: WINDOWS-WINRM-UNCONFIGURED
         action: accept
         source-address: ANY
+      # [auto] dynamic range, no term: tcp 52914 (owncloud.exe); tcp 49666, 49667, 49671, 52429 (svchost.exe)
       - name: drop-ANY
         action: deny
         counter: drop-ANY
@@ -56,7 +57,7 @@ filters:
 # egress
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK

@@ -4,7 +4,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK
@@ -23,6 +23,7 @@ filters:
         action: accept
         source-address:
           - MGMT_HOSTS
+      # [auto] dynamic range, no term: udp 39394, 55414 (nr-ue)
       - name: drop-ANY
         action: deny
         counter: drop-ANY
@@ -30,7 +31,7 @@ filters:
 # egress
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK

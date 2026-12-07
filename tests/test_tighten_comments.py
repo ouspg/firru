@@ -112,3 +112,20 @@ def test_a_term_with_no_source_tightens_like_an_any_term():
     buf = io.StringIO()
     y.dump({"terms": tightened}, buf)
     assert "source-address: app1  # was: ANY" in buf.getvalue()
+
+
+def test_an_egress_note_is_a_review_line_not_a_rule_comment():
+    """The unresolved-destination note is for the reviewer. As a term
+    `comment:` aclgen would compile it into the ruleset, where anyone who can
+    list it reads it, and nftables refuses one over 128 characters."""
+    from collections import Counter
+
+    from firru.cli.propose import build_egress_terms
+
+    terms = build_egress_terms({("tcp", "HTTPS"): Counter({"203.0.113.7": 914})},
+                               StubAnnotator(), StubDefs())
+    term = next(t for t in terms if t["name"] == "allow-tcp-HTTPS")
+    assert "comment" not in term
+    buf = io.StringIO()
+    _yaml().dump({"terms": terms}, buf)
+    assert "# [auto] ANY covers 1 unresolved dst" in buf.getvalue()

@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/ws3-beg05_int_beg_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:55Z
 # Source suggestions changed: 0 | Log-drop candidates: 3
 metadata:
@@ -7,7 +7,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
 
 # [auto] no flows observed in window — source unchanged
@@ -75,7 +75,7 @@ filters:
 
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         action: accept
@@ -147,13 +147,10 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 74 hits: EXTERNAL (2001:1b28:1:5::132, 2001:1b28:1:5::131, 212.7.1.131, 212.7.1.132 and 1 more) [never answered]
+# [auto] ANY covers 5 unresolved dst: 5 addresses in 3 blocks, widest /29: 212.7.1.128/29 (2 dst, 28 hits), 2001:1b28:1:5::132/128 (17 hits), 2001:1b28:1:5::131/128 (16 hits), 193.40.134.137/32 (13 hits) -- 5 addresses spread over 3 groups, largest 2: too scattered to name, so ANY stays
       - name: allow-udp-NTP
         protocol: udp
         destination-port: NTP
-        comment: 'ANY covers 5 unresolved dst: 5 addresses in 3 blocks, widest /29:
-          212.7.1.128/29 (2 dst, 28 hits), 2001:1b28:1:5::132/128 (17 hits), 2001:1b28:1:5::131/128
-          (16 hits), 193.40.134.137/32 (13 hits) -- 5 addresses spread over 3 groups,
-          largest 2: too scattered to name, so ANY stays'
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready; unnamed ports only this allows: tcp/32956 (1 hits, 1 dst), tcp/33142 (1 hits, 1 dst), tcp/33472 (1 hits, 1 dst), tcp/33556 (1 hits, 1 dst), tcp/33770 (1 hits, 1 dst), tcp/33844 (1 hits, 1 dst), tcp/34138 (1 hits, 1 dst), tcp/34418 (1 hits, 1 dst) and 27 more -- name them (firru edit-services add) to get terms
       - name: allow-ANY
