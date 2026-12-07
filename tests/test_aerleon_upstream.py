@@ -40,6 +40,7 @@ def defs(tmp_path_factory):
           ANY_V4:   {values: [{address: 0.0.0.0/0}]}
           ANY_V6:   {values: [{address: '::/0'}]}
           LOOPBACK: {values: [{address: 127.0.0.0/8}, {address: '::1/128'}]}
+          DUAL:     {values: [{address: 192.0.2.10/32}, {address: '2001:db8::10/128'}]}
     """))
     return naming.Naming(str(d))
 
@@ -113,3 +114,16 @@ def test_windows_mixed_renders_both_icmp_families(defs):
         for proto in ("protocol=icmpv4", "protocol=icmpv6"):
             assert any(proto in line and direction in line
                        for line in out.splitlines()), (direction, proto)
+
+
+def test_a_bare_icmp_term_pairs_only_with_ipv4_addresses(defs):
+    """propose writes `allow-icmp-ICMP` egress terms whose destinations are
+    dual-stack hosts. Stock renders `ip6 daddr ... ip protocol icmp`, which nft
+    refuses, and `nft -f` then loads none of the file. (fork: upstream PR
+    #545, "pair a bare icmp protocol match only with IPv4 addresses")"""
+    doc = {"filters": [{"header": {"targets": {"nftables": "mixed output noverbose"}},
+                        "terms": [{"name": "allow-icmp-ICMP", "protocol": "icmp",
+                                   "destination-address": "DUAL", "action": "accept"}]}]}
+    rules = chain(compile_doc(doc, defs), "allow-icmp-ICMP")
+    assert any(r.startswith("ip daddr 192.0.2.10/32 ip protocol icmp") for r in rules), rules
+    assert not any(r.startswith("ip6") and "ip protocol" in r for r in rules), rules
