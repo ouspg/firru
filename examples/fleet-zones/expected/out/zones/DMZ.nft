@@ -1,10 +1,8 @@
 table inet filtering_policies {
     chain allow-icmp-any-shared {
         ip daddr { 10.20.1.10/32, 10.20.1.11/32, 10.20.1.12/32 } ip protocol icmp ct state new accept
-        ip6 daddr { 2001:db8:20:1::a/128, 2001:db8:20:1::b/128, 2001:db8:20:1::c/128 } ip protocol icmp ct state new accept
     }
     chain allow-icmpv6-any-shared {
-        ip daddr { 10.20.1.10/32, 10.20.1.11/32, 10.20.1.12/32 } meta l4proto icmpv6 accept
         ip6 daddr { 2001:db8:20:1::a/128, 2001:db8:20:1::b/128, 2001:db8:20:1::c/128 } meta l4proto icmpv6 accept
     }
     chain allow-tcp-SSH-shared {

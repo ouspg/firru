@@ -13,7 +13,7 @@ dependencies = [
     # The fork is 1.18.0 plus fixes not yet merged upstream. Which ones firru
     # relies on is pinned by tests/test_aerleon_upstream.py: when that file
     # passes on a stock release, depend on the release instead.
-    "aerleon @ git+https://github.com/ppietikainen/aerleon@firru-1.0.0",
+    "aerleon @ git+https://github.com/ppietikainen/aerleon@firru-1.0.1",
     "jc>=1.26.1",            # conntrack parser
     "requests",
     "ruyaml",
