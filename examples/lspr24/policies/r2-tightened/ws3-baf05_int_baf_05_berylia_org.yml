@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/ws3-baf05_int_baf_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:57Z
 # Source suggestions changed: 0 | Log-drop candidates: 3
 metadata:
@@ -7,7 +7,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
 
 # [auto] no flows observed in window — source unchanged
@@ -75,7 +75,7 @@ filters:
 
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         action: accept
@@ -133,20 +133,16 @@ filters:
           - dc2_int_baf_05_berylia_org
         action: accept
 # [auto] 282 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (282 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (282 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 55 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (55 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (55 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 4 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [1 unanswered]
       - name: allow-tcp-WINDOWS-RPC-DYNAMI
@@ -163,12 +159,10 @@ filters:
           - dc2_int_baf_05_berylia_org
         action: accept
 # [auto] 3 hits: EXTERNAL (193.40.134.137, 212.7.1.131, 2620:2d:4000:1::3f) [never answered]
+# [auto] ANY covers 3 unresolved dst: 3 addresses in 3 blocks, widest /32: 193.40.134.137/32 (1 hit), 212.7.1.131/32 (1 hit), 2620:2d:4000:1::3f/128 (1 hit) -- one group per address, so no summary narrows it and ANY stays
       - name: allow-udp-NTP
         protocol: udp
         destination-port: NTP
-        comment: 'ANY covers 3 unresolved dst: 3 addresses in 3 blocks, widest /32:
-          193.40.134.137/32 (1 hit), 212.7.1.131/32 (1 hit), 2620:2d:4000:1::3f/128
-          (1 hit) -- one group per address, so no summary narrows it and ANY stays'
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready; unnamed ports only this allows: tcp/42524 (1 hits, 1 dst), tcp/46260 (1 hits, 1 dst) -- name them (firru edit-services add) to get terms
       - name: allow-ANY

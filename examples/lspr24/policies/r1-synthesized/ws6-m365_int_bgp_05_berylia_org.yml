@@ -4,7 +4,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK
@@ -42,6 +42,7 @@ filters:
         source-address:
           - MDNS_SOURCES_V4
           - MDNS_SOURCES_V6
+      # [auto] dynamic range, no term: udp 38604, 45582 (avahi-daemon); udp 44877 (org)
       - name: drop-ANY
         action: deny
         counter: drop-ANY
@@ -49,7 +50,7 @@ filters:
 # egress
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK

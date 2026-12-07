@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/ws2-beg02_int_beg_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:56Z
 # Source suggestions changed: 0 | Log-drop candidates: 1
 metadata:
@@ -7,7 +7,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
 
 # [auto] no flows observed in window — source unchanged
@@ -70,7 +70,7 @@ filters:
 
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         action: accept
@@ -105,12 +105,10 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 136 hits: EXTERNAL (2a02:26f0:e2::6854:9848, 62.115.252.176) [60 unanswered]
+# [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 2a02:26f0:e2::6854:9848/128 (76 hits), 62.115.252.176/32 (60 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
       - name: allow-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
-        comment: 'ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32:
-          2a02:26f0:e2::6854:9848/128 (76 hits), 62.115.252.176/32 (60 hits) -- 1
-          of 2 sit in one group, so a named group would cover most of this'
         action: accept
 # [auto] 37 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3)
       - name: allow-tcp-KERBEROS-TCP

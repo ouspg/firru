@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/dc1_int_beg_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:59Z
 # Source suggestions changed: 9 | Log-drop candidates: 12
 metadata:
@@ -308,12 +308,10 @@ filters:
         destination-address: adcs-beg_int_beg_05_berylia_org
         action: accept
 # [auto] 192292 hits: EXTERNAL (2a07:1181:95:95::4, 100.95.95.4) [never answered] | 5124 hits: dc2_int_beg_05_berylia_org (10.5.12.3, 2a07:1182:5:12::3) [5 unanswered]
+# [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 2a07:1181:95:95::4/128 (96252 hits), 100.95.95.4/32 (96040 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
       - name: allow-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
-        comment: 'ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32:
-          2a07:1181:95:95::4/128 (96252 hits), 100.95.95.4/32 (96040 hits) -- 1 of
-          2 sit in one group, so a named group would cover most of this'
         action: accept
 # [auto] 65 hits: beg_int_12 (10.5.12.255) [never answered]
       - name: allow-udp-NETBIOS-DGM-LEGACY

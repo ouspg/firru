@@ -190,6 +190,7 @@ filters:
         source-address:
           - LLMNR_SOURCES_V4
           - LLMNR_SOURCES_V6
+      # [auto] dynamic range, no term: tcp 49673 (spoolsv.exe)
       - name: drop-ANY
         action: deny
         platform-exclude:

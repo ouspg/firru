@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/owncloud_beg_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/owncloud_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:02Z to 2024-03-07T05:59:57Z
 # Source suggestions changed: 4 | Log-drop candidates: 4
 metadata:
@@ -7,7 +7,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
 
 # [auto] 2700 flows total | 1800 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | 900 hits: BEG_INT_12_GT (10.5.12.250) | via: SSH/tcp/22
@@ -93,7 +93,7 @@ filters:
 
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         action: accept
@@ -113,36 +113,28 @@ filters:
           - beg_5
         action: accept
 # [auto] 3112 hits: EXTERNAL (2a07:1181:95:95::4)
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /128: 2a07:1181:95:95::4/128 (3112 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-DNS-TCP
         protocol: tcp
         destination-port: DNS-TCP
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /128:
-          2a07:1181:95:95::4/128 (3112 hits) -- a single destination: name it or deny
-          it, ANY is not the answer either way'
         action: accept
 # [auto] 284 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (284 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (284 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-          (56 hits) -- a single destination: name it or deny it, ANY is not the answer
-          either way'
         action: accept
 # [auto] 76152 hits: EXTERNAL (100.95.95.4) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.95.95.4/32 (76152 hits) -- a single destination: name it or deny it, ANY is not the answer either way
       - name: allow-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
-        comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.95.95.4/32
-          (76152 hits) -- a single destination: name it or deny it, ANY is not the
-          answer either way'
         action: accept
 # [auto] 65 hits: beg_5 (100.97.5.63) [never answered]
       - name: allow-udp-NETBIOS-DGM-LEGACY
@@ -151,13 +143,10 @@ filters:
         destination-address: beg_5
         action: accept
 # [auto] 392 hits: EXTERNAL (193.40.133.134, 193.40.134.137, 212.7.1.131, 212.7.1.132 and 6 more) [never answered]
+# [auto] ANY covers 10 unresolved dst: 10 addresses in 6 blocks, widest /16: 193.40.0.0/16 (3 dst, 157 hits), 212.7.1.128/29 (2 dst, 152 hits), 2001:1b28:1:5::130/126 (2 dst, 80 hits), 185.125.190.56/30 (3 dst, 3 hits) -- 10 addresses spread over 6 groups, largest 3: too scattered to name, so ANY stays
       - name: allow-udp-NTP
         protocol: udp
         destination-port: NTP
-        comment: 'ANY covers 10 unresolved dst: 10 addresses in 6 blocks, widest /16:
-          193.40.0.0/16 (3 dst, 157 hits), 212.7.1.128/29 (2 dst, 152 hits), 2001:1b28:1:5::130/126
-          (2 dst, 80 hits), 185.125.190.56/30 (3 dst, 3 hits) -- 10 addresses spread
-          over 6 groups, largest 3: too scattered to name, so ANY stays'
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
       - name: allow-ANY

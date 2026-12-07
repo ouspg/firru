@@ -4,7 +4,7 @@ metadata:
 filters:
   - header:
       targets:
-        nftables: mixed input DROP
+        nftables: mixed input DROP noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK
@@ -42,6 +42,7 @@ filters:
         destination-port: TCP_18336
         action: accept
         source-address: ANY
+      # [auto] dynamic range, no term: tcp 48001 (16f8bed9-b928)
       - name: drop-ANY
         action: deny
         counter: drop-ANY
@@ -49,7 +50,7 @@ filters:
 # egress
   - header:
       targets:
-        nftables: mixed output
+        nftables: mixed output noverbose
     terms:
       - name: allow-loopback
         source-address: LOOPBACK

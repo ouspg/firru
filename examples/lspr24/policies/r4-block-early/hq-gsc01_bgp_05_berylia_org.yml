@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/hq-gsc01_bgp_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:59Z
 # Source suggestions changed: 2 | Log-drop candidates: 6
 metadata:
@@ -9,7 +9,7 @@ metadata:
 filters:
 - header:
     targets:
-      nftables: mixed input DROP
+      nftables: mixed input DROP noverbose
   terms:
 
 # [auto] 5400 flows total | 3600 hits: BGP_20_GT (10.5.20.250, 2a07:1182:5:f20::250) | 1800 hits: BGP_INT_GT (10.5.13.250, 2a07:1182:5:13::250) | via: SSH/tcp/22
@@ -53,7 +53,7 @@ filters:
 
 - header:
     targets:
-      nftables: mixed output
+      nftables: mixed output noverbose
   terms:
   - name: allow-loopback
     action: accept
@@ -73,20 +73,16 @@ filters:
     - bgp_20
     action: accept
 # [auto] 4408 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (4408 hits) -- a single destination: name it or deny it, ANY is not the answer either way
   - name: allow-tcp-TCP_1514
     protocol: tcp
     destination-port: TCP_1514
-    comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-      (4408 hits) -- a single destination: name it or deny it, ANY is not the answer
-      either way'
     action: accept
 # [auto] 883 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (883 hits) -- a single destination: name it or deny it, ANY is not the answer either way
   - name: allow-tcp-TCP_1515
     protocol: tcp
     destination-port: TCP_1515
-    comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-      (883 hits) -- a single destination: name it or deny it, ANY is not the answer
-      either way'
     action: accept
 # [auto] 390 hits: bgp_20 (10.5.20.30)
   - name: allow-tcp-TCP_4532
@@ -101,21 +97,16 @@ filters:
     destination-address: bgp_20
     action: accept
 # [auto] 72711 hits: EXTERNAL (100.95.95.4, 2a07:1181:95:95::4) [never answered]
+# [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 100.95.95.4/32 (39006 hits), 2a07:1181:95:95::4/128 (33705 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
   - name: allow-udp-DNS-UDP
     protocol: udp
     destination-port: DNS-UDP
-    comment: 'ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 100.95.95.4/32
-      (39006 hits), 2a07:1181:95:95::4/128 (33705 hits) -- 1 of 2 sit in one group,
-      so a named group would cover most of this'
     action: accept
 # [auto] 351 hits: EXTERNAL (193.40.0.5, 193.40.134.137, 2001:1b28:1:5::131, 2001:1b28:1:5::132 and 4 more) [never answered]
+# [auto] ANY covers 8 unresolved dst: 8 addresses in 5 blocks, widest /16: 193.40.0.0/16 (2 dst, 152 hits), 2001:1b28:1:5::130/126 (2 dst, 152 hits), 2620:2d:4000:1::3f/128 (44 hits), 185.125.190.56/30 (3 dst, 3 hits) -- 8 addresses spread over 5 groups, largest 3: too scattered to name, so ANY stays
   - name: allow-udp-NTP
     protocol: udp
     destination-port: NTP
-    comment: 'ANY covers 8 unresolved dst: 8 addresses in 5 blocks, widest /16: 193.40.0.0/16
-      (2 dst, 152 hits), 2001:1b28:1:5::130/126 (2 dst, 152 hits), 2620:2d:4000:1::3f/128
-      (44 hits), 185.125.190.56/30 (3 dst, 3 hits) -- 8 addresses spread over 5 groups,
-      largest 3: too scattered to name, so ANY stays'
     action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
   - name: allow-ANY

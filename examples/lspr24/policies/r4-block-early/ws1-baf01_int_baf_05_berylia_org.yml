@@ -1,4 +1,4 @@
-# firru tighten output — review and copy changes to policies/pol/ws1-baf01_int_baf_05_berylia_org.yml
+# firru propose output — review and copy changes to policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:59Z
 # Source suggestions changed: 1 | Log-drop candidates: 11
 metadata:
@@ -117,12 +117,10 @@ filters:
     - dc2_int_baf_05_berylia_org
     action: accept
 # [auto] 6 hits: EXTERNAL (1.0.0.1, 1.1.1.1, 8.8.4.4, 8.8.8.8 and 2 more) [never answered]
+# [auto] ANY covers 6 unresolved dst: 6 addresses in 6 blocks, widest /15: 1.0.0.0/15 (2 dst, 2 hits), 8.8.0.0/20 (2 dst, 2 hits), 9.9.9.9/32 (1 hit), 149.112.112.112/32 (1 hit) -- one group per address, so no summary narrows it and ANY stays
   - name: allow-tcp-HTTPS
     protocol: tcp
     destination-port: HTTPS
-    comment: 'ANY covers 6 unresolved dst: 6 addresses in 6 blocks, widest /15: 1.0.0.0/15
-      (2 dst, 2 hits), 8.8.0.0/20 (2 dst, 2 hits), 9.9.9.9/32 (1 hit), 149.112.112.112/32
-      (1 hit) -- one group per address, so no summary narrows it and ANY stays'
     action: accept
 # [auto] 45 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3) | 28 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2)
   - name: allow-tcp-KERBEROS-TCP
@@ -141,20 +139,16 @@ filters:
     - dc2_int_baf_05_berylia_org
     action: accept
 # [auto] 1318 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (1318 hits) -- a single destination: name it or deny it, ANY is not the answer either way
   - name: allow-tcp-TCP_1514
     protocol: tcp
     destination-port: TCP_1514
-    comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-      (1318 hits) -- a single destination: name it or deny it, ANY is not the answer
-      either way'
     action: accept
 # [auto] 262 hits: EXTERNAL (100.100.108.30) [never answered]
+# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (262 hits) -- a single destination: name it or deny it, ANY is not the answer either way
   - name: allow-tcp-TCP_1515
     protocol: tcp
     destination-port: TCP_1515
-    comment: 'ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32
-      (262 hits) -- a single destination: name it or deny it, ANY is not the answer
-      either way'
     action: accept
 # [auto] 369 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2) | 20 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3) | 1 hits: BAF_INT_GT (2a07:1182:5:11::250)
   - name: allow-tcp-WINDOWS-RPC-DYNAMI
