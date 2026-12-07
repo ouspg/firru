@@ -1,10 +1,8 @@
 table inet filtering_policies {
     chain jump1-allow-icmp {
         ip daddr 10.20.9.10/32 ip protocol icmp ct state new accept
-        ip6 daddr 2001:db8:20:9::a/128 ip protocol icmp ct state new accept
     }
     chain jump1-allow-icmpv6 {
-        ip daddr 10.20.9.10/32 meta l4proto icmpv6 accept
         ip6 daddr 2001:db8:20:9::a/128 meta l4proto icmpv6 accept
     }
     chain jump1-allow-udp-DHCP-CLIENT {
