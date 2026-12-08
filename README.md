@@ -230,10 +230,14 @@ with `examples/*/expected/`.
 
 ## Citing
 
-<!-- Fill in on publication: the DTRAP reference, or the self-archived/arXiv one if DTRAP is delayed. -->
+Pekka Pietikäinen. *firru: A Continuous Pipeline for Making Firewall Policy
+Meet Practice.* arXiv:2612.10437, 2026.
+[doi:10.48550/arXiv.2612.10437](https://doi.org/10.48550/arXiv.2612.10437)
 
-*firru: A Continuous Pipeline for Making Firewall Policy Meet Practice.*
-Reference to follow on publication.
+`CITATION.cff` has the same reference. Each release is also archived on
+Zenodo. The stock-image baselines are a separate dataset,
+[firru-os-baselines](https://github.com/ouspg/firru-os-baselines)
+([doi:10.5281/zenodo.24919715](https://doi.org/10.5281/zenodo.24919715)).
 
 ## License
 
