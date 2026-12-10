@@ -160,12 +160,17 @@ enforced-diff: enforced
 # A host whose addresses the inventory lacks has no evidence either way, and
 # keeps its terms. R2 already marks the same set (`log-drop candidate`), from
 # its own pass over the flows; verify/r4_marks.py fails unless the two agree.
+# The edits are kept in reports/block-early/, one script per host that has
+# any: what R4 removed where, each line with its reason.
 block-early: flows
-	rm -rf policies/r4-block-early && cp -r policies/r2-tightened policies/r4-block-early
+	rm -rf policies/r4-block-early reports/block-early
+	cp -r policies/r2-tightened policies/r4-block-early && mkdir -p reports/block-early
 	@for f in policies/r2-tightened/*.yml; do \
+	  e=reports/block-early/$$(basename "$$f" .yml).sh; \
 	  { firru diff "$$f" "$$f" --defs def/ --window $(LEARN) --zero-evidence -o sh || true; } \
 	    | { grep '^firru rm .*# zero-evidence' || true; } \
-	    | sed 's#policies/r2-tightened/#policies/r4-block-early/#' | sh > /dev/null; \
+	    | sed 's#policies/r2-tightened/#policies/r4-block-early/#' > "$$e"; \
+	  if [ -s "$$e" ]; then sh "$$e" > /dev/null; else rm -f "$$e"; fi; \
 	done
 	python3 verify/r4_marks.py policies/r2-tightened policies/r4-block-early
 
