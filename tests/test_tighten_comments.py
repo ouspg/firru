@@ -149,3 +149,67 @@ def test_an_egress_note_is_a_review_line_not_a_rule_comment():
     buf = io.StringIO()
     _yaml().dump({"terms": terms}, buf)
     assert "# [auto] ANY covers 1 unresolved dst" in buf.getvalue()
+
+
+def test_a_pinned_term_keeps_its_source_and_says_what_tightening_would_set():
+    # A port the site scores stays open to whoever it was open to: the
+    # check's address is not the service's users, only the one client a
+    # quiet window saw. The comment keeps the client list for review.
+    class Host(StubAnnotator):
+        def annotate_ip(self, ip):
+            return {"type": "HOST", "host": "checker", "ip": ip}
+    y = _yaml()
+    terms = y.load("terms:\n"
+                   "  - name: allow-tcp-HTTPS\n    protocol: tcp\n"
+                   "    destination-port: HTTPS\n    action: accept\n"
+                   "  - name: allow-tcp-POSTGRES\n    protocol: tcp\n"
+                   "    destination-port: POSTGRES\n    action: accept\n")["terms"]
+    flows = {("tcp", "HTTPS"): {"10.0.0.9": 600}}
+    pin = lambda t: "the site scores tcp/443 (check)" if t["name"] == "allow-tcp-HTTPS" else None
+    tightened, unused, changed = tighten_ingress(terms, ingress_flows=flows,
+                                                 annotator=Host(), defs=StubDefs(),
+                                                 pinned=pin)
+    assert changed == 0
+    assert [u["svc"] for u in unused] == ["POSTGRES"]
+    https = next(t for t in tightened if t["name"] == "allow-tcp-HTTPS")
+    assert "source-address" not in https
+    buf = io.StringIO()
+    y.dump({"terms": tightened}, buf)
+    out = buf.getvalue()
+    assert ("pinned, the site scores tcp/443 (check) — source unchanged; "
+            "tightening would set: checker") in out
+
+
+def test_a_pinned_term_nothing_matched_is_not_a_log_drop_candidate():
+    y = _yaml()
+    terms = y.load("terms:\n  - name: allow-tcp-SSH\n    protocol: tcp\n"
+                   "    destination-port: SSH\n    action: accept\n")["terms"]
+    tightened, unused, _ = tighten_ingress(terms, ingress_flows={},
+                                           annotator=StubAnnotator(), defs=StubDefs(),
+                                           pinned=lambda t: "its [score] note")
+    assert unused == []
+    buf = io.StringIO()
+    y.dump({"terms": tightened}, buf)
+    out = buf.getvalue()
+    assert "pinned, its [score] note" in out and "log-drop candidate" not in out
+
+
+def test_a_pinned_restricted_term_gains_its_checker_and_loses_nothing():
+    # A management term limited to the zone's administrators, scored by a
+    # checker from another zone: narrowing would drop the administrators,
+    # keeping it as it is would fail the check.
+    class Host(StubAnnotator):
+        def annotate_ip(self, ip):
+            return {"type": "HOST", "host": "checker", "ip": ip}
+    y = _yaml()
+    terms = y.load("terms:\n  - name: allow-tcp-SSH\n    protocol: tcp\n"
+                   "    destination-port: SSH\n    source-address: [ADMINS]\n"
+                   "    action: accept\n")["terms"]
+    tightened, _, changed = tighten_ingress(
+        terms, ingress_flows={("tcp", "SSH"): {"10.0.0.9": 50}},
+        annotator=Host(), defs=StubDefs(), pinned=lambda t: "the site scores tcp/22 (check)")
+    assert list(tightened[0]["source-address"]) == ["ADMINS", "checker"]
+    assert changed == 1
+    buf = io.StringIO()
+    y.dump({"terms": tightened}, buf)
+    assert "source kept, added what the window showed: checker" in buf.getvalue()
