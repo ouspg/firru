@@ -29,9 +29,12 @@ def port_ranges(defs, destination_port, protocol=None):
     ranges.
 
     ``destination_port`` may be a service token, an int/str port, a 'lo-hi'
-    string, or a list of any of these. ``protocol`` is the term's protocol,
-    used as the fallback proto for bare numeric ports (tokens carry their own).
-    Unknown tokens and port-less terms (loopback, icmp) yield an empty set.
+    string, or a list of any of these. ``protocol`` is the term's protocol (a
+    name, a space-separated string or a list). It limits a token to the
+    entries of those protocols, as Aerleon renders it: a ``protocol: udp``
+    term naming RDP (tcp and udp 3389) opens udp/3389 only. It is also the
+    proto for bare numeric ports. Unknown tokens and port-less terms
+    (loopback, icmp) yield an empty set.
     """
     if destination_port is None:
         return set()
@@ -41,6 +44,7 @@ def port_ranges(defs, destination_port, protocol=None):
             out |= port_ranges(defs, item, protocol)
         return out
 
+    protos = _protocols(protocol)
     val = destination_port
     # Service token: a non-numeric string. Resolve through the defs.
     if isinstance(val, str) and not val[:1].isdigit():
@@ -48,21 +52,30 @@ def port_ranges(defs, destination_port, protocol=None):
             entries = defs.GetService(val)
         except Exception:
             return set()
-        return {_parse_entry(e) for e in entries}
+        ranges = {_parse_entry(e) for e in entries}
+        return {r for r in ranges if r[0] in protos} if protos else ranges
 
     # Bare numeric port or 'lo-hi' range — needs the term's protocol.
-    proto = (protocol or "").lower() or None
-    if proto is None:
+    if not protos:
         return set()
     s = str(val)
     try:
         if "-" in s:
             lo, hi = s.split("-", 1)
-            return {(proto, int(lo), int(hi))}
-        p = int(s)
+            lo, hi = int(lo), int(hi)
+        else:
+            lo = hi = int(s)
     except ValueError:
         return set()
-    return {(proto, p, p)}
+    return {(proto, lo, hi) for proto in protos}
+
+
+def _protocols(protocol):
+    """A term's protocol field as a set of lowercase names (empty if unset)."""
+    if not protocol:
+        return set()
+    items = protocol if isinstance(protocol, (list, tuple)) else str(protocol).split()
+    return {str(p).lower() for p in items}
 
 
 def term_covers(defs, term, proto, port):

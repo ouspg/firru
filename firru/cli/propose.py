@@ -766,9 +766,13 @@ def load_host_metadata(defs_dir):
 
 def tighten_ingress(in_filter_terms, ingress_flows, annotator, defs, verbose=False,
                     ingress_ports=None, dns_store=None, asn_db=None, any_rows=None,
-                    host_token=None, declared=None):
+                    host_token=None, declared=None, blind=False):
     """
     Rebuild ingress terms with tightened source-address values.
+
+    `blind`: the definitions give this host no address, so no flow could be
+    attributed to it. Its terms are left as they are and say so; none is a
+    log-drop candidate, because nothing was looked at.
 
     Returns:
         terms          — CommentedSeq of tightened terms
@@ -883,6 +887,15 @@ def tighten_ingress(in_filter_terms, ingress_flows, annotator, defs, verbose=Fal
             return merged, port_summary
 
         ip_counter, port_summary = _resolve_flows(proto, svc)
+        if blind:
+            set_term_comment(
+                new_term,
+                [tagged(TAG_AUTO, "no addresses for this host in the definitions"
+                        " — no evidence either way, source unchanged")],
+                kept_map.get(term.get("name"), []),
+            )
+            unchanged.append(new_term)
+            continue
         if not svc or ip_counter is None:
             set_term_comment(
                 new_term,
@@ -1447,7 +1460,8 @@ Each line ends in its reason, so a posture is a grep:
 
     for policy_path, policy, host_token, host_ips in ctx.hosts:
       if not host_ips:
-        print(f"Warning: no IPs found for {host_token} in defs — egress will be empty",
+        print(f"Warning: no addresses for {host_token} in defs — no flows can be "
+              f"attributed to it; its terms are left unchanged and egress is empty",
               file=sys.stderr)
 
       print(f"Host: {host_token}  IPs: {host_ips or '(none in defs)'}", file=sys.stderr)
@@ -1517,6 +1531,7 @@ Each line ends in its reason, so a posture is a grep:
                   verbose=args.verbose,
                   ingress_ports=ingress_ports, dns_store=dns_store, asn_db=asn_db,
                   any_rows=any_rows, host_token=host_token, declared=declared,
+                  blind=not host_ips,
               )
               all_unused.extend(unused)
               all_n_changed += n_changed

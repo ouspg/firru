@@ -86,6 +86,26 @@ def test_a_term_nothing_matched_is_a_log_drop_candidate_whatever_its_source():
     assert buf.getvalue().count("; log-drop candidate") == 2
 
 
+def test_a_host_without_addresses_has_no_evidence_and_no_log_drop_candidates():
+    # No address in the definitions means no flow could be attributed to the
+    # host. That is not "no flows observed", and nothing becomes a candidate.
+    y = _yaml()
+    terms = y.load("terms:\n"
+                   "  - name: allow-tcp-SSH\n    protocol: tcp\n"
+                   "    destination-port: SSH\n    action: accept\n"
+                   "  - name: drop-ANY\n    action: deny\n")["terms"]
+    tightened, unused, changed = tighten_ingress(terms, ingress_flows={},
+                                                 annotator=StubAnnotator(),
+                                                 defs=StubDefs(), blind=True)
+    assert unused == [] and changed == 0
+    buf = io.StringIO()
+    y.dump({"terms": tightened}, buf)
+    out = buf.getvalue()
+    assert "no addresses for this host" in out
+    assert "no flows observed" not in out and "log-drop candidate" not in out
+    assert "allow-tcp-SSH" in out
+
+
 def test_the_next_terms_auto_line_does_not_travel_with_this_term():
     # ruyaml hangs the comment above term B on term A's source list.
     import ruyaml

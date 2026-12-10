@@ -37,6 +37,18 @@ class TestPortRanges:
     def test_multi_proto_token(self, tmp_path):
         assert port_ranges(_defs(tmp_path), "DNS") == {("tcp", 53, 53), ("udp", 53, 53)}
 
+    def test_term_protocol_limits_a_multi_proto_token(self, tmp_path):
+        # Aerleon renders a protocol: udp term naming DNS as udp/53 only
+        d = _defs(tmp_path)
+        assert port_ranges(d, "DNS", "udp") == {("udp", 53, 53)}
+        assert port_ranges(d, "DNS", ["tcp", "udp"]) == {("tcp", 53, 53), ("udp", 53, 53)}
+        assert port_ranges(d, "DNS", "tcp udp") == {("tcp", 53, 53), ("udp", 53, 53)}
+        assert port_ranges(d, "SSH", "udp") == set()
+        assert not term_covers(d, {"destination-port": "DNS", "protocol": "udp"}, "tcp", 53)
+
+    def test_numeric_port_takes_every_term_protocol(self, tmp_path):
+        assert port_ranges(_defs(tmp_path), 53, ["tcp", "udp"]) == {("tcp", 53, 53), ("udp", 53, 53)}
+
     def test_group_range_token(self, tmp_path):
         assert port_ranges(_defs(tmp_path), "RPC_HIGH", "tcp") == {("tcp", 49152, 65535)}
 

@@ -190,10 +190,9 @@ hosts/dc1/loot-host/firewall.json:
     # FileServer-ServerManager-DCOM-TCP-In tcp/135                v4 -> v4+v6
     # FileServer-ServerManager-SMB-TCP-In tcp/445                v4 -> v4+v6
     # W32Time-NTP-UDP-In       udp/123                v4 -> v4+v6
-  removed (3) — no longer observed, advisory (rm vetoes a scored term):
+  removed (2) — no longer observed, advisory (rm vetoes a scored term):
     - allow-tcp-WINDOWS-RPC-HTTPS tcp/593
     - allow-tcp-WINDOWS-WINRM-UNCONFIGURED tcp/47001
-    - allow-udp-LLMNR          tcp/5355
   cosmetic (11) — rename/regroup, same enforcement:
     ~ ADDS-Kerberos-Password-TCP-In tcp/464
     ~ ADDS-Kerberos-Password-UDP-In udp/464
@@ -244,7 +243,7 @@ hosts/win1/loot-host/firewall.json:
     - allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER tcp/135
     - allow-tcp-WINDOWS-SMB    tcp/445
     - allow-tcp-WINDOWS-WINRM-UNCONFIGURED tcp/47001
-    - allow-udp-LLMNR          tcp/5355, udp/5355
+    - allow-udp-LLMNR          udp/5355
     - allow-udp-NETBIOS-DGM-LEGACY udp/138
     - allow-udp-NETBIOS-NS-LEGACY udp/137
     - allow-udp-NTP            udp/123
