@@ -96,7 +96,10 @@ def service_tokens(defs):
     because one side says SSH and the other TCP_22.
     """
     out = {}
-    for path in sorted(defs.glob("services*.yml")):
+    # Every definitions file with a services section, not services*.yml: the
+    # stock windows-services.yml and cloud-native.yml name SMB, RDP and the
+    # Kubernetes ports, and a port with no name gets no term below.
+    for path in sorted(defs.glob("*.yml")):
         doc = (yaml.safe_load(path.read_text()) or {}).get("services", {})
         for token, entries in doc.items():
             for e in entries or []:

@@ -26,10 +26,11 @@ What it shows:
 - **The zone merge, verified.** Every zone policy admits, from outside the
   zone, exactly what its host policies do: checked exhaustively in IPv4 and
   IPv6, and by Batfish in IPv4.
-- **Block-early.** Source tightening denies none of the red team's admitted
-  traffic; removing never-used services denies 10.9% of it. Everything else
-  came in from outside over the public services, which no ingress rule can
-  close.
+- **Block-early.** Scored against what the network answered the next day,
+  the tightened policy refuses 89% of the red team's tuples, but mostly by
+  narrowing public web services to the green-team checker, the only client
+  they had overnight, which also refuses 31% of clean traffic. Removing the
+  services nobody used refuses all of the red team's, at 40% of clean.
 
 And what it cannot show, stated where it matters below: no deployed
 configuration is in the data, the Windows listeners are filled in from
@@ -110,7 +111,8 @@ alert-system:
     - allow-tcp-TCP_5002       tcp/5002
 ```
 
-All 54 widened terms have that shape: SSH answered sources other than the hosts'
+All 85 widened terms are management: SSH on 54 hosts, RDP on 17 (and udp/3389
+on 4), WinRM on 8 and ADWS on 2, each answering sources other than the hosts'
 administrators (the green-team hosts and MGMT_HOSTS). Whatever the blue
 team ran, it did not restrict administrative access anywhere the capture can
 see. The 48 hosts with removed terms are the block-early bet stated per host:
@@ -275,50 +277,42 @@ hour refuses a client that is there every working day.
 
 ### Block-early
 
-`make ladder` synthesizes from the loot, tightens on the attack-free `night`
-window, then asks what each variant would have denied on the second execution
-day:
+`make ladder` scores the four committed variants, by first match, against what
+the network answered on the second execution day: the (host, port, source)
+tuples of inbound TCP to a port the host's loot lists as listening, 243 from
+red-team hosts and 1,285 from everyone else.
 
 ```
-361 services under policy | sampled 181 | kept ANY 156 | never sampled 180
-
-attacker: 256 admitted tuples      clean: 1,473 admitted tuples
-    R2           0  ( 0.0%)            R2          12  ( 0.8%)
-    R4          28  (10.9%)            R4         132  ( 9.0%)
-    R4+Rh       51  (19.9%)            R4+Rh      235  (16.0%)
+                       attacker denied          clean denied
+r1-synthesized             25 ( 10.3%)           53 (  4.1%)
+r2-tightened              217 ( 89.3%)          404 ( 31.4%)
+r3-apparent                 3 (  1.2%)            4 (  0.3%)
+r4-block-early            243 (100.0%)          521 ( 40.5%)
 ```
 
-Source tightening (R2) denies nothing, because 156 of the 181 sampled services
-kept `ANY`. All of the gain comes from closing services the window never saw
-(R4), which is also what `policies/r4-block-early/` renders per host.
+R3 is built from what was answered, so it should refuse next to nothing, and
+it does: that row checks the scoring itself. R1 refuses the red team's 23 SSH
+tuples, because synthesis limits management to the administrators, and costs
+clean SSH, RDP and WinRM from sources that are not on that list.
 
-**Where the rest comes in.** The 228 attacker tuples R4 still admits all come
-from outside, from 58 red-team addresses: HTTPS (167), HTTP (35) and SSH (23)
-on the internet-facing services (www, inventory, imagery, owncloud, nextcloud,
-news and the rest). Every one rides a service that kept `ANY` because it
-answered the simulated internet overnight; none got through because an
-attacker address was in an allowed set. A public web server is open to every
-address and the red team arrives on its users' port, so this is where a
-firewall stops being the control, and the request path and egress take over.
-SSH is the part a firewall can still reach, with an administrative source set.
+Most of R2's gain is not a security result. Fourteen web services
+(owncloud, nextcloud, news, imagery, inventory, alert-system and the rest) had
+one client overnight, the green-team checker, so tightening narrowed their
+HTTP and HTTPS to it. That refuses the red team's 190 web tuples and 345 clean
+ones alike, which is most of R2's clean cost. Narrowing a public service to
+whoever happened to poll it is the failure an allow-list learned from a quiet
+window invites: the window has no users in it. Telling such a service apart
+needs to know which services were scored, which LSPR24 does not record;
+`ladder.py --protected FILE` reports refusals on a list of them separately.
 
-`Rh`
-adds a heuristic that needs no per-service evidence: management ports
-reachable only from administrative sources. Those sources are recovered by
-observation (a source reaching two or more hosts on a management port in the
-quiet window: 16 sources, all of them the organiser's `Label_src=2`
-infrastructure), not assumed: on LSPR24 most external SSH is legitimate, so
-"management is never reachable from outside" costs far more clean traffic
-than attacker traffic it denies.
+R4 refuses every red-team tuple, because each one rode a service the night
+window never saw, or one R2 had narrowed already, and pays 40% of clean
+traffic. The cost is unfiltered: nothing says which of those services had to
+stay up.
 
-The clean cost is unfiltered. LSPR24 ships no list of services the scoring
-required to stay up, so nothing can be subtracted, and block-early reads
-riskier here than it would for a deployment that knew its scored services;
-`ladder.py --protected FILE` takes such a list.
-
-The attacker column measures initial access only. `Label` marks red-team
-hosts, which are all outside; once the red team works from a compromised
-internal host, that host's traffic is labelled clean. Lateral movement inside
+The attacker column counts only traffic whose peer is a red-team host, the
+`Label` definition below. Once the red team works from a compromised internal
+host, that host's traffic is labelled clean. Lateral movement inside
 the zones is therefore in the clean column, not the attacker one, and this
 counterfactual cannot score it.
 

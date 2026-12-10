@@ -23,6 +23,13 @@ filters:
     action: accept
     source-address: ANY
     destination-address: gas-historian_beg_05_berylia_org
+# every one of 1 sources was answered
+  - name: allow-tcp-RDP-shared
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    destination-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
 # 4 sources answered, 2 not
   - name: gas-historian_beg_05_berylia_org-allow-tcp-HTTP-ALT
     protocol: tcp

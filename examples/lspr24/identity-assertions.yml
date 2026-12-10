@@ -30,11 +30,13 @@ identities:
       `core` with the other hosts that are not in a team segment.
 
   ws5-m365:
-    zone: beg
+    zone: sinet
     role: workstation
     why: >
       Reports agent.ip 100.100.5.15, an address that appears in no Expoid
       record, so there is nothing to bind to. Its listening set is an
-      ordinary Linux desktop (xrdp, cups, avahi). Zone is inferred from the
-      100.100.5.0/24 range rather than from any record, and is the weakest
-      claim in this file.
+      ordinary Linux desktop (xrdp, cups, avahi), and its name matches
+      ws1-m365, sinet's one inventoried workstation. Zone is inferred from
+      the address: the inventory's sinet is 100.100.5.0/24. It is the weakest
+      claim in this file, and the address itself is withheld (no_flow_data in
+      assumptions.yml), so nothing but this label depends on it.

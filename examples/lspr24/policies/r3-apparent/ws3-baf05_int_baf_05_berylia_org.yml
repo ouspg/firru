@@ -13,5 +13,11 @@ filters:
     action: accept
     source-address: ANY
     comment: every one of 4 sources was answered
+  - name: allow-tcp-RDP
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    comment: every one of 3 sources was answered
   - name: drop-ANY
     action: deny

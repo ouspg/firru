@@ -2330,7 +2330,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 90
+   "points": 130
   }
  },
  {
@@ -2340,7 +2340,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 144
+   "points": 208
   }
  },
  {
@@ -2350,7 +2350,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 90
+   "points": 130
   }
  },
  {
@@ -2360,7 +2360,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 144
+   "points": 208
   }
  },
  {
@@ -2370,7 +2370,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 90
+   "points": 130
   }
  },
  {
@@ -2380,13 +2380,33 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 144
+   "points": 208
   }
  },
  {
   "variant": "r3-apparent",
   "zone": "baf_int",
   "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 130
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "baf_int",
+  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "family": 6,
+  "status": "equal",
+  "detail": {
+   "points": 208
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
   "family": 4,
   "status": "equal",
   "detail": {
@@ -2395,8 +2415,8 @@
  },
  {
   "variant": "r3-apparent",
-  "zone": "baf_int",
-  "host": "ws3-baf05_int_baf_05_berylia_org",
+  "zone": "beg_17",
+  "host": "gas-historian_beg_05_berylia_org",
   "family": 6,
   "status": "equal",
   "detail": {
@@ -2406,31 +2426,11 @@
  {
   "variant": "r3-apparent",
   "zone": "beg_17",
-  "host": "gas-historian_beg_05_berylia_org",
-  "family": 4,
-  "status": "equal",
-  "detail": {
-   "points": 80
-  }
- },
- {
-  "variant": "r3-apparent",
-  "zone": "beg_17",
-  "host": "gas-historian_beg_05_berylia_org",
-  "family": 6,
-  "status": "equal",
-  "detail": {
-   "points": 128
-  }
- },
- {
-  "variant": "r3-apparent",
-  "zone": "beg_17",
   "host": "gas-hmi_beg_05_berylia_org",
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 80
+   "points": 90
   }
  },
  {
@@ -2440,7 +2440,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 128
+   "points": 144
   }
  },
  {
@@ -2450,7 +2450,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2460,7 +2460,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2470,7 +2470,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 150
+   "points": 270
   }
  },
  {
@@ -2480,7 +2480,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 180
+   "points": 324
   }
  },
  {
@@ -2490,7 +2490,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2500,7 +2500,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2510,7 +2510,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2520,7 +2520,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2530,7 +2530,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2540,7 +2540,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2550,7 +2550,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2560,7 +2560,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2570,7 +2570,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2580,7 +2580,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2590,7 +2590,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2600,7 +2600,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2610,7 +2610,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2620,7 +2620,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2630,7 +2630,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 75
+   "points": 135
   }
  },
  {
@@ -2640,7 +2640,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 120
+   "points": 216
   }
  },
  {
@@ -2650,7 +2650,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2660,7 +2660,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2670,7 +2670,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 210
   }
  },
  {
@@ -2680,7 +2680,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 336
   }
  },
  {
@@ -2690,7 +2690,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 210
   }
  },
  {
@@ -2700,7 +2700,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 336
   }
  },
  {
@@ -2710,7 +2710,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2720,7 +2720,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2730,7 +2730,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2740,7 +2740,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2750,7 +2750,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2760,7 +2760,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2770,7 +2770,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2780,7 +2780,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2790,7 +2790,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2800,7 +2800,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2810,7 +2810,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2820,7 +2820,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2830,7 +2830,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2840,7 +2840,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2850,7 +2850,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2860,7 +2860,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2870,7 +2870,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2880,7 +2880,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {
@@ -2890,7 +2890,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 130
+   "points": 200
   }
  },
  {
@@ -2900,7 +2900,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 208
+   "points": 320
   }
  },
  {

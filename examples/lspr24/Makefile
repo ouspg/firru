@@ -183,17 +183,17 @@ merged:
 	      --outdir "zones/$$v"; \
 	done
 
-# The block-early counterfactual: what a stricter variant would have denied,
-# and what it would have cost. Reproduces the exercise evaluation's ladder on
-# public data -- the counterfactual arm only, since nothing here was deployed.
 # The README's table: unanswered inbound TCP, split by whether the measured
 # loot says something was listening, and by address family.
 listening-split:
 	python3 listening_split.py --parquet $(LSPR24) --loot $(MEASURED)/ --defs def/
 
-ladder:
-	python3 ladder.py --parquet $(LSPR24) --loot $(LOOT)/ \
-	    --learn $(LEARN) --eval d2
+# The block-early counterfactual: what each committed variant would have
+# denied on d2, attacker and clean, and what it would have cost. Scores the
+# policies in policies/ by first match, the counterfactual arm only, since
+# nothing here was deployed.
+ladder: flows
+	python3 ladder.py --eval d2
 
 # The check before a deploy, an hour at a time: what each host's policy
 # tightened on the learn window would have cut from each hour of d2, and who

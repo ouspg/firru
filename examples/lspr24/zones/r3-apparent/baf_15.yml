@@ -23,9 +23,9 @@ filters:
     source-address: ANY
     destination-address: c4i-ads_baf_05_berylia_org
 # every one of 1 sources was answered
-  - name: c4i-ads_baf_05_berylia_org-allow-tcp-COCKPIT
+  - name: c4i-ads_baf_05_berylia_org-allow-tcp-PROMETHEUS
     protocol: tcp
-    destination-port: COCKPIT
+    destination-port: PROMETHEUS
     action: accept
     source-address: ANY
     destination-address: c4i-ads_baf_05_berylia_org
