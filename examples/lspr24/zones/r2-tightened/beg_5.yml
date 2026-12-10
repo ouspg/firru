@@ -31,8 +31,8 @@ filters:
     action: accept
     source-address:
     - BEG_5_GT
-    - MGMT_HOSTS
     - BEG_INT_12_GT
+    - MGMT_HOSTS
     destination-address: owncloud_beg_05_berylia_org
   - name: allow-tcp-SSH-from-BEG_5_GT-MGMT_HOSTS-shared
     protocol: tcp
@@ -140,7 +140,7 @@ filters:
     protocol: tcp
     destination-port: WINDOWS-SMB
     action: accept
-    source-address: BEG_INT_12_GT
+    source-address: ANY
     destination-address: owncloud_beg_05_berylia_org
   - name: owncloud_beg_05_berylia_org-allow-udp-NTP
     protocol: udp
@@ -152,13 +152,17 @@ filters:
     protocol: tcp
     destination-port: TCP_4505
     action: accept
-    source-address: gas-maintenance-terminal_beg_05_berylia_org
+    source-address:
+    - ANY_V4
+    - gas-maintenance-terminal_beg_05_berylia_org
     destination-address: salt-master_beg_05_berylia_org
   - name: salt-master_beg_05_berylia_org-allow-tcp-TCP_4506
     protocol: tcp
     destination-port: TCP_4506
     action: accept
-    source-address: BEG_17_HOSTS
+    source-address:
+    - ANY_V4
+    - BEG_17_HOSTS
     destination-address: salt-master_beg_05_berylia_org
   - name: salt-master_beg_05_berylia_org-allow-tcp-TCP_3333
     protocol: tcp

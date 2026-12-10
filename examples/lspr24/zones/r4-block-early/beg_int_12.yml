@@ -58,10 +58,10 @@ filters:
     destination-port: WINDOWS-AD-ADWS
     action: accept
     source-address:
+    - BEG_5_GT
     - BEG_INT_12_GT
     - BEG_INT_12_MGMT
     - MGMT_HOSTS
-    - BEG_5_GT
     destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
   - name: allow-udp-LDAP-UDP-shared
     protocol: udp

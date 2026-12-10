@@ -41,7 +41,10 @@ filters:
     protocol: tcp
     destination-port: VNC
     action: accept
-    source-address: ANY
+    source-address:
+    - BAF_15_GT
+    - BAF_15_MGMT
+    - MGMT_HOSTS
     destination-address: c4i-ads_baf_05_berylia_org
   - name: c4i-ads_baf_05_berylia_org-allow-tcp-COCKPIT
     protocol: tcp

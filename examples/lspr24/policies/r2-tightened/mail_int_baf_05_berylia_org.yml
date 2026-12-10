@@ -31,7 +31,6 @@ filters:
 
 # [auto] 2699 flows total | 2699 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [10 unanswered] | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BAF_INT_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour) — source unchanged; tightening would set: BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -42,7 +41,7 @@ filters:
           - MGMT_HOSTS
 
 # [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [4 unanswered] | via: SMTP/tcp/25
-# [auto] pinned, the site scores tcp/25 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/25 (assumed: green-team activity, 3888 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-SMTP
         protocol: tcp
         destination-port: SMTP
@@ -50,7 +49,7 @@ filters:
         source-address: ANY
 
 # [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [5 unanswered] | via: HTTP/tcp/80
-# [auto] pinned, the site scores tcp/80 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 2991 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
@@ -80,7 +79,7 @@ filters:
           - BAF_INT_HOSTS
 
 # [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: HTTPS/tcp/443
-# [auto] pinned, the site scores tcp/443 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 2991 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-HTTPS
         protocol: tcp
         destination-port: HTTPS
@@ -95,7 +94,7 @@ filters:
         source-address: ANY
 
 # [auto] 898 flows total | 898 hits: BAF_INT_GT (2a07:1182:5:11::250) | via: WINDOWS-SMB/tcp/445
-# [auto] pinned, the site scores tcp/445 (assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/445 (assumed: green-team activity, 1494 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-WINDOWS-SMB
         protocol: tcp
         destination-port: WINDOWS-SMB
@@ -103,7 +102,7 @@ filters:
         source-address: ANY
 
 # [auto] 1798 flows total | 1798 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: SMTPS/tcp/465
-# [auto] pinned, the site scores tcp/465 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/465 (assumed: green-team activity, 2990 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-SMTPS
         protocol: tcp
         destination-port: SMTPS
@@ -118,7 +117,7 @@ filters:
         source-address: ANY
 
 # [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [4 unanswered] | via: SMTP-SUBMIT/tcp/587
-# [auto] pinned, the site scores tcp/587 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/587 (assumed: green-team activity, 2993 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-SMTP-SUBMIT
         protocol: tcp
         destination-port: SMTP-SUBMIT
@@ -162,7 +161,6 @@ filters:
 
 # [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: RDP/tcp/3389
 # [auto] kept, declared by the site's heuristics: BAF_INT_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/3389 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
       - name: allow-tcp-RDP
         protocol: tcp
         destination-port: RDP
@@ -195,7 +193,6 @@ filters:
 
 # [auto] 1920 flows total | 1920 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [32 unanswered] | via: WINRM-HTTP/tcp/5985
 # [auto] kept, declared by the site's heuristics: BAF_INT_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/5985 (assumed: green-team check, answered in 13 of 13 hours of night, 143 flows an hour) — source unchanged; tightening would set: BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
       - name: allow-tcp-WINRM-HTTP
         protocol: tcp
         destination-port: WINRM-HTTP

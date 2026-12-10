@@ -12,16 +12,15 @@ filters:
 
 # [auto] 3600 flows total | 2700 hits: BGP_20_GT (10.5.20.250, 2a07:1182:5:f20::250) | 900 hits: BGP_INT_GT (10.5.13.250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BGP_20_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source kept, added what the window showed: BGP_INT_GT; tightening would set: BGP_20_GT, BGP_INT_GT, BGP_20_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
         action: accept
         source-address:  # was: BGP_20_GT, BGP_20_MGMT, MGMT_HOSTS
           - BGP_20_GT
+          - BGP_INT_GT
           - BGP_20_MGMT
           - MGMT_HOSTS
-          - BGP_INT_GT
 
 # [auto] no flows observed in window — source unchanged
       - name: allow-loopback

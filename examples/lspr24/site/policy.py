@@ -14,7 +14,7 @@
 # and handing one network's management hosts to another is wider than meant.
 
 
-MGMT_SERVICES = ['SSH', 'RDP', 'WINRM-HTTP', 'WINRM-HTTPS', 'WINDOWS-AD-ADWS']
+MGMT_SERVICES = ['SSH', 'RDP', 'VNC', 'WINRM-HTTP', 'WINRM-HTTPS', 'WINDOWS-AD-ADWS']
 
 
 def management_sources(metadata):

@@ -27,7 +27,6 @@ filters:
 
 # [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BAF_INT_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -38,7 +37,7 @@ filters:
           - MGMT_HOSTS
 
 # [auto] 3609 flows total | 3609 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) | via: HTTP/tcp/80
-# [auto] pinned, the site scores tcp/80 (assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 6014 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
@@ -46,7 +45,7 @@ filters:
         source-address: ANY
 
 # [auto] 3596 flows total | 3596 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) | via: HTTPS/tcp/443
-# [auto] pinned, the site scores tcp/443 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 5997 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
       - name: allow-tcp-HTTPS
         protocol: tcp
         destination-port: HTTPS

@@ -26,6 +26,18 @@ filters:
     - BEG_17_MGMT
     - MGMT_HOSTS
     destination-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+  - name: gas-historian_beg_05_berylia_org-allow-tcp-MYSQL
+    protocol: tcp
+    destination-port: MYSQL
+    action: accept
+    source-address: ANY
+    destination-address: gas-historian_beg_05_berylia_org
+  - name: gas-historian_beg_05_berylia_org-allow-tcp-HTTP-ALT
+    protocol: tcp
+    destination-port: HTTP-ALT
+    action: accept
+    source-address: ANY_V4
+    destination-address: gas-historian_beg_05_berylia_org
   - name: gas-hmi_beg_05_berylia_org-allow-tcp-TCP_8000
     protocol: tcp
     destination-port: TCP_8000

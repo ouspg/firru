@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/owncloud_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:02Z to 2024-03-07T05:59:57Z
-# Source suggestions changed: 2 | Log-drop candidates: 4
+# Source suggestions changed: 1 | Log-drop candidates: 4
 metadata:
   host: owncloud
   zone: beg_5
@@ -12,22 +12,14 @@ filters:
 
 # [auto] 2700 flows total | 1800 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | 900 hits: BEG_INT_12_GT (10.5.12.250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour) — source kept, added what the window showed: BEG_INT_12_GT; tightening would set: BEG_5_GT, BEG_INT_12_GT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
         action: accept
         source-address:  # was: BEG_5_GT, MGMT_HOSTS
           - BEG_5_GT
-          - MGMT_HOSTS
           - BEG_INT_12_GT
-
-# [auto] 900 flows total | 900 hits: BEG_INT_12_GT (2a07:1182:5:12::250) | via: WINDOWS-SMB/tcp/445
-      - name: allow-tcp-WINDOWS-SMB
-        protocol: tcp
-        destination-port: WINDOWS-SMB
-        action: accept
-        source-address: BEG_INT_12_GT  # was: ANY
+          - MGMT_HOSTS
 
 # [auto] no flows observed in window — source unchanged
       - name: allow-loopback
@@ -45,7 +37,7 @@ filters:
         action: accept
 
 # [auto] 3599 flows total | 3599 hits: BEG_5_GT (2a07:1182:5:20::60, 100.97.5.60) | via: HTTP/tcp/80
-# [auto] pinned, the site scores tcp/80 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source unchanged; tightening would set: BEG_5_GT
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 6068 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_5_GT
       - name: allow-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
@@ -61,10 +53,18 @@ filters:
           - BEG_5_HOSTS
 
 # [auto] 3600 flows total | 3600 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | via: HTTPS/tcp/443
-# [auto] pinned, the site scores tcp/443 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source unchanged; tightening would set: BEG_5_GT
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 6073 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_5_GT
       - name: allow-tcp-HTTPS
         protocol: tcp
         destination-port: HTTPS
+        action: accept
+        source-address: ANY
+
+# [auto] 900 flows total | 900 hits: BEG_INT_12_GT (2a07:1182:5:12::250) | via: WINDOWS-SMB/tcp/445
+# [auto] pinned, the site scores tcp/445 (assumed: green-team activity, 844 answered flows in 7 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_INT_12_GT
+      - name: allow-tcp-WINDOWS-SMB
+        protocol: tcp
+        destination-port: WINDOWS-SMB
         action: accept
         source-address: ANY
 

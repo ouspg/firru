@@ -33,16 +33,15 @@ filters:
 
 # [auto] 8994 flows total | 7194 hits: BEG_5_GT (2a07:1182:5:20::60, 100.97.5.60) | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: WINDOWS-AD-ADWS/tcp/9389
 # [auto] kept, declared by the site's heuristics: BEG_INT_12_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/9389 (assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour) — source kept, added what the window showed: BEG_5_GT; tightening would set: BEG_5_GT, BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
       - name: allow-tcp-WINDOWS-AD-ADWS
         protocol: tcp
         destination-port: WINDOWS-AD-ADWS
         action: accept
         source-address:  # was: BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
+          - BEG_5_GT
           - BEG_INT_12_GT
           - BEG_INT_12_MGMT
           - MGMT_HOSTS
-          - BEG_5_GT
 
 # [auto] 3758 flows total | 2398 hits: beg-power-ws_int_beg_05_berylia_org (2a07:1182:5:22::20, 10.5.22.20) | 921 hits: mail_beg_05_berylia_org (100.97.5.5) | 58 hits: ws2-beg01_int_beg_05_berylia_org (2a07:1182:5:12::26) | 54 hits: ws2-beg04_int_beg_05_berylia_org (2a07:1182:5:12::29, 10.5.12.29) | 52 hits: ws2-beg02_int_beg_05_berylia_org (2a07:1182:5:12::27) | 50 hits: ws1-beg05_int_beg_05_berylia_org (2a07:1182:5:12::25) | 44 hits: ws1-beg02_int_beg_05_berylia_org (2a07:1182:5:12::22) | 41 hits: ws1-beg03_int_beg_05_berylia_org (2a07:1182:5:12::23) | 39 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18) | 32 hits: ws1-beg01_int_beg_05_berylia_org (2a07:1182:5:12::21) | 26 hits: ws2-beg03_int_beg_05_berylia_org (2a07:1182:5:12::28) | 26 hits: ws2-beg05_int_beg_05_berylia_org (2a07:1182:5:12::2a) | 17 hits: ws1-beg04_int_beg_05_berylia_org (2a07:1182:5:12::24) | via: LDAP-UDP/udp/389
 # [auto] Note: BEG_INT_12_WS also permits: ws3-beg01_int_beg_05_berylia_org, ws3-beg02_int_beg_05_berylia_org, ws3-beg03_int_beg_05_berylia_org, ws3-beg04_int_beg_05_berylia_org, ws3-beg05_int_beg_05_berylia_org, ws4-beg01_int_beg_05_berylia_org, ws4-beg02_int_beg_05_berylia_org, ws4-beg03_int_beg_05_berylia_org, ws4-beg04_int_beg_05_berylia_org, ws4-beg05_int_beg_05_berylia_org
@@ -69,7 +68,6 @@ filters:
 
 # [auto] 2699 flows total | 2699 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BEG_INT_12_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -80,7 +78,7 @@ filters:
           - MGMT_HOSTS
 
 # [auto] 2242 flows total | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | 91 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18) | 48 hits: ws3-beg03_int_beg_05_berylia_org (10.5.12.33) | 45 hits: ws3-beg01_int_beg_05_berylia_org (10.5.12.31) | 40 hits: beg-power-ws_int_beg_05_berylia_org (2a07:1182:5:22::20) | 39 hits: ws1-beg02_int_beg_05_berylia_org (2a07:1182:5:12::22) | 34 hits: ws1-beg01_int_beg_05_berylia_org (2a07:1182:5:12::21) | 34 hits: ws1-beg05_int_beg_05_berylia_org (2a07:1182:5:12::25) | 23 hits: ws1-beg04_int_beg_05_berylia_org (2a07:1182:5:12::24) | 23 hits: ws2-beg05_int_beg_05_berylia_org (2a07:1182:5:12::2a) | 21 hits: ws3-beg04_int_beg_05_berylia_org (10.5.12.34) | 20 hits: ws2-beg01_int_beg_05_berylia_org (2a07:1182:5:12::26) | 15 hits: ws2-beg03_int_beg_05_berylia_org (2a07:1182:5:12::28) | 9 hits: ws3-beg05_int_beg_05_berylia_org (10.5.12.35) | via: KERBEROS-TCP/tcp/88
-# [auto] pinned, the site scores tcp/88 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_INT_12_HOSTS, beg-power-ws
+# [auto] pinned, the site scores tcp/88 (assumed: green-team activity, 3940 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_INT_12_HOSTS, beg-power-ws
 # [auto] Note: BEG_INT_12_HOSTS also permits: BEG_INT_12_WS, dc1_int_beg_05_berylia_org, dc2_int_beg_05_berylia_org, lemonldapng_int_beg_05_berylia_org, ws1-beg03_int_beg_05_berylia_org, ws2-beg02_int_beg_05_berylia_org, ws2-beg04_int_beg_05_berylia_org, ws3-beg02_int_beg_05_berylia_org, ws4-beg01_int_beg_05_berylia_org, ws4-beg02_int_beg_05_berylia_org, ws4-beg03_int_beg_05_berylia_org, ws4-beg04_int_beg_05_berylia_org, ws4-beg05_int_beg_05_berylia_org
       - name: allow-tcp-KERBEROS-TCP
         protocol: tcp
@@ -89,7 +87,7 @@ filters:
         source-address: ANY
 
 # [auto] 8733 flows total | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | 1797 hits: ws1-beg02_int_beg_05_berylia_org (2a07:1182:5:12::22) | 1796 hits: ws1-beg01_int_beg_05_berylia_org (2a07:1182:5:12::21) | 929 hits: ws1-beg03_int_beg_05_berylia_org (2a07:1182:5:12::23) | 903 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18) | 528 hits: ws1-beg05_int_beg_05_berylia_org (2a07:1182:5:12::25) | 450 hits: mail_beg_05_berylia_org (100.97.5.5) [never answered] | 436 hits: ws2-beg02_int_beg_05_berylia_org (2a07:1182:5:12::27) | 34 hits: ws2-beg04_int_beg_05_berylia_org (2a07:1182:5:12::29) | 22 hits: ws2-beg01_int_beg_05_berylia_org (2a07:1182:5:12::26) | 16 hits: ws2-beg05_int_beg_05_berylia_org (2a07:1182:5:12::2a) | 15 hits: ws2-beg03_int_beg_05_berylia_org (2a07:1182:5:12::28) | 7 hits: beg-power-ws_int_beg_05_berylia_org (2a07:1182:5:22::20) | via: WINDOWS-RPC-ENDPOINT-MAPPER/tcp/135
-# [auto] pinned, the site scores tcp/135 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged
+# [auto] pinned, the site scores tcp/135 (assumed: green-team activity, 3038 answered flows in 22 of 22 hours of d1+night) — source unchanged
       - name: allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
         protocol: tcp
         destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
@@ -97,7 +95,7 @@ filters:
         source-address: ANY
 
 # [auto] 7375 flows total | 4744 hits: mail_beg_05_berylia_org (100.97.5.5) [4705 unanswered] | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | 385 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) | 53 hits: ws3-beg01_int_beg_05_berylia_org (10.5.12.31) | 53 hits: ws3-beg03_int_beg_05_berylia_org (10.5.12.33) [4 unanswered] | 46 hits: ws2-beg01_int_beg_05_berylia_org (2a07:1182:5:12::26) | 39 hits: ws2-beg02_int_beg_05_berylia_org (2a07:1182:5:12::27) | 36 hits: ws1-beg02_int_beg_05_berylia_org (2a07:1182:5:12::22) | 36 hits: ws2-beg04_int_beg_05_berylia_org (2a07:1182:5:12::29) | 33 hits: ws1-beg04_int_beg_05_berylia_org (2a07:1182:5:12::24) | 30 hits: ws1-beg03_int_beg_05_berylia_org (2a07:1182:5:12::23) | 30 hits: ws1-beg05_int_beg_05_berylia_org (2a07:1182:5:12::25) | 21 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18) | 20 hits: ws3-beg04_int_beg_05_berylia_org (10.5.12.34) | 15 hits: ws2-beg03_int_beg_05_berylia_org (2a07:1182:5:12::28) | 14 hits: ws2-beg05_int_beg_05_berylia_org (2a07:1182:5:12::2a) | 11 hits: ws3-beg05_int_beg_05_berylia_org (10.5.12.35) | 9 hits: beg-power-ws_int_beg_05_berylia_org (2a07:1182:5:22::20) | via: LDAP-TCP/tcp/389
-# [auto] pinned, the site scores tcp/389 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_INT_12_HOSTS, beg-power-ws, mail_beg_05_berylia_org
+# [auto] pinned, the site scores tcp/389 (assumed: green-team activity, 3937 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_INT_12_HOSTS, beg-power-ws, mail_beg_05_berylia_org
 # [auto] Note: BEG_INT_12_HOSTS also permits: BEG_INT_12_WS, dc1_int_beg_05_berylia_org, lemonldapng_int_beg_05_berylia_org, ws1-beg01_int_beg_05_berylia_org, ws3-beg02_int_beg_05_berylia_org, ws4-beg01_int_beg_05_berylia_org, ws4-beg02_int_beg_05_berylia_org, ws4-beg03_int_beg_05_berylia_org, ws4-beg04_int_beg_05_berylia_org, ws4-beg05_int_beg_05_berylia_org
 # [auto] seen in flows but outside existing groups — verify group membership or allow explicitly: mail_beg_05_berylia_org
       - name: allow-tcp-LDAP-TCP
@@ -107,7 +105,7 @@ filters:
         source-address: ANY
 
 # [auto] 8014 flows total | 2700 hits: BEG_INT_12_GT (2a07:1182:5:12::250, 10.5.12.250) | 1800 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | 644 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) | 408 hits: ws2-beg04_int_beg_05_berylia_org (2a07:1182:5:12::29) | 390 hits: ws2-beg01_int_beg_05_berylia_org (2a07:1182:5:12::26) | 384 hits: ws2-beg02_int_beg_05_berylia_org (2a07:1182:5:12::27) | 373 hits: ws2-beg03_int_beg_05_berylia_org (2a07:1182:5:12::28) | 369 hits: ws2-beg05_int_beg_05_berylia_org (2a07:1182:5:12::2a) | 361 hits: ws1-beg05_int_beg_05_berylia_org (2a07:1182:5:12::25) | 322 hits: mail_beg_05_berylia_org (100.97.5.5) [never answered] | 243 hits: ws1-beg03_int_beg_05_berylia_org (2a07:1182:5:12::23) | 20 hits: beg-power-ws_int_beg_05_berylia_org (2a07:1182:5:22::20) | via: WINDOWS-SMB/tcp/445
-# [auto] pinned, the site scores tcp/445 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source unchanged
+# [auto] pinned, the site scores tcp/445 (assumed: green-team activity, 7060 answered flows in 22 of 22 hours of d1+night) — source unchanged
       - name: allow-tcp-WINDOWS-SMB
         protocol: tcp
         destination-port: WINDOWS-SMB
@@ -122,7 +120,7 @@ filters:
         source-address: ANY
 
 # [auto] 9044 flows total | 7187 hits: BEG_5_GT (2a07:1182:5:20::60, 100.97.5.60) | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | 20 hits: ws3-beg03_int_beg_05_berylia_org (10.5.12.33) [3 unanswered] | 18 hits: ws3-beg01_int_beg_05_berylia_org (10.5.12.31) [2 unanswered] | 8 hits: ws3-beg05_int_beg_05_berylia_org (10.5.12.35) | 7 hits: ws3-beg04_int_beg_05_berylia_org (10.5.12.34) | 3 hits: mail_beg_05_berylia_org (100.97.5.5) [never answered] | 1 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18) | via: LDAP-GC/tcp/3268
-# [auto] pinned, the site scores tcp/3268 (assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour) — source unchanged
+# [auto] pinned, the site scores tcp/3268 (assumed: green-team activity, 4900 answered flows in 22 of 22 hours of d1+night) — source unchanged
       - name: allow-tcp-LDAP-GC
         protocol: tcp
         destination-port: LDAP-GC

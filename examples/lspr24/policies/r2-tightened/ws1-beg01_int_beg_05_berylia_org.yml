@@ -22,7 +22,6 @@ filters:
 
 # [auto] 2700 flows total | 2700 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BEG_INT_12_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -48,7 +47,7 @@ filters:
           - BEG_INT_12_HOSTS
 
 # [auto] 899 flows total | 899 hits: BEG_INT_12_GT (2a07:1182:5:12::250) | via: WINDOWS-SMB/tcp/445
-# [auto] pinned, the site scores tcp/445 (assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT
+# [auto] pinned, the site scores tcp/445 (assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_INT_12_GT
       - name: allow-tcp-WINDOWS-SMB
         protocol: tcp
         destination-port: WINDOWS-SMB
@@ -57,7 +56,6 @@ filters:
 
 # [auto] 1800 flows total | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: RDP/tcp/3389
 # [auto] kept, declared by the site's heuristics: BEG_INT_12_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/3389 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
       - name: allow-tcp-RDP
         protocol: tcp
         destination-port: RDP
@@ -77,7 +75,6 @@ filters:
 
 # [auto] 1799 flows total | 1799 hits: BEG_INT_12_GT (2a07:1182:5:12::250, 10.5.12.250) | via: WINRM-HTTP/tcp/5985
 # [auto] kept, declared by the site's heuristics: BEG_INT_12_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/5985 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
       - name: allow-tcp-WINRM-HTTP
         protocol: tcp
         destination-port: WINRM-HTTP

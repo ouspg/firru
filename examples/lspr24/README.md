@@ -26,11 +26,11 @@ What it shows:
 - **The zone merge, verified.** Every zone policy admits, from outside the
   zone, exactly what its host policies do: checked exhaustively in IPv4 and
   IPv6, and by Batfish in IPv4.
-- **Block-early.** 214 of the red team's 243 admitted tuples reached a
-  service the green team checked all night, which has to stay up. Limiting
-  management to the administrators refuses 10% of the red team's tuples at
-  4% of clean traffic. Removing the services nobody used overnight raises that to 21%, at
-  11.6% of clean.
+- **Block-early.** 191 of the red team's 243 admitted tuples reached a
+  service the organisers also reach, which has to stay up, and no variant
+  refuses those. Limiting management to the administrators refuses 10% of
+  the red team's tuples at 4-6% of clean traffic. Removing the services
+  nobody used overnight raises that to 21%, at 11% of clean.
 
 And what it cannot show, stated where it matters below: no deployed
 configuration is in the data, the Windows listeners are filled in from
@@ -111,8 +111,8 @@ alert-system:
     - allow-tcp-TCP_5002       tcp/5002
 ```
 
-All 85 widened terms are management: SSH on 54 hosts, RDP on 17 (and udp/3389
-on 4), WinRM on 8 and ADWS on 2, each answering sources other than the hosts'
+All 95 widened terms are management: SSH on 54 hosts, RDP on 17 (and udp/3389
+on 4), VNC on 10, WinRM on 8 and ADWS on 2, each answering sources other than the hosts'
 administrators (the green-team hosts and MGMT_HOSTS). Whatever the blue
 team ran, it did not restrict administrative access anywhere the capture can
 see. The 48 hosts with removed terms are the block-early bet stated per host:
@@ -220,23 +220,21 @@ different kind of miss:
 | host | cut on d2 | mostly |
 | --- | --- | --- |
 | dc1 (Windows DC) | 21 flows, 3 peers | the other DC, dc2, on LDAP over UDP in 6 of 10 hours |
-| salt-master | 1,341 flows, 4 peers | the organisers every hour, and the gas-hmi minion on 4505 in 9 of 10 |
+| salt-master | nothing | its salt ports are scored: the organisers use them by day |
 | k8s-worker01 | 155 flows, 1 peer | the cluster's own control plane, on the kubelet, in 7 of 10 hours |
 | gas-hmi (OT) | nothing | its web ports are scored, and keep their source |
 | www | nothing | its web ports are scored, and stay open to ANY |
 
 The night is quiet in a way the day is not: it shows the services' own
 clients, and not the second domain controller's replication, a control
-plane's periodic calls, or the salt minions. What the organisers check all
-night is scored and pinned (the assumptions table), so it is not among the
-cuts. Before scoring was assumed, tightening narrowed www's web ports to the
-checker and cut 5,707 flows from 51 peers, its users. salt-master's 4505 is
-the rule's blind spot: the organisers reach it every hour of both exercise
-days and never at night, so a rule read from the night does not mark it
-scored, and it is cut.
-Daytime administration is not among the cuts either: SSH from MGMT_HOSTS and
-the entry points is declared, so tightening keeps it whatever the night
-shows. A peer cut in most hours is the window's gap, not noise, and `firru
+plane's periodic calls, or the salt minions. What the organisers reach is
+scored and pinned (the assumptions table), so it is not among the cuts.
+Before scoring was assumed, tightening narrowed www's web ports to the
+checker and cut 5,707 flows from 51 peers, its users, and salt-master's
+4505, which the organisers reach every hour of both days and never at night,
+lost them and its minions. Daytime administration is not among the cuts
+either: SSH from MGMT_HOSTS and the entry points is declared, so tightening
+keeps it whatever the night shows. A peer cut in most hours is the window's gap, not noise, and `firru
 diff -o sh` comments out a narrowing it contradicts instead of emitting it.
 
 ### The check before a deploy
@@ -254,11 +252,16 @@ and a port neither has a term for is in neither. The results are in
 | dc1 (Windows DC) | 896 flows, 17 sources | dynamic RPC from the other DC and 14 domain hosts, and the organisers' `tcp/134` from the DMZ, a port no term covers |
 | k8s-worker01 | 274 flows, 3 sources | the cluster's own traffic: 10249 and IP-in-IP between the nodes, and high ports from the control plane |
 | www | nothing | its web ports are scored and stay open to ANY |
-| salt-master | 46 flows, 2 sources | the organisers on 4505 and 9999 |
+| salt-master | 34 flows, 2 sources | the organisers on 9999, which no term covers, and on 4505 over IPv6 |
 | gas-hmi (OT) | 41 flows, 2 sources | dynamic RPC from an unnamed host in its subnet and from salt-master |
 
 Each line is a decision for the reviewer before the policy is deployed: a
 term or a source to add, or a connection the policy is right to refuse.
+
+salt-master's 4505 shows a limit of pinning. The loot has the listener on
+IPv4 only, so synthesis wrote `ANY_V4`, and the organisers check it over
+IPv6 as well. A pinned term adds the sources the window shows, but the
+organisers reach 4505 only by day, and the window is the night.
 
 dc1's dynamic RPC is the first kind. A domain member reaches a DC's endpoint
 mapper and is then handed a port from the dynamic range, which no snapshot of
@@ -276,49 +279,51 @@ owncloud's LDAP to dc1 is the plainest case of what a training window is.
 owncloud asks dc1 over LDAP 664 times on d1 and 176 times on d2, and dc1
 answers 659 of the 849. It never asks at night, so a policy trained on the
 night has no owncloud in it. Unpinned, the first live hour refused a client
-that is there every working day. dc1's LDAP is scored, so it keeps its
-source and owncloud gets through. A service the organisers do not check all
-night has no such protection.
+that is there every working day. The organisers reach dc1's LDAP too, so it
+is scored and keeps its source, and owncloud gets through. A service the
+organisers never touch has no such protection.
 
 ### Block-early
 
 `make ladder` scores the four committed variants, by first match, against what
 the network answered on the second execution day: the (host, port, source)
 tuples of inbound TCP to a port the host's loot lists as listening, 243 from
-red-team hosts and 1,285 from everyone else. 214 of the 243, and 902 of the
+red-team hosts and 1,285 from everyone else. 191 of the 243, and 690 of the
 clean ones, reached a service the site scores (`site/scored.yml`, an
 assumption derived from the flows; see the assumptions table).
 
 ```
                        attacker denied          clean denied     on scored (attacker, clean)
-r1-synthesized             25 ( 10.3%)           53 (  4.1%)     23, 42
-r2-tightened               26 ( 10.7%)           32 (  2.5%)     23, 18
-r3-apparent                 3 (  1.2%)            4 (  0.3%)      0,  0
-r4-block-early             52 ( 21.4%)          149 ( 11.6%)     23, 18
+r1-synthesized             25 ( 10.3%)           71 (  5.5%)      0, 5
+r2-tightened               26 ( 10.7%)           48 (  3.7%)      0, 2
+r3-apparent                 3 (  1.2%)            4 (  0.3%)      0, 0
+r4-block-early             52 ( 21.4%)          142 ( 11.1%)      0, 2
 ```
 
 R3 is built from what was answered, so it should refuse next to nothing, and
 it does: that row checks the scoring itself.
 
-The red team came in through scored services. Those have to stay up for the
-green team's check, so no allow-list can refuse them by port, and their
-users are not in the data to restrict them to. The one exception is
-management. Synthesis limits SSH, RDP and WinRM to the administrators, and
-the red team's 23 SSH tuples are refused in every variant but R3. A pinned
-management term keeps that restriction and adds the checker the night
-shows, where it is not one of the administrators already. R1 does not know
-the checkers and refuses 42 clean tuples on scored services. R2 refuses 18.
+The red team came in through scored services, and no variant refuses any of
+it. Those services have to stay up for the organisers, and their users are
+not in the data to restrict them to. What does refuse red-team traffic is
+management. Synthesis limits SSH, RDP, VNC and WinRM to the administrators,
+and the red team's 23 SSH tuples are refused in every variant but R3. The
+cost is the clean management traffic from anyone else: in R1, 31 SSH, 18
+VNC, 7 RDP and 7 WinRM and ADWS tuples. Tightening adds the management
+sources the night showed, which takes clean SSH refusals from 31 to 11, so
+R2 refuses fewer clean tuples than R1.
 
-Otherwise, tightening adds almost nothing once scored services are pinned. Unpinned, it
-narrowed fourteen web services (owncloud, nextcloud, news and the rest) to
-the one client they had overnight, the checker. That refused 89% of the red
-team's tuples and 31% of clean traffic: everyone but the checker, on
-services that exist to be used. Pinned, the term is never narrowed, and its
-comment still lists who answered and what tightening would have set.
+Otherwise, tightening adds almost nothing once scored services are pinned.
+Unpinned, it narrowed fourteen web services (owncloud, nextcloud, news and
+the rest) to the one client they had overnight, the checker. That refused
+89% of the red team's tuples and 31% of clean traffic: everyone but the
+checker, on services that exist to be used. Pinned, the term is never
+narrowed, and its comment still lists who answered and what tightening would
+have set.
 
-R4 adds the services nobody used overnight. It refuses 52 red-team tuples:
+R4 adds the services nobody used overnight. It refuses 52 red-team tuples,
 most of them the SSH ones and 18 to port 5000, which nothing scores. It also
-refuses 117 clean tuples more than R2, on services the night did not see.
+refuses 94 clean tuples more than R2, on services the night did not see.
 
 The attacker column counts only traffic whose peer is a red-team host, the
 `Label` definition below. Once the red team works from a compromised internal
@@ -364,10 +369,10 @@ is this site's own.
 | Each subnet's management entry point | `zone_mgmt` in `assumptions.yml`; `<ZONE>_MGMT`, or `<ZONE>_<n>_MGMT` where a zone has several, in `def/networks.yml` | The top address of each internal subnet opens SSH, RDP and VNC to the hosts in that subnet and nowhere else, on both days and never at night: 64,159 answered flows from nine addresses, all labelled blue team. No asset is named at any of them, so the data shows that they carry management, not who operates them. |
 | siem-server's address | `addresses` and `segments` in `assumptions.yml`; `siem-server` and `BT_INFRA` in `def/networks.yml` | Every flow in the dataset to tcp/1514 and 1515, from all 117 hosts that run an agent, goes to 100.100.108.30, and siem-server is the Wazuh manager by its own record. The /32 joins the zone its identity assertion names (`core`). Its /24 has no asset record and does not follow the estate's numbering, so it is a network token of its own (`BT_INFRA`) and no zone claims it. |
 | Addresses left out | `no_flow_data` in `assumptions.yml` | ws5-m365 reports 100.100.5.15, but the capture shows no flow to or from it, nor any destination in its /24. Given the address, propose would read the gap as unused services; without it, the host has no evidence either way. |
-| Who may administer a host | `site/policy.py` | The administrators the traffic shows, per zone: SSH, RDP and WinRM from the zone's green-team hosts, the management entry point of the host's own subnet and MGMT_HOSTS. A site writes this as a decision; here it is assumed, from the two rows above. |
+| Who may administer a host | `site/policy.py` | The administrators the traffic shows, per zone: SSH, RDP, VNC and WinRM from the zone's green-team hosts, the management entry point of the host's own subnet and MGMT_HOSTS. A site writes this as a decision; here it is assumed, from the two rows above. |
 | What holds by definition | `site/heuristics.py` | NetBIOS and WS-Discovery come from the zone's own hosts, since neither has a reason to cross a zone; SSDP is denied and mDNS and LLMNR stay link-local, as in firru's shipped file. |
 | Who the green team is | `<ZONE>_GT` in `def/networks.yml` | The dataset labels organiser traffic (`Label_src=2`). Used to *name* those hosts, and through them what the site scores (below); never to score a policy. |
-| What the site scores | `scored` in `assumptions.yml`; `site/scored.yml`, read by `site/policy.py` | 359 (host, port) pairs a green-team host got an answer from in every one of the 13 night hours, 23 more in fewer: a steady check, not use. propose pins them: the term is never narrowed. ANY stays ANY; a management term keeps its administrators and adds the checker. The comment lists who answered. |
+| What the site scores | `scored` in `assumptions.yml`; `site/scored.yml`, read by `site/policy.py` | Every port a green-team host got an answer from on d1 or at night, less the management services `site/policy.py` names: 194 on 99 hosts. Which organiser connections are checks is not recorded, so all are assumed to be. propose never narrows these: ANY stays ANY, a restricted term adds the sources the night shows, and the comment lists who answered. |
 | This site's own services | `def/services-site.yml` | One: Keycloak's cluster transport on udp/46655, seen on the keycloak host and nowhere else. |
 | Ports nobody named | `def/services-observed.yml` | Named by a stock-install baseline or firru's curated table where one covers the port; otherwise `TCP_<port>`, with the process and host as the evidence, so the claim is visibly weaker than a registry name. |
 

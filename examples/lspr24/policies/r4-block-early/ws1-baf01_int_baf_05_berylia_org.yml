@@ -22,7 +22,6 @@ filters:
 
 # [auto] 2700 flows total | 2700 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [15 unanswered] | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BAF_INT_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour) — source unchanged; tightening would set: BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -41,7 +40,6 @@ filters:
 
 # [auto] 1799 flows total | 1799 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [7 unanswered] | via: RDP/tcp/3389
 # [auto] kept, declared by the site's heuristics: BAF_INT_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/3389 (assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour) — source unchanged; tightening would set: BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
       - name: allow-tcp-RDP
         protocol: tcp
         destination-port: RDP

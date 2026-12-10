@@ -261,7 +261,8 @@ def main():
         if not args.flows:
             sys.exit("assumptions: the scored section is read from the flows: give --flows")
         scored(args.flows, a["scored"], yaml.safe_load(text)["networks"], hm,
-               pathlib.Path(args.assumptions).parent / "site" / "scored.yml")
+               pathlib.Path(args.assumptions).parent / "site" / "policy.py",
+               pathlib.Path(args.defs))
     return 0
 
 
@@ -305,15 +306,25 @@ def segments(text, segs):
     return text
 
 
-def scored(flows, rule, nets, hm, out):
+def scored(flows, rule, nets, hm, out, defs):
     """site/scored.yml: per host, the ports a green-team host got an answer
-    from in every hour of the rule's window. site/policy.py reads it, and
-    propose keeps those terms as they are.
+    from in the rule's window, less the management services site/policy.py
+    names, which its management sources decide. site/policy.py reads it, and
+    propose never narrows those terms.
 
-    Only aggregates are written: the port, the hours, the interval."""
+    Only aggregates are written: the port, the flows, the hours."""
+    import importlib.util
     import math
     import duckdb
+    from firru.cli.naming_cache import cached_naming
     from lspr24_to_flows import TIMES, flow_rows
+    site = out.parent / "policy.py"
+    spec = importlib.util.spec_from_file_location("site_policy", site)
+    policy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(policy)
+    naming = cached_naming(str(defs))
+    mgmt = {(e.split("/")[1], int(e.split("/")[0]))
+            for svc in policy.MGMT_SERVICES for e in naming.GetService(svc)}
     start, end = (t.timestamp() for t in TIMES.window(rule["window"]))
     hours = math.ceil((end - start) / 3600)
     canon = lambda x: ipaddress.ip_address(x.split("/")[0]).compressed
@@ -340,23 +351,23 @@ def scored(flows, rule, nets, hm, out):
         if host:
             per[(host, proto, int(port))][0].update(hrs)
             per[(host, proto, int(port))][1] += n
-    doc, partial = {}, 0
+    doc, management = {}, 0
     for (host, proto, port), (hrs, n) in sorted(per.items()):
-        if len(hrs) < hours:
-            partial += 1
+        if (proto, port) in mgmt:
+            management += 1
             continue
         doc.setdefault(host, {})[f"{proto}/{port}"] = (
-            f"assumed: green-team check, answered in {hours} of {hours} hours "
-            f"of {rule['window']}, {round(n / hours)} flows an hour")
-    out.write_text(
+            f"assumed: green-team activity, {n} answered flows in {len(hrs)} of "
+            f"{hours} hours of {rule['window']}")
+    out.with_name("scored.yml").write_text(
         "# Derived from the flows by assumptions.py, under the rule in\n"
         "# assumptions.yml `scored`: an assumption about what the site scores,\n"
         "# not its scoring configuration, which the dataset does not record.\n"
         "# Rewritten on every run; edit the rule, not this file.\n"
         + yaml.safe_dump(doc, sort_keys=True, width=200))
     print(f"\nscored: {sum(map(len, doc.values()))} ports on {len(doc)} hosts answered "
-          f"a green-team host in all {hours} hours of {rule['window']}; "
-          f"{partial} more in fewer hours -> {out}")
+          f"a green-team host in {rule['window']}; {management} management ports "
+          f"left to the management sources -> {out.with_name('scored.yml')}")
 
 
 def check(flows, filled, out, defs, hm, window=None):

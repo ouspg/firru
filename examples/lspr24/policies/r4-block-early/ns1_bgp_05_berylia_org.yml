@@ -27,7 +27,6 @@ filters:
 
 # [auto] 1800 flows total | 1800 hits: BGP_5_GT (100.98.5.59, 2a07:1182:5:30::59) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BGP_5_GT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH

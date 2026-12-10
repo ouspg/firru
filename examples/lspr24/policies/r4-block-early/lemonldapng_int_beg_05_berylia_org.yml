@@ -27,7 +27,6 @@ filters:
 
 # [auto] 1799 flows total | 1799 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BEG_INT_12_MGMT, MGMT_HOSTS
-# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -38,7 +37,7 @@ filters:
           - MGMT_HOSTS
 
 # [auto] 3611 flows total | 3611 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: HTTP/tcp/80
-# [auto] pinned, the site scores tcp/80 (assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 6103 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_INT_12_GT
       - name: allow-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
@@ -46,7 +45,7 @@ filters:
         source-address: ANY
 
 # [auto] 3598 flows total | 3598 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: HTTPS/tcp/443
-# [auto] pinned, the site scores tcp/443 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source unchanged; tightening would set: BEG_INT_12_GT
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 6070 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_INT_12_GT
       - name: allow-tcp-HTTPS
         protocol: tcp
         destination-port: HTTPS
