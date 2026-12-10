@@ -258,10 +258,11 @@ and a port neither has a term for is in neither. The results are in
 Each line is a decision for the reviewer before the policy is deployed: a
 term or a source to add, or a connection the policy is right to refuse.
 
-salt-master's 4505 shows a limit of pinning. The loot has the listener on
-IPv4 only, so synthesis wrote `ANY_V4`, and the organisers check it over
-IPv6 as well. A pinned term adds the sources the window shows, but the
-organisers reach 4505 only by day, and the window is the night.
+salt-master's 4505 is a disagreement between the two sources. The loot has
+salt-master bound to `0.0.0.0` only, so synthesis wrote `ANY_V4`, yet the
+organisers' check reaches 4505 over IPv6 and is answered. Either the listener
+changed after the snapshot or the snapshot missed it; the night cannot say,
+because the organisers reach 4505 only by day. The check is what shows it.
 
 dc1's dynamic RPC is the first kind. A domain member reaches a DC's endpoint
 mapper and is then handed a port from the dynamic range, which no snapshot of
