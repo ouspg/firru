@@ -152,17 +152,17 @@ filters:
           - k8s-worker03
           - k8s-worker04
         action: accept
-# [auto] 283 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (283 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 283 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 56 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 1359 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 1212 hits: k8s-worker01_beg_05_berylia_org (2a07:1182:5:20::31, 100.97.5.31) | 1019 hits: k8s-worker02_beg_05_berylia_org (100.97.5.32, 2a07:1182:5:20::32) | 981 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34, 2a07:1182:5:20::34)
       - name: allow-tcp-WINDOWS-RPC-DYNAMI

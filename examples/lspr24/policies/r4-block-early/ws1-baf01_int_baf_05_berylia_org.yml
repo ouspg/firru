@@ -126,17 +126,17 @@ filters:
           - dc1_int_baf_05_berylia_org
           - dc2_int_baf_05_berylia_org
         action: accept
-# [auto] 1318 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (1318 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 1318 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 262 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (262 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 262 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 369 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2) | 20 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3) | 1 hits: BAF_INT_GT (2a07:1182:5:11::250)
       - name: allow-tcp-WINDOWS-RPC-DYNAMI

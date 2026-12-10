@@ -135,11 +135,13 @@ filters:
   - name: egress-TCP_1514-shared
     protocol: tcp
     destination-port: TCP_1514
+    destination-address: siem-server
     action: accept
     source-address: inventory_beg_05_berylia_org k8s-control-plane_beg_05_berylia_org k8s-worker01_beg_05_berylia_org k8s-worker02_beg_05_berylia_org k8s-worker03_beg_05_berylia_org k8s-worker04_beg_05_berylia_org maintenance_beg_05_berylia_org news_beg_05_berylia_org owncloud_beg_05_berylia_org salt-master_beg_05_berylia_org
   - name: egress-TCP_1515-shared
     protocol: tcp
     destination-port: TCP_1515
+    destination-address: siem-server
     action: accept
     source-address: inventory_beg_05_berylia_org k8s-control-plane_beg_05_berylia_org k8s-worker01_beg_05_berylia_org k8s-worker02_beg_05_berylia_org k8s-worker03_beg_05_berylia_org k8s-worker04_beg_05_berylia_org maintenance_beg_05_berylia_org news_beg_05_berylia_org owncloud_beg_05_berylia_org salt-master_beg_05_berylia_org
   - name: egress-WINDOWS-RPC-DYNAMIC-shared

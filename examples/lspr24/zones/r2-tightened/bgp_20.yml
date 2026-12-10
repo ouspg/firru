@@ -185,11 +185,13 @@ filters:
   - name: egress-TCP_1514-shared
     protocol: tcp
     destination-port: TCP_1514
+    destination-address: siem-server
     action: accept
     source-address: hq-gsc01_bgp_05_berylia_org hq-gsc02_bgp_05_berylia_org hq-gsc03_bgp_05_berylia_org hq-gsc04_bgp_05_berylia_org hq-gsc05_bgp_05_berylia_org hq-gsc06_bgp_05_berylia_org hq-gsc07_bgp_05_berylia_org hq-gsc08_bgp_05_berylia_org hq-gsc09_bgp_05_berylia_org mcs_bgp_05_berylia_org
   - name: egress-TCP_1515-shared
     protocol: tcp
     destination-port: TCP_1515
+    destination-address: siem-server
     action: accept
     source-address: hq-gsc01_bgp_05_berylia_org hq-gsc02_bgp_05_berylia_org hq-gsc03_bgp_05_berylia_org hq-gsc04_bgp_05_berylia_org hq-gsc05_bgp_05_berylia_org hq-gsc06_bgp_05_berylia_org hq-gsc07_bgp_05_berylia_org hq-gsc08_bgp_05_berylia_org hq-gsc09_bgp_05_berylia_org mcs_bgp_05_berylia_org
   - name: egress-DNS-UDP-shared

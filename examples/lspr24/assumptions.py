@@ -18,7 +18,11 @@ and this is the only code that turns them into data:
                   run it came from; an observed listener always wins. One the
                   baseline bound to its own lab or link-local address is
                   rebound to the host's (`bind_from` keeps the original).
-  def/            MGMT_HOSTS defined, and every host's management source set to
+  def/            addresses and segments written into networks.yml: a host
+                  given an address gets its own token, and its /32 joins the
+                  zone its identity names; a segment is a network token in
+                  no zone;
+                  MGMT_HOSTS defined, and every host's management source set to
                   it in host_metadata.json; with a zone_mgmt section, also
                   <ZONE>_MGMT, each zone's management entry point. A host's
                   `zone_mgmt` in host_metadata.json names its zone's, or for a
@@ -212,7 +216,13 @@ def main():
         entry_of[(Z, ipaddress.ip_network(f"{ip}/24", strict=False))] = tok
         text = text.rstrip("\n") + (f"\n  {tok}:   # assumed: {zm['source']} "
                                      f"(assumptions.yml)\n    values:\n      - address: {ip}\n")
+    text = addresses(text, a.get("addresses") or {},
+                     json.loads((pathlib.Path(args.defs) / "host_metadata.json").read_text()))
+    text = segments(text, a.get("segments") or {})
     nets.write_text(text)
+    for host, entry in sorted((a.get("no_flow_data") or {}).items()):
+        print(f"{host}: address {entry.get('address')} withheld, no flow data "
+              f"(assumptions.yml no_flow_data)")
 
     # Each host's own IPv4 addresses, from the token networks.yml gives it.
     defined = yaml.safe_load(text)["networks"]
@@ -248,6 +258,46 @@ def main():
     if args.flows and filled:
         check(args.flows, filled, out, pathlib.Path(args.defs), hm, args.window)
     return 0
+
+
+ASSUMED = "# assumed (assumptions.yml)"
+
+
+def addresses(text, addrs, hm):
+    """networks.yml with each assumed host address written in.
+
+    The host gets a token of its own, and its /32 joins the zone
+    identity-assertions.yml or the inventory gave it (host_metadata.json):
+    the address is the assumption, the zone is not. Every line written is
+    marked and removed first, so a rerun replaces rather than repeats them."""
+    # host tokens first, whole: their header line is the only marked one
+    text = re.sub(rf"^  [^\n]+:   {re.escape(ASSUMED)}\n    values:\n(?:      - [^\n]*\n)+",
+                  "", text, flags=re.M)
+    text = "".join(l for l in text.splitlines(keepends=True) if ASSUMED not in l)
+    for host, entry in sorted(addrs.items()):
+        ip = ipaddress.ip_address(entry["address"])
+        zone = (hm.get(host) or {}).get("zone")
+        if not zone:
+            sys.exit(f"assumptions: addresses: {host} has no zone in host_metadata.json "
+                     f"(run resolve-identity first)")
+        for group, item in ((zone, f"address: {ipaddress.ip_network(ip)}"),
+                            (f"{zone.upper()}_HOSTS", host)):
+            head = re.search(rf"^  {re.escape(group)}:[^\n]*\n    values:\n", text, re.M)
+            if not head:
+                sys.exit(f"assumptions: addresses: networks.yml defines no {group}")
+            text = text[:head.end()] + f"      - {item}   {ASSUMED}\n" + text[head.end():]
+        text = text.rstrip("\n") + (f"\n  {host}:   {ASSUMED}\n"
+                                     f"    values:\n      - address: {ip}\n")
+    return text
+
+
+def segments(text, segs):
+    """networks.yml with each assumed segment as a network token of its own."""
+    for name, entry in sorted(segs.items()):
+        net = ipaddress.ip_network(entry["address"])
+        text = text.rstrip("\n") + (f"\n  {name}:   {ASSUMED}\n"
+                                     f"    values:\n      - address: {net}\n")
+    return text
 
 
 def check(flows, filled, out, defs, hm, window=None):

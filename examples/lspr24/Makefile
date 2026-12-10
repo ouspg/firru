@@ -108,14 +108,16 @@ loot-ossec:
 # the Windows services syscollector never saw change, the blue team's own
 # management sources. Each with its source and reasoning in assumptions.yml;
 # --flows checks the Windows fill against what answered.
-assumptions: flows
+# After identity: resolve-identity rewrites host_metadata.json, and this adds
+# each host's management sources to it.
+assumptions: flows identity
 	python3 assumptions.py --loot $(MEASURED)/ --defs def/ \
 	    --assumptions assumptions.yml --out $(LOOT)/ --flows data/flows/ --window $(LEARN)
 
 
 # --overwrite because synth skips a host whose policy already exists, which
 # makes a re-run after an inventory change silently a no-op.
-policies: assumptions services identity
+policies: assumptions services
 	firru synth --input $(LOOT)/ --defs def/ --overwrite \
 	    --meta def/host_metadata.json --output policies/r1-synthesized/
 

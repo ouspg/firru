@@ -69,17 +69,17 @@ filters:
           - baf_105
           - bgp_20
         action: accept
-# [auto] 4387 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (4387 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 4387 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 878 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (878 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 878 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 390 hits: bgp_20 (10.5.20.37)
       - name: allow-tcp-TCP_4532

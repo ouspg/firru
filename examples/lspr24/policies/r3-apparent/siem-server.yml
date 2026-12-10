@@ -1,0 +1,29 @@
+metadata:
+  host: siem-server
+  zone: core
+  provenance: "flows_to_enforced.py \u2014 INFERRED, not a recovered configuration"
+filters:
+- header:
+    targets:
+      nftables: mixed input DROP noverbose
+  terms:
+  - name: allow-tcp-SYSLOG
+    protocol: tcp
+    destination-port: SYSLOG
+    action: accept
+    source-address: ANY
+    comment: every one of 3 sources was answered
+  - name: allow-tcp-TCP_1514
+    protocol: tcp
+    destination-port: TCP_1514
+    action: accept
+    source-address: ANY
+    comment: every one of 117 sources was answered
+  - name: allow-tcp-TCP_1515
+    protocol: tcp
+    destination-port: TCP_1515
+    action: accept
+    source-address: ANY
+    comment: 113 sources answered, 6 not
+  - name: drop-ANY
+    action: deny

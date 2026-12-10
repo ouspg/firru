@@ -1134,6 +1134,24 @@
   "detail": null
  },
  {
+  "variant": "r1-synthesized",
+  "zone": "core",
+  "host": "siem-server",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 156
+  }
+ },
+ {
+  "variant": "r1-synthesized",
+  "zone": "core",
+  "host": "siem-server",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
   "variant": "r2-tightened",
   "zone": "baf_15",
   "host": "c4i-ads_baf_05_berylia_org",
@@ -2268,6 +2286,24 @@
   "detail": null
  },
  {
+  "variant": "r2-tightened",
+  "zone": "core",
+  "host": "siem-server",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 156
+  }
+ },
+ {
+  "variant": "r2-tightened",
+  "zone": "core",
+  "host": "siem-server",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
   "variant": "r3-apparent",
   "zone": "baf_15",
   "host": "c4i-ads_baf_05_berylia_org",
@@ -3346,6 +3382,24 @@
   "detail": {
    "points": 80
   }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "core",
+  "host": "siem-server",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 54
+  }
+ },
+ {
+  "variant": "r3-apparent",
+  "zone": "core",
+  "host": "siem-server",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
  },
  {
   "variant": "r4-block-early",
@@ -4477,6 +4531,24 @@
   "variant": "r4-block-early",
   "zone": "bgp_sac_8",
   "host": "fiveg-ue-bgp03_sac_bgp_05_berylia_org",
+  "family": 6,
+  "status": "no-addresses",
+  "detail": null
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "core",
+  "host": "siem-server",
+  "family": 4,
+  "status": "equal",
+  "detail": {
+   "points": 42
+  }
+ },
+ {
+  "variant": "r4-block-early",
+  "zone": "core",
+  "host": "siem-server",
   "family": 6,
   "status": "no-addresses",
   "detail": null

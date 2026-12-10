@@ -81,17 +81,17 @@ filters:
           - dc1_int_beg_05_berylia_org
           - dc2_int_beg_05_berylia_org
         action: accept
-# [auto] 283 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (283 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 283 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 56 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 181 hits: dc2_int_beg_05_berylia_org (10.5.12.3, 2a07:1182:5:12::3) [3 unanswered] | 162 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2, 10.5.12.2)
       - name: allow-udp-DNS-UDP

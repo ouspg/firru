@@ -176,11 +176,13 @@ filters:
   - name: egress-TCP_1514-shared
     protocol: tcp
     destination-port: TCP_1514
+    destination-address: siem-server
     action: accept
     source-address: alert-system_bgp_05_berylia_org entry_bgp_05_berylia_org imagery_bgp_05_berylia_org keycloak_bgp_05_berylia_org lims_bgp_05_berylia_org nextcloud_bgp_05_berylia_org ns1_bgp_05_berylia_org ns2_bgp_05_berylia_org visitor_bgp_05_berylia_org whistleblowhub_bgp_05_berylia_org www_bgp_05_berylia_org xroad-securityserver_bgp_05_berylia_org
   - name: egress-TCP_1515-shared
     protocol: tcp
     destination-port: TCP_1515
+    destination-address: siem-server
     action: accept
     source-address: alert-system_bgp_05_berylia_org entry_bgp_05_berylia_org imagery_bgp_05_berylia_org keycloak_bgp_05_berylia_org lims_bgp_05_berylia_org nextcloud_bgp_05_berylia_org ns1_bgp_05_berylia_org ns2_bgp_05_berylia_org visitor_bgp_05_berylia_org whistleblowhub_bgp_05_berylia_org www_bgp_05_berylia_org xroad-securityserver_bgp_05_berylia_org
   - name: egress-DNS-UDP-shared

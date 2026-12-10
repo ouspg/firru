@@ -216,11 +216,13 @@ filters:
   - name: lemonldapng_int_beg_05_berylia_org-egress-TCP_1514
     protocol: tcp
     destination-port: TCP_1514
+    destination-address: siem-server
     action: accept
     source-address: lemonldapng_int_beg_05_berylia_org
   - name: lemonldapng_int_beg_05_berylia_org-egress-TCP_1515
     protocol: tcp
     destination-port: TCP_1515
+    destination-address: siem-server
     action: accept
     source-address: lemonldapng_int_beg_05_berylia_org
   - name: egress-HTTP-shared

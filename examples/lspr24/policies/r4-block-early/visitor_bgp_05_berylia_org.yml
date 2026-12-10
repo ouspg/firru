@@ -81,17 +81,17 @@ filters:
         protocol: tcp
         destination-port: DNS-TCP
         action: accept
-# [auto] 4577 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (4577 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 4577 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 917 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (917 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 917 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 2602 hits: EXTERNAL (100.95.95.4) [never answered]
 # [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.95.95.4/32 (2602 hits) -- a single destination: name it or deny it, ANY is not the answer either way

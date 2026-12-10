@@ -13,9 +13,10 @@ below can be read without the 7 GB download; `make all` regenerates all of it.
 
 What it shows:
 
-- **Policy against practice.** On every one of the 54 hosts whose running
-  policy can be reconstructed from traffic, SSH admitted more than the sources
-  the traffic shows administering the hosts, and 47 had services nobody used.
+- **Policy against practice.** On 54 of the 55 hosts whose running policy
+  can be reconstructed from traffic, SSH admitted more than the sources the
+  traffic shows administering the hosts (the 55th, siem-server, never answered
+  SSH at all), and 48 had services nobody used.
 - **Host state splits what traffic cannot.** The capture names no blocked
   connection. Joined to the hosts' listening tables, 35,499 unanswered IPv4
   flows turn out to be to ports that *were* listening: the enforcement axis.
@@ -81,7 +82,7 @@ firru merge-zones --hosts 'policies/<variant>/*.yml' --defs def/ --outdir zones/
 | `policies/r1-synthesized/` | from the sockets: 460 service terms over 59 hosts |
 | `policies/r2-tightened/` | sources narrowed against the night window: 117 terms, each with `# was:`; a term nothing matched says `log-drop candidate`. What the narrowing would deny is `firru diff` with `--flows` |
 | `policies/r3-apparent/` | INFERRED from traffic: the policy that appears to have been running |
-| `policies/r4-block-early/` | r2 with every service the night window never saw removed: 265 of 460 terms, on 49 hosts: every host taking every zero-evidence `rm` its diff proposes, which is exactly the set r2 marks `log-drop candidate` (`verify/r4_marks.py`). The two hosts the inventory has no addresses for have no evidence either way, and keep theirs |
+| `policies/r4-block-early/` | r2 with every service the night window never saw removed: 268 of 460 terms, on 50 hosts: every host taking every zero-evidence `rm` its diff proposes, which is exactly the set r2 marks `log-drop candidate` (`verify/r4_marks.py`). ws5-m365, whose address is withheld because the capture does not cover it (`no_flow_data` in `assumptions.yml`), has no evidence either way and keeps its terms |
 | `reports/` | precomputed reports, so the results read without the dataset: `hourly/`, one host's d2 an hour at a time (`make hourly`); `check/`, the night-trained policy against d2's first hour (`make check-live`) |
 | `zones/<variant>/` | each variant merged per network, the form a firewall takes |
 
@@ -97,7 +98,7 @@ and a `dc1` that are domain controllers in two different zones.
 There is no deployed configuration in the data, but its effect on traffic is.
 `flows_to_enforced.py` renders that as a policy: for each service the loot
 confirms was listening, which sources got an answer. `make enforced-diff`
-compares it with the synthesized one. One host of the 54 it can be built for:
+compares it with the synthesized one. One host of the 55 it can be built for:
 
 ```
 alert-system:
@@ -112,7 +113,7 @@ alert-system:
 All 54 widened terms have that shape: SSH answered sources other than the hosts'
 administrators (the green-team hosts and MGMT_HOSTS). Whatever the blue
 team ran, it did not restrict administrative access anywhere the capture can
-see. The 47 hosts with removed terms are the block-early bet stated per host:
+see. The 48 hosts with removed terms are the block-early bet stated per host:
 services synthesis has to decide about that no client used.
 
 It is inference, not a recovered configuration: a drop, a host that was down,
@@ -357,6 +358,8 @@ is this site's own.
 | The Windows services syscollector never saw change | `windows` in `assumptions.yml`; `inferred` and `inferred_from` on each filled-in listener | Each Windows host is the stock install of its role (DC, CA, Exchange member, domain workstation) plus the layers its traffic shows (OpenSSH, RDP, WinRM), each measured on its own. A listener the stock install bound to its own lab address is bound to the host's addresses instead, both families, since the baseline's addresses say nothing about this network. `assumptions.py --flows` checks it: every port that answered overnight is explained except one: `tcp/134` on both domain controllers, which the green-team checker opens about once a minute (Zeek `RSTO`: the handshake completed, then the checker reset it). Something listened there that neither the loot nor any baseline knows; it is left unexplained rather than assumed, so the policies deny it and tighten's would-block report shows it. |
 | The blue team's own management sources | `mgmt_hosts` in `assumptions.yml`, MGMT_HOSTS in `def/networks.yml` | Of the 28 sources answered on SSH or RDP overnight, 25 are the green team, which the inventory names; the interior ones reach 26 hosts each on both, administration as well as scoring. The other three: the DMZ firewall's own address (administration through its NAT) and two exterior addresses. Over all windows 173 internal sources reached SSH or RDP: users and lateral movement inside the zones, not management. |
 | Each subnet's management entry point | `zone_mgmt` in `assumptions.yml`; `<ZONE>_MGMT`, or `<ZONE>_<n>_MGMT` where a zone has several, in `def/networks.yml` | The top address of each internal subnet opens SSH, RDP and VNC to the hosts in that subnet and nowhere else, on both days and never at night: 64,159 answered flows from nine addresses, all labelled blue team. No asset is named at any of them, so the data shows that they carry management, not who operates them. |
+| siem-server's address | `addresses` and `segments` in `assumptions.yml`; `siem-server` and `BT_INFRA` in `def/networks.yml` | Every flow in the dataset to tcp/1514 and 1515, from all 117 hosts that run an agent, goes to 100.100.108.30, and siem-server is the Wazuh manager by its own record. The /32 joins the zone its identity assertion names (`core`). Its /24 has no asset record and does not follow the estate's numbering, so it is a network token of its own (`BT_INFRA`) and no zone claims it. |
+| Addresses left out | `no_flow_data` in `assumptions.yml` | ws5-m365 reports 100.100.5.15, but the capture shows no flow to or from it, nor any destination in its /24. Given the address, propose would read the gap as unused services; without it, the host has no evidence either way. |
 | Who may administer a host | `site/policy.py` | The administrators the traffic shows, per zone: SSH, RDP and WinRM from the zone's green-team hosts, the management entry point of the host's own subnet and MGMT_HOSTS. A site writes this as a decision; here it is assumed, from the two rows above. |
 | What holds by definition | `site/heuristics.py` | NetBIOS and WS-Discovery come from the zone's own hosts, since neither has a reason to cross a zone; SSDP is denied and mDNS and LLMNR stay link-local, as in firru's shipped file. |
 | Who the green team is | `<ZONE>_GT` in `def/networks.yml` | The dataset labels organiser traffic (`Label_src=2`). Used to *name* those hosts, never to score a policy. |
@@ -386,6 +389,14 @@ attacker's.
   across teams.
 - **One day of loot.** The archive covers 2024-03-07, about 15 hours; flows
   span the week, so loot and flows overlap on one day.
+- **One-sided slices of long connections.** The dataset cuts long-lived TCP
+  sessions into short records. Where the capture point sees only one direction
+  of a path, as appears to be the case here, those records carry no reply and
+  are recorded as not answered. The Wazuh agents show it most: 304,169 of
+  their records to siem-server are mid-connection (`OTH`), most with no packet
+  back, so propose's comments read `[never answered]` for whole zones, while
+  every one of the 117 agents is answered on other records. In these comments,
+  "never answered" means no reply was seen, not that one was refused.
 - **No TCP header on IPv6.** All 2.41M IPv6 TCP rows have every TCP flag at
   zero and a window of 0: the CICFlowMeter that built the dataset does not
   parse the TCP header on its IPv6 path. Such a row cannot show a handshake or

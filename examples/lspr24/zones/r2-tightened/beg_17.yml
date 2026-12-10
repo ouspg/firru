@@ -92,11 +92,13 @@ filters:
   - name: egress-TCP_1514-shared
     protocol: tcp
     destination-port: TCP_1514
+    destination-address: siem-server
     action: accept
     source-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
   - name: egress-TCP_1515-shared
     protocol: tcp
     destination-port: TCP_1515
+    destination-address: siem-server
     action: accept
     source-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
   - name: egress-TCP_4506-shared

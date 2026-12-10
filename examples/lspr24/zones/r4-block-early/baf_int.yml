@@ -103,11 +103,13 @@ filters:
   - name: egress-TCP_1514-shared
     protocol: tcp
     destination-port: TCP_1514
+    destination-address: siem-server
     action: accept
     source-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
   - name: egress-TCP_1515-shared
     protocol: tcp
     destination-port: TCP_1515
+    destination-address: siem-server
     action: accept
     source-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
   - name: ws1-baf01_int_baf_05_berylia_org-egress-HTTPS
