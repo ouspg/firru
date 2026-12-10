@@ -1,50 +1,71 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/ws5-m365.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], none for this host
-# Source suggestions changed: 0 | Log-drop candidates: 3
+# Source suggestions changed: 0 | Log-drop candidates: 0
 metadata:
   host: ws5-m365
   zone: beg
-  variant: 'r4-block-early (learn: flows --window night) — services with no observed
-    client are removed, not merely narrowed'
 filters:
-- header:
-    targets:
-      nftables: mixed input DROP noverbose
-  terms:
+  - header:
+      targets:
+        nftables: mixed input DROP noverbose
+    terms:
 
-# [auto] no flows observed in window — source unchanged
-  - name: allow-loopback
-    source-address: LOOPBACK
-    action: accept
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
+      - name: allow-loopback
+        source-address: LOOPBACK
+        action: accept
 
-# [auto] no flows observed in window — source unchanged
-  - name: allow-icmp
-    protocol: icmp
-    action: accept
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
+      - name: allow-icmp
+        protocol: icmp
+        action: accept
 
-# [auto] no flows observed in window — source unchanged
-  - name: allow-icmpv6
-    protocol: icmpv6
-    action: accept
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
+      - name: allow-icmpv6
+        protocol: icmpv6
+        action: accept
 
-# [auto] no flows observed in window — source unchanged; log-drop candidate
-  - name: drop-ANY
-    action: deny
-    counter: drop-ANY
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
+      - name: allow-tcp-SSH
+        protocol: tcp
+        destination-port: SSH
+        action: accept
+        source-address:
+          - MGMT_HOSTS
 
-- header:
-    targets:
-      nftables: mixed output noverbose
-  terms:
-  - name: allow-loopback
-    action: accept
-    source-address: LOOPBACK
-  - name: allow-icmp
-    action: accept
-    protocol: icmp
-  - name: allow-icmpv6
-    action: accept
-    protocol: icmpv6
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
+      - name: allow-tcp-RDP
+        protocol: tcp
+        destination-port: RDP
+        action: accept
+        source-address:
+          - MGMT_HOSTS
+
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
+      - name: allow-udp-MDNS
+        protocol: udp
+        destination-port: MDNS
+        action: accept
+        source-address:
+          - MDNS_SOURCES_V4
+          - MDNS_SOURCES_V6
+      - name: drop-ANY
+        action: deny
+        counter: drop-ANY
+
+  - header:
+      targets:
+        nftables: mixed output noverbose
+    terms:
+      - name: allow-loopback
+        action: accept
+        source-address: LOOPBACK
+      - name: allow-icmp
+        action: accept
+        protocol: icmp
+      - name: allow-icmpv6
+        action: accept
+        protocol: icmpv6
 # [auto] no egress flows observed — placeholder kept
-  - name: allow-ANY
-    action: accept
+      - name: allow-ANY
+        action: accept

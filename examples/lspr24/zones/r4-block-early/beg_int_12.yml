@@ -156,15 +156,6 @@ filters:
     - BEG_INT_12_MGMT
     - MGMT_HOSTS
     destination-address: ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
-  - name: allow-udp-RDP-shared
-    protocol: udp
-    destination-port: RDP
-    action: accept
-    source-address:
-    - BEG_INT_12_GT
-    - BEG_INT_12_MGMT
-    - MGMT_HOSTS
-    destination-address: ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
 # intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
   - name: deny-ext-tcp-HTTP
     action: deny

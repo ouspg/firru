@@ -46,15 +46,6 @@ filters:
     - BAF_INT_MGMT
     - MGMT_HOSTS
     destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
-  - name: allow-udp-RDP-shared
-    protocol: udp
-    destination-port: RDP
-    action: accept
-    source-address:
-    - BAF_INT_GT
-    - BAF_INT_MGMT
-    - MGMT_HOSTS
-    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
 # intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
   - name: deny-ext-tcp-HTTP
     action: deny
@@ -85,6 +76,12 @@ filters:
     destination-address: mail_int_baf_05_berylia_org
     protocol: tcp
     destination-port: SMTPS
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: deny-ext-tcp-WINDOWS-RPC-DYNAMIC
+    action: deny
+    destination-address: mail_int_baf_05_berylia_org
+    protocol: tcp
+    destination-port: WINDOWS-RPC-DYNAMIC
 # intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
   - name: deny-ext-tcp-WINDOWS-SMB
     action: deny

@@ -69,7 +69,7 @@ firru synth --input loot-assumed/ --defs def/ --meta def/host_metadata.json \
 firru propose policies/r1-synthesized --defs def/ -o yaml \
     --window night --outdir policies/r2-tightened      # flows: firru.toml's store
 python3 flows_to_enforced.py ... --out policies/r3-apparent/
-python3 block_early.py --flows data/flows/ --window night ... --out policies/r4-block-early/
+make block-early    # r2 minus the terms `firru diff --zero-evidence` finds unused
 firru merge-zones --hosts 'policies/<variant>/*.yml' --defs def/ --outdir zones/<variant>
 ```
 
@@ -81,7 +81,7 @@ firru merge-zones --hosts 'policies/<variant>/*.yml' --defs def/ --outdir zones/
 | `policies/r1-synthesized/` | from the sockets: 460 service terms over 59 hosts |
 | `policies/r2-tightened/` | sources narrowed against the night window: 117 terms, each with `# was:`; a term nothing matched says `log-drop candidate`. What the narrowing would deny is `firru diff` with `--flows` |
 | `policies/r3-apparent/` | INFERRED from traffic: the policy that appears to have been running |
-| `policies/r4-block-early/` | r2 with every service the night window never saw removed: 269 of 460 terms, on 51 hosts |
+| `policies/r4-block-early/` | r2 with every service the night window never saw removed: 265 of 460 terms, on 49 hosts: every host taking every zero-evidence `rm` its diff proposes, which is exactly the set r2 marks `log-drop candidate` (`verify/r4_marks.py`). The two hosts the inventory has no addresses for have no evidence either way, and keep theirs |
 | `reports/` | precomputed reports, so the results read without the dataset: `hourly/`, one host's d2 an hour at a time (`make hourly`); `check/`, the night-trained policy against d2's first hour (`make check-live`) |
 | `zones/<variant>/` | each variant merged per network, the form a firewall takes |
 

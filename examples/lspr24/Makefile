@@ -153,11 +153,19 @@ enforced-diff: enforced
 	done
 
 # R4, the block-early bet as policy rather than as a rate: every service the
-# learn window showed no client for is removed, not merely narrowed. One pass
-# over the flows for all 59 hosts.
+# learn window showed no client for is removed, not merely narrowed. `firru
+# diff --zero-evidence` names those terms, and its rm lines run on a copy of R2.
+# A host whose addresses the inventory lacks has no evidence either way, and
+# keeps its terms. R2 already marks the same set (`log-drop candidate`), from
+# its own pass over the flows; verify/r4_marks.py fails unless the two agree.
 block-early: flows
-	python3 block_early.py --flows data/flows/ --window $(LEARN) --loot $(LOOT)/ --defs def/ \
-	    --policy policies/r2-tightened --out policies/r4-block-early
+	rm -rf policies/r4-block-early && cp -r policies/r2-tightened policies/r4-block-early
+	@for f in policies/r2-tightened/*.yml; do \
+	  { firru diff "$$f" "$$f" --defs def/ --window $(LEARN) --zero-evidence -o sh || true; } \
+	    | { grep '^firru rm .*# zero-evidence' || true; } \
+	    | sed 's#policies/r2-tightened/#policies/r4-block-early/#' | sh > /dev/null; \
+	done
+	python3 verify/r4_marks.py policies/r2-tightened policies/r4-block-early
 
 # Per-zone firewall policy for each variant, which is the form a firewall
 # actually takes: one policy per network, not one per host.
