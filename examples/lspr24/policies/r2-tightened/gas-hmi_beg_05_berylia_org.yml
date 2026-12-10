@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:55Z
-# Source suggestions changed: 3 | Log-drop candidates: 3
+# Source suggestions changed: 2 | Log-drop candidates: 3
 metadata:
   host: gas-hmi
   zone: beg_17
@@ -10,26 +10,25 @@ filters:
         nftables: mixed input DROP noverbose
     terms:
 
-# [auto] 1800 flows total | 1800 hits: BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250) | via: TCP_3000/tcp/3000
-      - name: allow-tcp-TCP_3000
-        protocol: tcp
-        destination-port: TCP_3000
-        action: accept
-        source-address: BEG_17_GT  # was: ANY
-
 # [auto] 1800 flows total | 1800 hits: BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250) | via: TCP_8000/tcp/8000
+# [auto] pinned, the site scores tcp/8000 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source kept, added what the window showed: BEG_17_GT; tightening would set: BEG_17_GT
       - name: allow-tcp-TCP_8000
         protocol: tcp
         destination-port: TCP_8000
         action: accept
-        source-address: BEG_17_GT  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - BEG_17_GT
 
 # [auto] 1800 flows total | 1800 hits: BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250) | via: TCP_12349/tcp/12349
+# [auto] pinned, the site scores tcp/12349 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source kept, added what the window showed: BEG_17_GT; tightening would set: BEG_17_GT
       - name: allow-tcp-TCP_12349
         protocol: tcp
         destination-port: TCP_12349
         action: accept
-        source-address: BEG_17_GT  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - BEG_17_GT
 
 # [auto] no flows observed in window — source unchanged
       - name: allow-loopback
@@ -48,6 +47,7 @@ filters:
 
 # [auto] 1800 flows total | 1800 hits: BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BEG_17_MGMT, MGMT_HOSTS
+# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_17_GT, BEG_17_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -56,6 +56,14 @@ filters:
           - BEG_17_GT
           - BEG_17_MGMT
           - MGMT_HOSTS
+
+# [auto] 1800 flows total | 1800 hits: BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250) | via: TCP_3000/tcp/3000
+# [auto] pinned, the site scores tcp/3000 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_17_GT
+      - name: allow-tcp-TCP_3000
+        protocol: tcp
+        destination-port: TCP_3000
+        action: accept
+        source-address: ANY
 
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: allow-tcp-RDP

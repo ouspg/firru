@@ -45,3 +45,22 @@ def management_sources(metadata):
     entries = metadata.get("zone_mgmt") or []
     mgmt = metadata["mgmt"] if "mgmt" in metadata else "MGMT_HOSTS"
     return [t for t in (green, *entries, mgmt) if t] or ["ANY"]
+
+
+# What the site scores. The dataset does not record it, so this reads what
+# assumptions.py derived from the flows (assumptions.yml `scored`): the ports a
+# green-team host got an answer from in every hour of the night window.
+_SCORED = None
+
+
+def scored(host, metadata):
+    """{(protocol, port): note} for `host`, from site/scored.yml."""
+    global _SCORED
+    if _SCORED is None:
+        import pathlib
+        import yaml
+        path = pathlib.Path(__file__).with_name("scored.yml")
+        _SCORED = (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+    ports = _SCORED.get(host) or _SCORED.get(metadata.get("alias_of")) or {}
+    return {(spec.split("/")[0], int(spec.split("/")[1])): note
+            for spec, note in ports.items()}

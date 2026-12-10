@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/lims_bgp_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:55Z
-# Source suggestions changed: 2 | Log-drop candidates: 2
+# Source suggestions changed: 0 | Log-drop candidates: 2
 metadata:
   host: lims
   zone: bgp_5
@@ -9,20 +9,6 @@ filters:
       targets:
         nftables: mixed input DROP noverbose
     terms:
-
-# [auto] 3599 flows total | 3599 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTP/tcp/80
-      - name: allow-tcp-HTTP
-        protocol: tcp
-        destination-port: HTTP
-        action: accept
-        source-address: BGP_5_GT  # was: ANY
-
-# [auto] 3599 flows total | 3599 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTPS/tcp/443
-      - name: allow-tcp-HTTPS
-        protocol: tcp
-        destination-port: HTTPS
-        action: accept
-        source-address: BGP_5_GT  # was: ANY
 
 # [auto] no flows observed in window — source unchanged
       - name: allow-loopback
@@ -41,6 +27,7 @@ filters:
 
 # [auto] 1800 flows total | 1800 hits: BGP_5_GT (100.98.5.59, 2a07:1182:5:30::59) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: MGMT_HOSTS
+# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BGP_5_GT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -48,6 +35,22 @@ filters:
         source-address:
           - BGP_5_GT
           - MGMT_HOSTS
+
+# [auto] 3599 flows total | 3599 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTP/tcp/80
+# [auto] pinned, the site scores tcp/80 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source unchanged; tightening would set: BGP_5_GT
+      - name: allow-tcp-HTTP
+        protocol: tcp
+        destination-port: HTTP
+        action: accept
+        source-address: ANY
+
+# [auto] 3599 flows total | 3599 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTPS/tcp/443
+# [auto] pinned, the site scores tcp/443 (assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour) — source unchanged; tightening would set: BGP_5_GT
+      - name: allow-tcp-HTTPS
+        protocol: tcp
+        destination-port: HTTPS
+        action: accept
+        source-address: ANY
 
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: drop-ANY

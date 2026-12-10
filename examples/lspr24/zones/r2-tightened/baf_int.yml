@@ -28,6 +28,18 @@ filters:
     - BAF_INT_MGMT
     - MGMT_HOSTS
     destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
+  - name: mail_int_baf_05_berylia_org-allow-tcp-SMTP
+    protocol: tcp
+    destination-port: SMTP
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: allow-tcp-HTTP-shared
+    protocol: tcp
+    destination-port: HTTP
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org
   - name: mail_int_baf_05_berylia_org-allow-tcp-TCP_81
     protocol: tcp
     destination-port: TCP_81
@@ -40,15 +52,39 @@ filters:
     action: accept
     source-address: ANY
     destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+  - name: allow-tcp-HTTPS-shared
+    protocol: tcp
+    destination-port: HTTPS
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org
   - name: mail_int_baf_05_berylia_org-allow-tcp-TCP_444
     protocol: tcp
     destination-port: TCP_444
     action: accept
     source-address: ANY
     destination-address: mail_int_baf_05_berylia_org
+  - name: allow-tcp-WINDOWS-SMB-shared
+    protocol: tcp
+    destination-port: WINDOWS-SMB
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+  - name: mail_int_baf_05_berylia_org-allow-tcp-SMTPS
+    protocol: tcp
+    destination-port: SMTPS
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
   - name: mail_int_baf_05_berylia_org-allow-tcp-MSEXCHANGEDELIVERY
     protocol: tcp
     destination-port: MSEXCHANGEDELIVERY
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: mail_int_baf_05_berylia_org-allow-tcp-SMTP-SUBMIT
+    protocol: tcp
+    destination-port: SMTP-SUBMIT
     action: accept
     source-address: ANY
     destination-address: mail_int_baf_05_berylia_org
@@ -152,41 +188,11 @@ filters:
     source-address: ANY_V4
     destination-address: ws3-baf05_int_baf_05_berylia_org
 # intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-HTTP
-    action: deny
-    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org
-    protocol: tcp
-    destination-port: HTTP
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-HTTPS
-    action: deny
-    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org
-    protocol: tcp
-    destination-port: HTTPS
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
   - name: deny-ext-tcp-NETBIOS-SSN-LEGACY
     action: deny
     destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
     protocol: tcp
     destination-port: NETBIOS-SSN-LEGACY
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-SMTP
-    action: deny
-    destination-address: mail_int_baf_05_berylia_org
-    protocol: tcp
-    destination-port: SMTP
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-SMTP-SUBMIT
-    action: deny
-    destination-address: mail_int_baf_05_berylia_org
-    protocol: tcp
-    destination-port: SMTP-SUBMIT
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-SMTPS
-    action: deny
-    destination-address: mail_int_baf_05_berylia_org
-    protocol: tcp
-    destination-port: SMTPS
 # intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
   - name: deny-ext-tcp-WINDOWS-CDP
     action: deny
@@ -199,12 +205,6 @@ filters:
     destination-address: mail_int_baf_05_berylia_org
     protocol: tcp
     destination-port: WINDOWS-RPC-DYNAMIC
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-WINDOWS-SMB
-    action: deny
-    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
-    protocol: tcp
-    destination-port: WINDOWS-SMB
 # intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
   - name: deny-ext-udp-NETBIOS-DGM-LEGACY
     action: deny

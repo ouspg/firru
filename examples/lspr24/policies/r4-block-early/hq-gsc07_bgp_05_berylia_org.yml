@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:59Z
-# Source suggestions changed: 2 | Log-drop candidates: 6
+# Source suggestions changed: 1 | Log-drop candidates: 6
 metadata:
   host: hq-gsc07
   zone: bgp_20
@@ -12,22 +12,16 @@ filters:
 
 # [auto] 5396 flows total | 3596 hits: BGP_20_GT (2a07:1182:5:f20::250, 10.5.20.250) | 1800 hits: BGP_INT_GT (10.5.13.250, 2a07:1182:5:13::250) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BGP_20_MGMT, MGMT_HOSTS
+# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour) — source kept, added what the window showed: BGP_INT_GT; tightening would set: BGP_20_GT, BGP_INT_GT, BGP_20_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
         action: accept
         source-address:  # was: BGP_20_GT, BGP_20_MGMT, MGMT_HOSTS
           - BGP_20_GT
-          - BGP_INT_GT
           - BGP_20_MGMT
           - MGMT_HOSTS
-
-# [auto] 1812 flows total | 1812 hits: BGP_20_GT (2a07:1182:5:f20::250, 10.5.20.250) | via: HTTP-ALT/tcp/8080
-      - name: allow-tcp-HTTP-ALT
-        protocol: tcp
-        destination-port: HTTP-ALT
-        action: accept
-        source-address: BGP_20_GT  # was: ANY
+          - BGP_INT_GT
 
 # [auto] no flows observed in window — source unchanged
       - name: allow-loopback
@@ -43,6 +37,13 @@ filters:
       - name: allow-icmpv6
         protocol: icmpv6
         action: accept
+
+# [auto] no flows observed in window — source unchanged; log-drop candidate
+      - name: allow-tcp-HTTP-ALT
+        protocol: tcp
+        destination-port: HTTP-ALT
+        action: accept
+        source-address: ANY
 
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: drop-ANY

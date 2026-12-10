@@ -11,18 +11,24 @@ filters:
     terms:
 
 # [auto] 1800 flows total | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: HTTP/tcp/80
+# [auto] pinned, the site scores tcp/80 (assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour) — source kept, added what the window showed: BEG_INT_12_GT; tightening would set: BEG_INT_12_GT
       - name: allow-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
         action: accept
-        source-address: BEG_INT_12_GT  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - BEG_INT_12_GT
 
 # [auto] 1799 flows total | 1799 hits: BEG_INT_12_GT (2a07:1182:5:12::250, 10.5.12.250) | via: HTTPS/tcp/443
+# [auto] pinned, the site scores tcp/443 (assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour) — source kept, added what the window showed: BEG_INT_12_GT; tightening would set: BEG_INT_12_GT
       - name: allow-tcp-HTTPS
         protocol: tcp
         destination-port: HTTPS
         action: accept
-        source-address: BEG_INT_12_GT  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - BEG_INT_12_GT
 
 # [auto] 156 flows total | 156 hits: gas-maintenance-terminal_beg_05_berylia_org (10.5.17.150) | via: TCP_4505/tcp/4505
       - name: allow-tcp-TCP_4505
@@ -56,6 +62,7 @@ filters:
 
 # [auto] 1799 flows total | 1799 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: MGMT_HOSTS
+# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_5_GT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH

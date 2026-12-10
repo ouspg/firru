@@ -70,6 +70,7 @@ filters:
 
 # [auto] 1799 flows total | 1799 hits: BEG_5_GT (2a07:1182:5:20::60, 100.97.5.60) | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: MGMT_HOSTS
+# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BEG_5_GT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH

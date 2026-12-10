@@ -257,6 +257,11 @@ def main():
 
     if args.flows and filled:
         check(args.flows, filled, out, pathlib.Path(args.defs), hm, args.window)
+    if a.get("scored"):
+        if not args.flows:
+            sys.exit("assumptions: the scored section is read from the flows: give --flows")
+        scored(args.flows, a["scored"], yaml.safe_load(text)["networks"], hm,
+               pathlib.Path(args.assumptions).parent / "site" / "scored.yml")
     return 0
 
 
@@ -298,6 +303,60 @@ def segments(text, segs):
         text = text.rstrip("\n") + (f"\n  {name}:   {ASSUMED}\n"
                                      f"    values:\n      - address: {net}\n")
     return text
+
+
+def scored(flows, rule, nets, hm, out):
+    """site/scored.yml: per host, the ports a green-team host got an answer
+    from in every hour of the rule's window. site/policy.py reads it, and
+    propose keeps those terms as they are.
+
+    Only aggregates are written: the port, the hours, the interval."""
+    import math
+    import duckdb
+    from lspr24_to_flows import TIMES, flow_rows
+    start, end = (t.timestamp() for t in TIMES.window(rule["window"]))
+    hours = math.ceil((end - start) / 3600)
+    canon = lambda x: ipaddress.ip_address(x.split("/")[0]).compressed
+    green = sorted({canon(v["address"]) for t, e in nets.items() if t.endswith("_GT")
+                    for v in e.get("values") or [] if "address" in v})
+    owner = {canon(v["address"]): t for t, e in hm.items()
+             if isinstance(e, dict) and "alias_of" not in e
+             for v in (nets.get(t) or {}).get("values") or []
+             if "address" in v and "/" not in v["address"]}
+    con = duckdb.connect()
+    con.execute("create table green(ip varchar)")
+    con.executemany("insert into green values (?)", [(g,) for g in green])
+    rows = con.execute(f"""
+        with f as (select protocol, dst_ip, dst_port, timestamp from {flow_rows(flows, rule['window'])}
+                    where responded and protocol in ('tcp', 'udp')
+                      and src_ip in (select ip from green))
+        select protocol, dst_ip, dst_port,
+               list(distinct cast(floor((timestamp - {start}) / 3600) as int)) hrs,
+               count(*) n
+          from f group by all""").fetchall()
+    per = collections.defaultdict(lambda: [set(), 0])
+    for proto, dst, port, hrs, n in rows:
+        host = owner.get(canon(dst))
+        if host:
+            per[(host, proto, int(port))][0].update(hrs)
+            per[(host, proto, int(port))][1] += n
+    doc, partial = {}, 0
+    for (host, proto, port), (hrs, n) in sorted(per.items()):
+        if len(hrs) < hours:
+            partial += 1
+            continue
+        doc.setdefault(host, {})[f"{proto}/{port}"] = (
+            f"assumed: green-team check, answered in {hours} of {hours} hours "
+            f"of {rule['window']}, {round(n / hours)} flows an hour")
+    out.write_text(
+        "# Derived from the flows by assumptions.py, under the rule in\n"
+        "# assumptions.yml `scored`: an assumption about what the site scores,\n"
+        "# not its scoring configuration, which the dataset does not record.\n"
+        "# Rewritten on every run; edit the rule, not this file.\n"
+        + yaml.safe_dump(doc, sort_keys=True, width=200))
+    print(f"\nscored: {sum(map(len, doc.values()))} ports on {len(doc)} hosts answered "
+          f"a green-team host in all {hours} hours of {rule['window']}; "
+          f"{partial} more in fewer hours -> {out}")
 
 
 def check(flows, filled, out, defs, hm, window=None):

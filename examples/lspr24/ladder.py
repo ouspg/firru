@@ -3,7 +3,7 @@
 ladder — what each committed policy variant would have denied on the next day.
 
     python3 ladder.py                        # eval d2, flows from firru.toml's store
-    python3 ladder.py --eval d1 --protected scored.txt
+    python3 ladder.py --eval d1 --scored none
 
 The counterfactual the exercise evaluation asks, scored against the policies
 this example commits rather than a model of them: of the inbound TCP the
@@ -27,12 +27,13 @@ address no policy covers are counted, not scored.
 WHAT THIS CANNOT SHOW. No policy from this pipeline was ever deployed on
 LSPR24, so this is the counterfactual arm only: what a variant *would* have
 refused. Whether the refused traffic mattered (a scored service, a user) is
-not in the data; --protected FILE (one `host:port` per line, host as the
-policy's file name) reports refusals on such services separately.
+not in the data. The services the site scores are, as an assumption
+(assumptions.yml `scored`, written to site/scored.yml): refusals on those are
+reported separately (--scored, `none` for no such split).
 
-The attacker column is initial access only. `rt_src` (the dataset's Label)
-marks red-team hosts, which are all outside; traffic from a compromised
-internal host is labelled clean, so lateral movement is in the clean column.
+The attacker column counts traffic whose peer is a red-team host (`rt_src`,
+the dataset's Label). Traffic from a compromised internal host is labelled
+clean, so lateral movement is in the clean column.
 """
 
 import argparse
@@ -92,17 +93,25 @@ def main():
                     help="directory holding one subdirectory per variant")
     ap.add_argument("--loot", default="loot-assumed/",
                     help="the loot the policies were built from (listening ports)")
-    ap.add_argument("--protected", metavar="FILE",
-                    help="services that had to stay reachable, one host:port per line")
+    ap.add_argument("--scored", metavar="FILE", default="site/scored.yml",
+                    help="the services that had to stay reachable, as assumptions.py "
+                         "writes them (default site/scored.yml; `none` for none)")
     args = ap.parse_args()
 
+    # host token -> {proto/port: note}; a policy may be found by its label,
+    # which host_metadata.json aliases to the token.
     protected = set()
-    if args.protected:
-        for line in pathlib.Path(args.protected).read_text().splitlines():
-            line = line.strip()
-            if line and not line.startswith("#"):
-                h, _, p = line.rpartition(":")
-                protected.add((h, int(p)))
+    if args.scored != "none" and pathlib.Path(args.scored).exists():
+        hm = json.loads((pathlib.Path(args.defs) / "host_metadata.json").read_text())
+        doc = yaml.safe_load(pathlib.Path(args.scored).read_text()) or {}
+        names = collections.defaultdict(set)
+        for name, e in hm.items():
+            names[(e.get("alias_of") if isinstance(e, dict) else None) or name].add(name)
+        for host, ports in doc.items():
+            for spec in ports:
+                proto, port = spec.split("/")
+                if proto == "tcp":
+                    protected |= {(n, int(port)) for n in names[host] | {host}}
 
     defs = cached_naming(args.defs)
     matchers = {v: load_matcher_dir(str(pathlib.Path(args.policies) / v), defs)
@@ -144,7 +153,13 @@ def main():
     print(f"attacker {total['attacker']:,}   clean {total['clean']:,}   "
           f"to no policy's address: attacker {unplaced['attacker']:,}, "
           f"clean {unplaced['clean']:,}; to a port the loot does not list: "
-          f"attacker {not_listening['attacker']:,}, clean {not_listening['clean']:,}\n")
+          f"attacker {not_listening['attacker']:,}, clean {not_listening['clean']:,}")
+    if protected:
+        on = collections.Counter("attacker" if rt else "clean"
+                                 for (h, p, _), rt in tuples.items() if (h, p) in protected)
+        print(f"to a scored service ({args.scored}): attacker {on['attacker']:,}, "
+              f"clean {on['clean']:,}")
+    print()
     print(f"{'':16}{'attacker denied':>22}{'clean denied':>22}")
     for v in VARIANTS:
         cells = []
@@ -153,7 +168,7 @@ def main():
             cells.append(f"{n:>8,} ({n / t * 100 if t else 0:5.1f}%)")
         extra = ""
         if protected:
-            extra = (f"   on protected: attacker {on_protected[v]['attacker']}, "
+            extra = (f"   on scored: attacker {on_protected[v]['attacker']}, "
                      f"clean {on_protected[v]['clean']}")
         print(f"{v:16}{cells[0]:>22}{cells[1]:>22}{extra}")
     print("\nattacker tuples each variant still admits, by port:")
@@ -161,7 +176,7 @@ def main():
         top = ", ".join(f"{p} ({n})" for p, n in still_open[v].most_common(5))
         print(f"  {v:16} {top or '-'}")
     if not protected:
-        print("\nNo --protected list: the clean column counts every refusal, scored "
+        print("\nNo scored services: the clean column counts every refusal, scored "
               "service or not.")
     return 0
 

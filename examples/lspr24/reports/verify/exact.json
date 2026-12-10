@@ -1758,7 +1758,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1768,7 +1768,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1778,7 +1778,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1788,7 +1788,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1798,7 +1798,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1808,7 +1808,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1818,7 +1818,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1828,7 +1828,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1838,7 +1838,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1848,7 +1848,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1858,7 +1858,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1868,7 +1868,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1878,7 +1878,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1888,7 +1888,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1898,7 +1898,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1908,7 +1908,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1918,7 +1918,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1928,7 +1928,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -1938,7 +1938,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 700
+   "points": 650
   }
  },
  {
@@ -1948,7 +1948,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 800
+   "points": 600
   }
  },
  {
@@ -4008,7 +4008,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4018,7 +4018,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4028,7 +4028,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4038,7 +4038,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4048,7 +4048,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4058,7 +4058,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4068,7 +4068,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4078,7 +4078,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4088,7 +4088,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4098,7 +4098,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4108,7 +4108,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4118,7 +4118,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4128,7 +4128,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4138,7 +4138,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4148,7 +4148,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4158,7 +4158,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4168,7 +4168,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4178,7 +4178,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {
@@ -4188,7 +4188,7 @@
   "family": 4,
   "status": "equal",
   "detail": {
-   "points": 140
+   "points": 130
   }
  },
  {
@@ -4198,7 +4198,7 @@
   "family": 6,
   "status": "equal",
   "detail": {
-   "points": 160
+   "points": 120
   }
  },
  {

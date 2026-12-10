@@ -97,7 +97,8 @@ fetch:
 	done
 
 # Everything committed is reproduced by this from the two dataset files plus
-# the hand-written ones: identity-assertions.yml, assumptions.yml and site/.
+# the hand-written ones: identity-assertions.yml, assumptions.yml and site/
+# (but site/scored.yml, which assumptions.py writes).
 all: defs loot-ossec identity assumptions services policies tighten block-early enforced merged
 
 
@@ -133,6 +134,8 @@ data/flows/.complete: $(LSPR24)
 # Narrow each term's sources to what the learn window shows, and mark the
 # rules that never matched as log-drop candidates. The window is
 # attack-free, so a source set derived from it is not shaped by the intrusion.
+# A port the site scores (site/scored.yml, from assumptions.yml) is pinned:
+# it is never narrowed, and its comment says what tightening would set.
 # No --flows-file: with a window and none named, propose reads firru.toml's
 # store.
 tighten: flows
@@ -227,12 +230,12 @@ check-live: flows
 # Everything `make all` writes, so that `make clean all` followed by
 # `git status` shows nothing: the committed outputs are exactly what the two
 # dataset files and the hand-written inputs (assumptions.yml,
-# identity-assertions.yml, def/services-site.yml, site/) produce. The
+# identity-assertions.yml, def/services-site.yml, site/*.py) produce. The
 # datasets themselves are kept.
 clean:
 	rm -rf $(MEASURED)/ $(LOOT)/ policies/ zones/ data/flows/ loot-synth/
 	rm -f def/networks.yml def/host_metadata.json def/services-observed.yml \
-	    $(addprefix def/,$(STOCK_DEFS))
+	    $(addprefix def/,$(STOCK_DEFS)) site/scored.yml
 
 # Zone-merge verification (verify/README.md). Reads only the committed
 # policies/ and zones/, so it needs neither dataset file.

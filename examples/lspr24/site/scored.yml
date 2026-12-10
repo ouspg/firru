@@ -1,0 +1,480 @@
+# Derived from the flows by assumptions.py, under the rule in
+# assumptions.yml `scored`: an assumption about what the site scores,
+# not its scoring configuration, which the dataset does not record.
+# Rewritten on every run; edit the rule, not this file.
+access_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 279 flows an hour'
+adcs-baf_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+adcs-beg_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+adfs_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+alert-system_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+av_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 316 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+beg-power-ws_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+borderguard_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+c4i-ads_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+cctv-ai-monitor_int_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+cloakkey_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+code_baf_05_berylia_org:
+  tcp/21: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+dc1_int_baf_05_berylia_org:
+  tcp/135: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3268: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/3269: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/464: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/636: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/88: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/9389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  udp/123: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 10664 flows an hour'
+dc1_int_beg_05_berylia_org:
+  tcp/134: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/135: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3268: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/636: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/88: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/9389: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  udp/123: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 8508 flows an hour'
+dc2_int_baf_05_berylia_org:
+  tcp/135: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 207 flows an hour'
+  tcp/3268: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/3269: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/464: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/636: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/88: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/9389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  udp/123: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 1242 flows an hour'
+dc2_int_beg_05_berylia_org:
+  tcp/134: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/135: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3268: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/636: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/88: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/9389: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  udp/123: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 2433 flows an hour'
+devops_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+elearning_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 285 flows an hour'
+entry_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+files_int_baf_05_berylia_org:
+  tcp/135: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-ausf_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-bsf_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-db_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-nrf_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-nssf_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-pcf_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-udm_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-udr_sac_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+fiveg-upf-baf_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+gas-historian_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+gas-hmi_beg_05_berylia_org:
+  tcp/12349: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/3000: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/8000: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+gas-maintenance-terminal_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+hq-gsc01_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc02_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc03_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc04_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc05_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc06_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc07_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc08_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 139 flows an hour'
+hq-gsc09_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/8080: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+imagery_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+incident-report_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+inventory_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+k8s-control-plane_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 968 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 968 flows an hour'
+k8s-worker01_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+k8s-worker02_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+k8s-worker03_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+k8s-worker04_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+keycloak_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+lemonldapng_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+lims_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+mail_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 204 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 136 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 136 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 136 flows an hour'
+mail_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour'
+  tcp/25: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/465: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/587: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 143 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+maintenance_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+map-ads_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+mcs_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 415 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+news_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+nextcloud_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+ns1_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+ns1_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+ns1_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ns2_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+ns2_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  udp/53: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+ns2_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+owncloud_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+passengers_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+personnel_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+rtu-host_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+salt-master_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+satviewer_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+search_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+service-portal_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+sp7_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+sp_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/444: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+sql_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+tak_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ticketdesk_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+translator_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+vaccination_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 280 flows an hour'
+visitor_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 278 flows an hour'
+wap_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+whistleblowhub_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+ws1-baf01_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 140 flows an hour'
+ws1-baf02_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 140 flows an hour'
+ws1-baf03_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 140 flows an hour'
+ws1-baf04_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 140 flows an hour'
+ws1-baf05_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 141 flows an hour'
+ws1-beg01_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws1-beg02_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws1-beg03_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws1-beg04_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws1-beg05_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-baf01_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-baf02_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-baf03_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-baf04_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-baf05_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-beg01_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-beg02_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-beg03_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-beg04_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws2-beg05_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws3-baf02_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws3-baf03_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 136 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws3-baf05_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 207 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 137 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws4-beg01_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws4-beg02_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws4-beg03_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws4-beg04_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws4-beg05_int_beg_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+ws4-m365_int_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/3389: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+ws6-m365_int_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+wsus_int_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 208 flows an hour'
+  tcp/445: 'assumed: green-team check, answered in 13 of 13 hours of night, 69 flows an hour'
+  tcp/5985: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/8530: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+www_baf_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 131 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 262 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 262 flows an hour'
+www_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+  tcp/80: 'assumed: green-team check, answered in 13 of 13 hours of night, 277 flows an hour'
+xroad-securityserver_bgp_05_berylia_org:
+  tcp/22: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/443: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'
+  tcp/5588: 'assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour'

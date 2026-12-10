@@ -187,6 +187,35 @@ zone_mgmt:
     <ZONE>_MGMT holds that one address. A boundary device names the entry
     point of each subnet it sits in.
 
+# --- What the site scores ------------------------------------------------------
+# A port the site scores must stay reachable, and propose never narrows its
+# term: ANY stays ANY, and a restricted term (management) adds the sources the
+# window shows, the checker among them. The comment lists who answered and what
+# tightening would have set (firru.site_profile, scored). The dataset does
+# not record the scoring configuration. assumptions.py derives one from the
+# flows under the rule below, writes it to site/scored.yml, and site/policy.py
+# reads it from there.
+
+scored:
+  window: night
+  rule: a green-team host (<ZONE>_GT) got an answer in every hour of the window
+  source: the night window, TCP and UDP flows from green-team hosts that got an answer
+  why: >
+    Overnight there are no users and no red team, and the green team's hosts
+    still get answers from the same ports at a steady rate. The split is
+    sharp: of the (host, port) pairs a green-team host reached overnight, 359
+    answered in all 13 hours and 23 in fewer. A client that finds a port up in
+    every hour of a quiet night is checking that it is up, and what an
+    exercise checks is what it scores. SSH is among them on all 117 hosts,
+    which is also the green team administering (mgmt_hosts above); the rest
+    are each host's own services: web on 47, SMB on 40, RDP on 37, WinRM on
+    29, and the domain controllers' DNS, LDAP and Kerberos. The check's
+    address is not the service's users. Overnight it is often a service's only
+    client, and a source learned from the night would narrow the service to
+    the checker. A scored term is therefore never narrowed.
+    The green-team hosts are the dataset's Label_src=2, which the inventory
+    already names; nothing else here reads the label.
+
 # --- Addresses and segments the inventory does not record ----------------------
 # An address given here gets the host a token of its own, and its /32 joins the
 # zone the host's identity names (identity-assertions.yml or the inventory):

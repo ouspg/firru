@@ -31,8 +31,8 @@ filters:
     action: accept
     source-address:
     - BEG_5_GT
-    - BEG_INT_12_GT
     - MGMT_HOSTS
+    - BEG_INT_12_GT
     destination-address: owncloud_beg_05_berylia_org
   - name: allow-tcp-SSH-from-BEG_5_GT-MGMT_HOSTS-shared
     protocol: tcp
@@ -42,6 +42,34 @@ filters:
     - BEG_5_GT
     - MGMT_HOSTS
     destination-address: inventory_beg_05_berylia_org k8s-control-plane_beg_05_berylia_org k8s-worker01_beg_05_berylia_org k8s-worker02_beg_05_berylia_org k8s-worker03_beg_05_berylia_org k8s-worker04_beg_05_berylia_org maintenance_beg_05_berylia_org news_beg_05_berylia_org salt-master_beg_05_berylia_org
+  - name: salt-master_beg_05_berylia_org-allow-tcp-HTTP
+    protocol: tcp
+    destination-port: HTTP
+    action: accept
+    source-address:
+    - ANY_V4
+    - BEG_INT_12_GT
+    destination-address: salt-master_beg_05_berylia_org
+  - name: allow-tcp-HTTP-from-ANY-shared
+    protocol: tcp
+    destination-port: HTTP
+    action: accept
+    source-address: ANY
+    destination-address: inventory_beg_05_berylia_org maintenance_beg_05_berylia_org news_beg_05_berylia_org owncloud_beg_05_berylia_org
+  - name: salt-master_beg_05_berylia_org-allow-tcp-HTTPS
+    protocol: tcp
+    destination-port: HTTPS
+    action: accept
+    source-address:
+    - ANY_V4
+    - BEG_INT_12_GT
+    destination-address: salt-master_beg_05_berylia_org
+  - name: allow-tcp-HTTPS-from-ANY-shared
+    protocol: tcp
+    destination-port: HTTPS
+    action: accept
+    source-address: ANY
+    destination-address: inventory_beg_05_berylia_org maintenance_beg_05_berylia_org news_beg_05_berylia_org owncloud_beg_05_berylia_org
   - name: allow-tcp-MYSQL-shared
     protocol: tcp
     destination-port: MYSQL
@@ -120,18 +148,6 @@ filters:
     action: accept
     source-address: ANY
     destination-address: owncloud_beg_05_berylia_org
-  - name: salt-master_beg_05_berylia_org-allow-tcp-HTTP
-    protocol: tcp
-    destination-port: HTTP
-    action: accept
-    source-address: BEG_INT_12_GT
-    destination-address: salt-master_beg_05_berylia_org
-  - name: salt-master_beg_05_berylia_org-allow-tcp-HTTPS
-    protocol: tcp
-    destination-port: HTTPS
-    action: accept
-    source-address: BEG_INT_12_GT
-    destination-address: salt-master_beg_05_berylia_org
   - name: salt-master_beg_05_berylia_org-allow-tcp-TCP_4505
     protocol: tcp
     destination-port: TCP_4505
@@ -156,18 +172,6 @@ filters:
     destination-address: k8s-control-plane_beg_05_berylia_org k8s-worker01_beg_05_berylia_org k8s-worker02_beg_05_berylia_org k8s-worker03_beg_05_berylia_org
     protocol: tcp
     destination-port: BGP
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-HTTP
-    action: deny
-    destination-address: inventory_beg_05_berylia_org maintenance_beg_05_berylia_org news_beg_05_berylia_org owncloud_beg_05_berylia_org
-    protocol: tcp
-    destination-port: HTTP
-# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
-  - name: deny-ext-tcp-HTTPS
-    action: deny
-    destination-address: inventory_beg_05_berylia_org maintenance_beg_05_berylia_org news_beg_05_berylia_org owncloud_beg_05_berylia_org
-    protocol: tcp
-    destination-port: HTTPS
 # intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
   - name: deny-ext-tcp-K8S-KUBELET
     action: deny

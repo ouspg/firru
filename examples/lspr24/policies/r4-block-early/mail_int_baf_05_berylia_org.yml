@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/mail_int_baf_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:59Z
-# Source suggestions changed: 7 | Log-drop candidates: 20
+# Source suggestions changed: 1 | Log-drop candidates: 20
 metadata:
   host: mail
   zone: baf_int
@@ -9,48 +9,6 @@ filters:
       targets:
         windows_advfirewall: in mixed block
     terms:
-
-# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [4 unanswered] | via: SMTP/tcp/25
-      - name: allow-tcp-SMTP
-        protocol: tcp
-        destination-port: SMTP
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [5 unanswered] | via: HTTP/tcp/80
-      - name: allow-tcp-HTTP
-        protocol: tcp
-        destination-port: HTTP
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: HTTPS/tcp/443
-      - name: allow-tcp-HTTPS
-        protocol: tcp
-        destination-port: HTTPS
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 898 flows total | 898 hits: BAF_INT_GT (2a07:1182:5:11::250) | via: WINDOWS-SMB/tcp/445
-      - name: allow-tcp-WINDOWS-SMB
-        protocol: tcp
-        destination-port: WINDOWS-SMB
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1798 flows total | 1798 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: SMTPS/tcp/465
-      - name: allow-tcp-SMTPS
-        protocol: tcp
-        destination-port: SMTPS
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [4 unanswered] | via: SMTP-SUBMIT/tcp/587
-      - name: allow-tcp-SMTP-SUBMIT
-        protocol: tcp
-        destination-port: SMTP-SUBMIT
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
 
 # [auto] 312 flows total | 279 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2) | 33 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3) | via: WINDOWS-RPC-DYNAMIC/tcp/54205,59047,64034,49563,54105
       - name: allow-tcp-WINDOWS-RPC-DYNAMIC
@@ -73,6 +31,7 @@ filters:
 
 # [auto] 2699 flows total | 2699 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [10 unanswered] | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: BAF_INT_MGMT, MGMT_HOSTS
+# [auto] pinned, the site scores tcp/22 (assumed: green-team check, answered in 13 of 13 hours of night, 206 flows an hour) — source unchanged; tightening would set: BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -81,6 +40,51 @@ filters:
           - BAF_INT_GT
           - BAF_INT_MGMT
           - MGMT_HOSTS
+
+# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [4 unanswered] | via: SMTP/tcp/25
+# [auto] pinned, the site scores tcp/25 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-SMTP
+        protocol: tcp
+        destination-port: SMTP
+        action: accept
+        source-address: ANY
+
+# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [5 unanswered] | via: HTTP/tcp/80
+# [auto] pinned, the site scores tcp/80 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-HTTP
+        protocol: tcp
+        destination-port: HTTP
+        action: accept
+        source-address: ANY
+
+# [auto] no flows observed in window — source unchanged; log-drop candidate
+      - name: allow-tcp-HTTPS
+        protocol: tcp
+        destination-port: HTTPS
+        action: accept
+        source-address: ANY
+
+# [auto] no flows observed in window — source unchanged; log-drop candidate
+      - name: allow-tcp-WINDOWS-SMB
+        protocol: tcp
+        destination-port: WINDOWS-SMB
+        action: accept
+        source-address: ANY
+
+# [auto] 1798 flows total | 1798 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: SMTPS/tcp/465
+# [auto] pinned, the site scores tcp/465 (assumed: green-team check, answered in 13 of 13 hours of night, 138 flows an hour) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-SMTPS
+        protocol: tcp
+        destination-port: SMTPS
+        action: accept
+        source-address: ANY
+
+# [auto] no flows observed in window — source unchanged; log-drop candidate
+      - name: allow-tcp-SMTP-SUBMIT
+        protocol: tcp
+        destination-port: SMTP-SUBMIT
+        action: accept
+        source-address: ANY
 
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: allow-tcp-RDP

@@ -1,6 +1,7 @@
 # policies/r2-tightened/salt-master_beg_05_berylia_org.yml, trained on the night window,
 # checked against d2 08:00 to d2 09:00 (make check-live)
-
-  salt-master_beg_05_berylia_org: WOULD-BE-BLOCKED traffic (aggregated by token):
-       23 hits  tcp/TCP_4505              src: BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250)
-       23 hits  tcp/unknown-tcp-9999      src: BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250)
+salt-master: 46 refused flows from 2 sources
+  answered 46 · unanswered 0
+  would break (answered):
+        23 tcp/TCP_4505                 BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250) source
+        23 tcp/unknown-tcp-9999         BEG_17_GT (10.5.17.250, 2a07:1182:5:17::250) no term
