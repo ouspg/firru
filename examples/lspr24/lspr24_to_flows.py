@@ -226,24 +226,18 @@ def micros(text, end=False):
 
 
 def iter_rows(path, lo, hi, batch_size=131072):
-    """Stream the parquet in batches, yielding row dicts inside the window."""
-    try:
-        import pyarrow.parquet as pq
-    except ImportError:
-        sys.exit("lspr24_to_flows.py needs pyarrow: pip install 'firru[lspr24]'")
+    """Stream the parquet in batches, yielding row dicts inside the window.
 
-    # The window arrives as integer bounds (or None for all of it): comparing
-    # per row would otherwise be a datetime construction across 20M rows.
-    pf = pq.ParquetFile(path)
-    for batch in pf.iter_batches(batch_size=batch_size, columns=COLUMNS):
-        if lo is not None:
-            # Filter in Arrow before materializing Python objects.
-            col = batch.column("mTimestampStart")
-            import pyarrow.compute as pc
-            batch = batch.filter(pc.and_(pc.greater_equal(col, lo), pc.less(col, hi)))
-            if batch.num_rows == 0:
-                continue
-        yield from batch.to_pylist()
+    The window arrives as integer bounds (or None for all of it) and is
+    applied in the scan, so no row outside it becomes a Python object."""
+    import duckdb
+    cols = ", ".join(f'"{c}"' for c in COLUMNS)
+    where = (f' WHERE "mTimestampStart" >= {int(lo)} AND "mTimestampStart" < {int(hi)}'
+             if lo is not None else "")
+    cur = duckdb.connect().execute(f"SELECT {cols} FROM read_parquet({str(path)!r}){where}")
+    while batch := cur.fetchmany(batch_size):
+        for row in batch:
+            yield dict(zip(COLUMNS, row))
 
 
 def _sql_list(values):

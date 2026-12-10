@@ -201,7 +201,7 @@ which replace the paper's `tighten`.
 Python 3.11 or later, and git: pip fetches the Aerleon fork from it.
 
 ```sh
-pip install .              # extras: [parquet] flow stores, [asn] ASN grouping, [lspr24] the case study, [test]
+pip install .              # extras: [asn] ASN grouping, [test]
 ```
 
 firru depends on a fork of Aerleon: 1.18.0 plus fixes not yet merged upstream.
