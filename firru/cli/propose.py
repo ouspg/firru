@@ -960,7 +960,8 @@ def tighten_ingress(in_filter_terms, ingress_flows, annotator, defs, verbose=Fal
         was_changed = False
         if pin:
             # Never narrower than it was, and open to whoever kept it in use:
-            # a restricted term (management, say) gains its checker; ANY stays.
+            # a restricted term gains its checker; ANY stays. ANY_V4 is
+            # restricted too: a checker may come over IPv6.
             added = ([t for t in token_list if t not in old_tokens]
                      if old_tokens and "ANY" not in old_tokens else [])
             would = ", ".join(token_list) if token_list else None

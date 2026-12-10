@@ -535,9 +535,24 @@ def _touched_old_names(result):
     return names
 
 
-def _zero_evidence(ev, old_doc, defs, direction, result):
+def _site_scored(path, doc, defs_dir, defs):
+    """{(protocol, port): note} the site scores on the host whose policy is
+    `path` (site/policy.py's scored(), firru.site_profile), as propose reads
+    it: the host is the file's inventory token, else metadata.host."""
+    from firru.cli.propose import get_host_ips, load_host_metadata
+    from firru.site_profile import load_profile, scored_ports
+    stem = pathlib.Path(str(path)).stem
+    host = stem if get_host_ips(stem, defs) else (doc.get("metadata") or {}).get("host")
+    if not host or not defs_dir:
+        return {}
+    meta = load_host_metadata(defs_dir).get(host) or {}
+    return scored_ports(host, meta, load_profile(defs_dir))
+
+
+def _zero_evidence(ev, old_doc, defs, direction, result, site_scored=None):
     """OLD accept terms whose port surface saw zero flows in the window and
-    that the diff did not otherwise touch. Returns [(name, scored)].
+    that the diff did not otherwise touch. Returns [(name, scored)]: scored
+    by a [score] note, or by covering a port in `site_scored`.
 
     These are the block-early divergence: a listener with no observed client.
     Review-then-deploy keeps it (absence is not proof it is unused); block-early
@@ -565,7 +580,9 @@ def _zero_evidence(ev, old_doc, defs, direction, result):
                     continue
                 if sum(sum(ev.get(k, {}).values()) for k in keys) == 0:
                     seen.add(name)
-                    out.append((name, name in scored))
+                    by_site = any(term_covers(defs, term, proto, port)
+                                  for proto, port in (site_scored or {}))
+                    out.append((name, name in scored or by_site))
     return out
 
 
@@ -964,7 +981,8 @@ def _cmd_diff_body(args, defs):
     evidence = _diff_evidence(ev, old_doc, new_doc, defs, result) if ev is not None else None
     if evidence:
         _name_peers(evidence, args.defs)
-    zero_ev = (_zero_evidence(ev, old_doc, defs, _direction_arg(args), result)
+    zero_ev = (_zero_evidence(ev, old_doc, defs, _direction_arg(args), result,
+                              _site_scored(args.old, old_doc, args.defs, defs))
                if ev is not None and getattr(args, "zero_evidence", False)
                else None)
     enforced = [p for p, d in ((args.old, old_doc), (args.new, new_doc))

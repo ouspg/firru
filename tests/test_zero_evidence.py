@@ -104,6 +104,22 @@ class TestEmission:
         line = [l for l in out.splitlines() if "ISAKMP" in l][0]
         assert line.startswith("#") and "SCORED" in line
 
+    def test_a_port_the_site_scores_is_emitted_commented(self, tmp_path, capsys, monkeypatch):
+        # site/policy.py's scored(), as propose reads it: propose does not mark
+        # the term a log-drop candidate, so diff must not drop it either.
+        import firru.site_profile as sp
+
+        class Policy:
+            @staticmethod
+            def scored(host, metadata):
+                return [("udp", 500, "check") if host == "H1" else ()]
+        monkeypatch.setattr(sp, "load_profile",
+                            lambda d: sp.Profile(policy=Policy(), policy_origin="policy.py"))
+        flows = _flows(tmp_path, ("tcp", 22, "10.9.1.1", 3))
+        out, _ = _emit(tmp_path, [SSH, ISAKMP], flows, capsys)
+        line = [l for l in out.splitlines() if "ISAKMP" in l][0]
+        assert line.startswith("#") and "SCORED" in line
+
     def test_no_zero_evidence_without_the_flag(self, tmp_path, capsys):
         flows = _flows(tmp_path, ("tcp", 22, "10.9.1.1", 3))
         out, _ = _emit(tmp_path, [SSH, ISAKMP], flows, capsys, zero=False)
