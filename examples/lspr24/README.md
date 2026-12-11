@@ -328,6 +328,12 @@ have set.
 R4 adds the services nobody used overnight. It refuses 52 red-team tuples,
 most of them the SSH ones and 18 to port 5000, which nothing scores. It also
 refuses 94 clean tuples more than R2, on services the night did not see.
+Some of that is management: 26 of the 266 terms it removes give RDP, VNC,
+WinRM or SSH to the administrators the policy names, who did not come by
+overnight. Keeping those 26 spares 24 clean tuples and refuses no fewer of
+the red team's. Who manages a host says who may reach it, not that the
+service must stay; only scoring says that, so block-early takes the bet on
+them too.
 
 The attacker column counts only traffic whose peer is a red-team host, the
 `Label` definition below. Once the red team works from a compromised internal
