@@ -97,7 +97,8 @@ fetch:
 	done
 
 # Everything committed is reproduced by this from the two dataset files plus
-# the hand-written ones: identity-assertions.yml, assumptions.yml and site/.
+# the hand-written ones: identity-assertions.yml, assumptions.yml and site/
+# (but site/scored.yml, which assumptions.py writes).
 all: defs loot-ossec identity assumptions services policies tighten block-early enforced merged
 
 
@@ -108,14 +109,16 @@ loot-ossec:
 # the Windows services syscollector never saw change, the blue team's own
 # management sources. Each with its source and reasoning in assumptions.yml;
 # --flows checks the Windows fill against what answered.
-assumptions: flows
+# After identity: resolve-identity rewrites host_metadata.json, and this adds
+# each host's management sources to it.
+assumptions: flows identity
 	python3 assumptions.py --loot $(MEASURED)/ --defs def/ \
 	    --assumptions assumptions.yml --out $(LOOT)/ --flows data/flows/ --window $(LEARN)
 
 
 # --overwrite because synth skips a host whose policy already exists, which
 # makes a re-run after an inventory change silently a no-op.
-policies: assumptions services identity
+policies: assumptions services
 	firru synth --input $(LOOT)/ --defs def/ --overwrite \
 	    --meta def/host_metadata.json --output policies/r1-synthesized/
 
@@ -131,6 +134,8 @@ data/flows/.complete: $(LSPR24)
 # Narrow each term's sources to what the learn window shows, and mark the
 # rules that never matched as log-drop candidates. The window is
 # attack-free, so a source set derived from it is not shaped by the intrusion.
+# A port the site scores (site/scored.yml, from assumptions.yml) is pinned:
+# it is never narrowed, and its comment says what tightening would set.
 # No --flows-file: with a window and none named, propose reads firru.toml's
 # store.
 tighten: flows
@@ -153,11 +158,24 @@ enforced-diff: enforced
 	done
 
 # R4, the block-early bet as policy rather than as a rate: every service the
-# learn window showed no client for is removed, not merely narrowed. One pass
-# over the flows for all 59 hosts.
+# learn window showed no client for is removed, not merely narrowed. `firru
+# diff --zero-evidence` names those terms, and its rm lines run on a copy of R2.
+# A host whose addresses the inventory lacks has no evidence either way, and
+# keeps its terms. R2 already marks the same set (`log-drop candidate`), from
+# its own pass over the flows; verify/r4_marks.py fails unless the two agree.
+# The edits are kept in reports/block-early/, one script per host that has
+# any: what R4 removed where, each line with its reason.
 block-early: flows
-	python3 block_early.py --flows data/flows/ --window $(LEARN) --loot $(LOOT)/ --defs def/ \
-	    --policy policies/r2-tightened --out policies/r4-block-early
+	rm -rf policies/r4-block-early reports/block-early
+	cp -r policies/r2-tightened policies/r4-block-early && mkdir -p reports/block-early
+	@for f in policies/r2-tightened/*.yml; do \
+	  e=reports/block-early/$$(basename "$$f" .yml).sh; \
+	  { firru diff "$$f" "$$f" --defs def/ --window $(LEARN) --zero-evidence -o sh || true; } \
+	    | { grep '^firru rm .*# zero-evidence' || true; } \
+	    | sed 's#policies/r2-tightened/#policies/r4-block-early/#' > "$$e"; \
+	  if [ -s "$$e" ]; then sh "$$e" > /dev/null; else rm -f "$$e"; fi; \
+	done
+	python3 verify/r4_marks.py policies/r2-tightened policies/r4-block-early
 
 # Per-zone firewall policy for each variant, which is the form a firewall
 # actually takes: one policy per network, not one per host.
@@ -168,17 +186,17 @@ merged:
 	      --outdir "zones/$$v"; \
 	done
 
-# The block-early counterfactual: what a stricter variant would have denied,
-# and what it would have cost. Reproduces the exercise evaluation's ladder on
-# public data -- the counterfactual arm only, since nothing here was deployed.
 # The README's table: unanswered inbound TCP, split by whether the measured
 # loot says something was listening, and by address family.
 listening-split:
 	python3 listening_split.py --parquet $(LSPR24) --loot $(MEASURED)/ --defs def/
 
-ladder:
-	python3 ladder.py --parquet $(LSPR24) --loot $(LOOT)/ \
-	    --learn $(LEARN) --eval d2
+# The block-early counterfactual: what each committed variant would have
+# denied on d2, attacker and clean, and what it would have cost. Scores the
+# policies in policies/ by first match, the counterfactual arm only, since
+# nothing here was deployed.
+ladder: flows
+	python3 ladder.py --eval d2
 
 # The check before a deploy, an hour at a time: what each host's policy
 # tightened on the learn window would have cut from each hour of d2, and who
@@ -212,12 +230,12 @@ check-live: flows
 # Everything `make all` writes, so that `make clean all` followed by
 # `git status` shows nothing: the committed outputs are exactly what the two
 # dataset files and the hand-written inputs (assumptions.yml,
-# identity-assertions.yml, def/services-site.yml, site/) produce. The
+# identity-assertions.yml, def/services-site.yml, site/*.py) produce. The
 # datasets themselves are kept.
 clean:
 	rm -rf $(MEASURED)/ $(LOOT)/ policies/ zones/ data/flows/ loot-synth/
 	rm -f def/networks.yml def/host_metadata.json def/services-observed.yml \
-	    $(addprefix def/,$(STOCK_DEFS))
+	    $(addprefix def/,$(STOCK_DEFS)) site/scored.yml
 
 # Zone-merge verification (verify/README.md). Reads only the committed
 # policies/ and zones/, so it needs neither dataset file.

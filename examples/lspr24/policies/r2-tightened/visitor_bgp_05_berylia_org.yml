@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/visitor_bgp_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:55Z
-# Source suggestions changed: 2 | Log-drop candidates: 1
+# Source suggestions changed: 0 | Log-drop candidates: 1
 metadata:
   host: visitor
   zone: bgp_5
@@ -9,20 +9,6 @@ filters:
       targets:
         nftables: mixed input DROP noverbose
     terms:
-
-# [auto] 3611 flows total | 3611 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTP/tcp/80
-      - name: allow-tcp-HTTP
-        protocol: tcp
-        destination-port: HTTP
-        action: accept
-        source-address: BGP_5_GT  # was: ANY
-
-# [auto] 3597 flows total | 3597 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTPS/tcp/443
-      - name: allow-tcp-HTTPS
-        protocol: tcp
-        destination-port: HTTPS
-        action: accept
-        source-address: BGP_5_GT  # was: ANY
 
 # [auto] no flows observed in window — source unchanged
       - name: allow-loopback
@@ -48,6 +34,22 @@ filters:
         source-address:
           - BGP_5_GT
           - MGMT_HOSTS
+
+# [auto] 3611 flows total | 3611 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTP/tcp/80
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 6026 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BGP_5_GT
+      - name: allow-tcp-HTTP
+        protocol: tcp
+        destination-port: HTTP
+        action: accept
+        source-address: ANY
+
+# [auto] 3597 flows total | 3597 hits: BGP_5_GT (2a07:1182:5:30::59, 100.98.5.59) | via: HTTPS/tcp/443
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 5999 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BGP_5_GT
+      - name: allow-tcp-HTTPS
+        protocol: tcp
+        destination-port: HTTPS
+        action: accept
+        source-address: ANY
 
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: allow-tcp-TCP_5000
@@ -86,17 +88,17 @@ filters:
         protocol: tcp
         destination-port: DNS-TCP
         action: accept
-# [auto] 4577 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (4577 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 4577 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 917 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (917 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 917 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 2602 hits: EXTERNAL (100.95.95.4) [never answered]
 # [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.95.95.4/32 (2602 hits) -- a single destination: name it or deny it, ANY is not the answer either way

@@ -186,3 +186,92 @@ zone_mgmt:
     subnet (defs_from_expoid.py), so each zone has at most one entry point and
     <ZONE>_MGMT holds that one address. A boundary device names the entry
     point of each subnet it sits in.
+
+# --- What the site scores ------------------------------------------------------
+# A port the site scores must stay reachable, and propose never narrows its
+# term: ANY stays ANY, and a restricted term adds the sources the window
+# shows, the checker among them. The comment lists who answered and what
+# tightening would have set (firru.site_profile, scored). The dataset does
+# not record the scoring configuration. assumptions.py derives one from the
+# flows under the rule below, writes it to site/scored.yml, and site/policy.py
+# reads it from there.
+
+scored:
+  window: d1+night
+  rule: >
+    a green-team host (<ZONE>_GT) got an answer from the port in the window,
+    and the port is not a management service (MGMT_SERVICES in site/policy.py)
+  source: d1 and the night window, TCP and UDP flows from green-team hosts that got an answer
+  why: >
+    The green team's hosts are the organisers' checks and administration, and
+    the dataset labels them (Label_src=2, <ZONE>_GT in the inventory). Which
+    of their connections are checks is not recorded. The rule does not try to
+    tell from behavior. A management service is whatever site/policy.py names
+    in MGMT_SERVICES, by port, and its sources are the management sources
+    there. Anything else a green-team host got an answer from is taken as
+    checked, and what an exercise checks is what it scores. Some checks run
+    only by day (salt-master's 4505, 4506 and 9999 from 10:06 on d1 to 17:02
+    on d2, never at night), so the window is d1 and the night. d2 is where
+    the policies are scored, and stays out. The check's address is not the
+    service's users. Overnight it is often a service's only client, and a
+    source learned from the night would narrow the service to the checker.
+    A scored term is therefore never narrowed.
+
+# --- Addresses and segments the inventory does not record ----------------------
+# An address given here gets the host a token of its own, and its /32 joins the
+# zone the host's identity names (identity-assertions.yml or the inventory):
+# the address is assumed here, the zone is decided there. A segment gets a
+# network token of its own and joins no zone. Every line written into
+# def/networks.yml is marked `assumed`.
+
+addresses:
+
+  siem-server:
+    address: 100.100.108.30
+    source: all windows, flows to tcp/1514-1515 and udp/514
+    why: >
+      Every flow to tcp/1514 and tcp/1515 in the dataset, about 360,000 from
+      some 117 sources, goes to 100.100.108.30: Wazuh agents reporting to
+      their manager. The agents are all in this estate's own ranges (10.5.x,
+      100.96-99.5, 100.96-99.105). siem-server is that manager by its own
+      record (agent id 000, wazuh-remoted on 1514, wazuh-authd on 1515,
+      rsyslog on 514; identity-assertions.yml), and .30 also takes the udp/514
+      flows. Its zone, core, is its identity's (identity-assertions.yml), not
+      this address's: see BT_INFRA below. Only about 15% of the 1514 records
+      are marked answered: most are mid-connection slices of the agents' long
+      sessions (Zeek OTH) with no packet back, most likely because the capture
+      sees the manager's path to much of the estate one way only. All 117
+      agents are answered on other records, so the agents are its clients
+      regardless.
+
+segments:
+
+  BT_INFRA:
+    address: 100.100.108.0/24
+    source: all windows
+    why: >
+      The /24 siem-server sits in. No Expoid record names any of its
+      addresses, and it does not follow the estate's numbering (x.5 and
+      x.105), so whose range it is the data does not say: another team's, or
+      one the organisers hosted each team's infrastructure in. Named so
+      policies and reports can say where a flow went; no zone claims it.
+      Besides .30 it holds .2 and .3, which only send DNS, and .32 and .120,
+      which serve a little HTTP(S) to two peers each.
+
+# --- Addresses deliberately left out -------------------------------------------
+# A host given an address is a host whose silence propose reads as evidence.
+# Where the capture cannot see the host, the address is withheld, and propose
+# says it has no evidence either way rather than that nothing came. Listed,
+# not applied.
+
+no_flow_data:
+
+  ws5-m365:
+    address: 100.100.5.15
+    why: >
+      Its own agent.ip, which no Expoid record has. The address appears in no
+      flow, and in the whole 100.100.5.0/24 (sinet in the inventory) the
+      capture shows two addresses, as sources only, and none as a destination:
+      the segment is outside what was captured. With the address, every term
+      on the host would read "no flows observed" and become a log-drop
+      candidate on the strength of a gap in the capture.

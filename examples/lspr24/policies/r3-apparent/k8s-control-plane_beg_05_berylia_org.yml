@@ -19,5 +19,35 @@ filters:
     action: accept
     source-address: ANY
     comment: every one of 8 sources was answered
+  - name: allow-tcp-K8S-API-SERVER
+    protocol: tcp
+    destination-port: K8S-API-SERVER
+    action: accept
+    source-address: ANY
+    comment: 10 sources answered, 6 not
+  - name: allow-tcp-METALLB-MEMBERLIST
+    protocol: tcp
+    destination-port: METALLB-MEMBERLIST
+    action: accept
+    source-address: ANY
+    comment: every one of 4 sources was answered
+  - name: allow-tcp-NODE-EXPORTER
+    protocol: tcp
+    destination-port: NODE-EXPORTER
+    action: accept
+    source-address: ANY
+    comment: every one of 1 sources was answered
+  - name: allow-tcp-K8S-KUBELET
+    protocol: tcp
+    destination-port: K8S-KUBELET
+    action: accept
+    source-address: ANY
+    comment: every one of 1 sources was answered
+  - name: allow-udp-METALLB-MEMBERLIST
+    protocol: udp
+    destination-port: METALLB-MEMBERLIST
+    action: accept
+    source-address: ANY
+    comment: every one of 4 sources was answered
   - name: drop-ANY
     action: deny

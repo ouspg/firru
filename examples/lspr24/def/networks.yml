@@ -1259,6 +1259,7 @@ networks:
       - address: 10.5.8.0/24
   core:   # 2 prefixes
     values:
+      - address: 100.100.108.30/32   # assumed (assumptions.yml)
       - address: 10.230.105.0/24
       - address: fe80::/64
   sinet:   # 2 prefixes
@@ -1463,6 +1464,7 @@ networks:
       - fiveg-ue-bgp03_sac_bgp_05_berylia_org
   CORE_HOSTS:   # 1 hosts
     values:
+      - siem-server   # assumed (assumptions.yml)
       - arkime_05_berylia_org
   SINET_WS:   # 1 workstations
     values:
@@ -1583,3 +1585,9 @@ networks:
   BGP_SAC_14_MGMT:   # assumed: d1 and d2, SSH, RDP and VNC flows that got an answer (assumptions.yml)
     values:
       - address: 10.5.14.254
+  siem-server:   # assumed (assumptions.yml)
+    values:
+      - address: 100.100.108.30
+  BT_INFRA:   # assumed (assumptions.yml)
+    values:
+      - address: 100.100.108.0/24

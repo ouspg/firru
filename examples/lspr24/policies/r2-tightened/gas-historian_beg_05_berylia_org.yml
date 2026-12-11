@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:20Z to 2024-03-07T05:59:57Z
-# Source suggestions changed: 0 | Log-drop candidates: 6
+# Source suggestions changed: 0 | Log-drop candidates: 4
 metadata:
   host: gas-historian
   zone: beg_17
@@ -36,7 +36,7 @@ filters:
           - BEG_17_MGMT
           - MGMT_HOSTS
 
-# [auto] no flows observed in window — source unchanged; log-drop candidate
+# [auto] no flows observed in window — source unchanged; pinned, the site scores tcp/3306 (assumed: green-team activity, 147 answered flows in 3 of 22 hours of d1+night)
       - name: allow-tcp-MYSQL
         protocol: tcp
         destination-port: MYSQL
@@ -53,7 +53,7 @@ filters:
           - BEG_17_MGMT
           - MGMT_HOSTS
 
-# [auto] no flows observed in window — source unchanged; log-drop candidate
+# [auto] no flows observed in window — source unchanged; pinned, the site scores tcp/8080 (assumed: green-team activity, 281 answered flows in 3 of 22 hours of d1+night)
       - name: allow-tcp-HTTP-ALT
         protocol: tcp
         destination-port: HTTP-ALT
@@ -106,17 +106,17 @@ filters:
           - fw1-beg
           - beg_17
         action: accept
-# [auto] 283 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (283 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 283 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 56 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 151 hits: salt-master_beg_05_berylia_org (100.97.5.37)
       - name: allow-tcp-TCP_4506

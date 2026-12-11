@@ -13,5 +13,35 @@ filters:
     action: accept
     source-address: ANY
     comment: 3 sources answered, 1 not
+  - name: allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
+    protocol: tcp
+    destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
+    action: accept
+    source-address: ANY
+    comment: every one of 3 sources was answered
+  - name: allow-tcp-WINDOWS-SMB
+    protocol: tcp
+    destination-port: WINDOWS-SMB
+    action: accept
+    source-address: ANY
+    comment: every one of 5 sources was answered
+  - name: allow-tcp-RDP
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    comment: every one of 5 sources was answered
+  - name: allow-tcp-WINRM-HTTP
+    protocol: tcp
+    destination-port: WINRM-HTTP
+    action: accept
+    source-address: ANY
+    comment: every one of 2 sources was answered
+  - name: allow-udp-RDP
+    protocol: udp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    comment: every one of 2 sources was answered
   - name: drop-ANY
     action: deny

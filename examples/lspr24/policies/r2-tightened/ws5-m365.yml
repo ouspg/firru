@@ -1,31 +1,31 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/ws5-m365.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], none for this host
-# Source suggestions changed: 0 | Log-drop candidates: 3
+# Source suggestions changed: 0 | Log-drop candidates: 0
 metadata:
   host: ws5-m365
-  zone: beg
+  zone: sinet
 filters:
   - header:
       targets:
         nftables: mixed input DROP noverbose
     terms:
 
-# [auto] no flows observed in window — source unchanged
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
       - name: allow-loopback
         source-address: LOOPBACK
         action: accept
 
-# [auto] no flows observed in window — source unchanged
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
       - name: allow-icmp
         protocol: icmp
         action: accept
 
-# [auto] no flows observed in window — source unchanged
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
       - name: allow-icmpv6
         protocol: icmpv6
         action: accept
 
-# [auto] no flows observed in window — source unchanged; log-drop candidate
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
       - name: allow-tcp-SSH
         protocol: tcp
         destination-port: SSH
@@ -33,7 +33,7 @@ filters:
         source-address:
           - MGMT_HOSTS
 
-# [auto] no flows observed in window — source unchanged; log-drop candidate
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
       - name: allow-tcp-RDP
         protocol: tcp
         destination-port: RDP
@@ -41,7 +41,7 @@ filters:
         source-address:
           - MGMT_HOSTS
 
-# [auto] no flows observed in window — source unchanged; log-drop candidate
+# [auto] no addresses for this host in the definitions — no evidence either way, source unchanged
       - name: allow-udp-MDNS
         protocol: udp
         destination-port: MDNS
