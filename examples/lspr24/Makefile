@@ -136,11 +136,14 @@ data/flows/.complete: $(LSPR24)
 # attack-free, so a source set derived from it is not shaped by the intrusion.
 # A port the site scores (site/scored.yml, from assumptions.yml) is pinned:
 # it is never narrowed, and its comment says what tightening would set.
-# No --flows-file: with a window and none named, propose reads firru.toml's
-# store.
+# The same run writes reports/tighten.sh, the edits as firru commands, each
+# with its reason; a pinned edit is there commented out, ready for whoever is
+# sure to take it. No --flows-file: with a window and none named, propose
+# reads firru.toml's store.
 tighten: flows
-	firru propose policies/r1-synthesized --defs def/ -o yaml \
-	    --window $(LEARN) --outdir policies/r2-tightened
+	@mkdir -p reports
+	firru propose policies/r1-synthesized --defs def/ -o sh \
+	    --window $(LEARN) --outdir policies/r2-tightened > reports/tighten.sh
 
 # Reconstruct the policy that appears to have been running, from the listening
 # table plus which flows got an answer, and diff it against what the sockets
@@ -159,22 +162,25 @@ enforced-diff: enforced
 
 # R4, the block-early bet as policy rather than as a rate: every service the
 # learn window showed no client for is removed, not merely narrowed. `firru
-# diff --zero-evidence` names those terms, and its rm lines run on a copy of R2.
+# diff --zero-evidence` names those terms, and `firru mass` runs its rm lines
+# on a copy of R2, all hosts in one process.
 # A host whose addresses the inventory lacks has no evidence either way, and
 # keeps its terms. R2 already marks the same set (`log-drop candidate`), from
 # its own pass over the flows; verify/r4_marks.py fails unless the two agree.
 # The edits are kept in reports/block-early/, one script per host that has
-# any: what R4 removed where, each line with its reason.
+# any: what R4 removed where, each line with its reason. A scored term's rm is
+# kept there commented out, so the script shows what scoring kept.
 block-early: flows
 	rm -rf policies/r4-block-early reports/block-early
 	cp -r policies/r2-tightened policies/r4-block-early && mkdir -p reports/block-early
 	@for f in policies/r2-tightened/*.yml; do \
 	  e=reports/block-early/$$(basename "$$f" .yml).sh; \
 	  { firru diff "$$f" "$$f" --defs def/ --window $(LEARN) --zero-evidence -o sh || true; } \
-	    | { grep '^firru rm .*# zero-evidence' || true; } \
+	    | { grep -E '^(# )?firru rm .*# zero-evidence' || true; } \
 	    | sed 's#policies/r2-tightened/#policies/r4-block-early/#' > "$$e"; \
-	  if [ -s "$$e" ]; then sh "$$e" > /dev/null; else rm -f "$$e"; fi; \
+	  [ -s "$$e" ] || rm -f "$$e"; \
 	done
+	firru mass reports/block-early/*.sh > /dev/null
 	python3 verify/r4_marks.py policies/r2-tightened policies/r4-block-early
 
 # Per-zone firewall policy for each variant, which is the form a firewall
