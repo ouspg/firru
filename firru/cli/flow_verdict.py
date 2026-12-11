@@ -223,15 +223,23 @@ def _report_unread(unread):
         print(f"  ... and {len(unread) - 10} more", file=sys.stderr)
 
 
-def build_matcher(docs, defs):
-    """Build a matcher from parsed policy dicts."""
+def build_matcher(docs, defs, names=None):
+    """Build a matcher from parsed policy dicts.
+
+    ``names`` (parallel to ``docs``) are the files' stems. A policy file is
+    named by the host's inventory token, which is unique, while metadata.host
+    is the collector's label, which need not be: two zones can each have a
+    `dc1`. Where the label resolves to no address, the stem is used instead,
+    as propose does; otherwise the host matched no flow at all."""
     t4, t6 = PrefixTree(32), PrefixTree(128)
     host_terms = {}
     unread = []
-    for doc in docs:
+    for doc, stem in zip(docs, names or [None] * len(docs)):
         if not doc:
             continue
         host = (doc.get("metadata") or {}).get("host")
+        if stem and (not host or not resolve_nets(host, defs)) and resolve_nets(stem, defs):
+            host = stem
         if not host:
             continue
         terms = []
@@ -253,7 +261,7 @@ def build_matcher(docs, defs):
 
 
 def load_matcher_dir(pol_dir, defs):
-    docs = []
+    docs, names = [], []
     for path in sorted(glob.glob(os.path.join(pol_dir, "*.yml"))):
         base = os.path.basename(path)
         if "-netns" in base:
@@ -262,7 +270,8 @@ def load_matcher_dir(pol_dir, defs):
             docs.append(_load_yaml(open(path)))
         except Exception:
             continue
-    return build_matcher(docs, defs)
+        names.append(base[:-4])
+    return build_matcher(docs, defs, names)
 
 
 def lookup_host(ip_str, matcher):
@@ -422,7 +431,7 @@ class HistoryMatchers:
         if sha in self.cache:
             self.cache.move_to_end(sha)
         else:
-            docs = []
+            docs, names = [], []
             for blob_sha, name in self._list_blobs(self.repo, sha, self.pol_path):
                 base = name.rsplit("/", 1)[-1]
                 if "-netns" in base:
@@ -431,7 +440,8 @@ class HistoryMatchers:
                     docs.append(_load_yaml(self.reader.read(blob_sha)))
                 except Exception:
                     continue
-            self.cache[sha] = build_matcher(docs, self.defs)
+                names.append(base.rsplit(".", 1)[0])
+            self.cache[sha] = build_matcher(docs, self.defs, names)
             while len(self.cache) > self.cache_size:
                 self.cache.popitem(last=False)   # evict least-recently-used
         return self.cache[sha], sha

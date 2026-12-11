@@ -764,11 +764,36 @@ def load_host_metadata(defs_dir):
     return json.loads(text) if text.strip() else {}
 
 
+def pin_reasons(terms, defs, site_scored):
+    """term -> why it is pinned, or None: the same reasons, in the same
+    words, as the sh output's pinned lines (propose_sh)."""
+    from firru.cli.propose_sh import _scored_by_site, _scored_term_names
+    noted = _scored_term_names(list(terms))
+
+    def reason(term):
+        hit = _scored_by_site(defs, term, site_scored) if site_scored else None
+        if hit:
+            proto, port, note = hit
+            return f"the site scores {proto}/{port} ({note})"
+        return "its [score] note" if term.get("name") in noted else None
+    return reason
+
+
 def tighten_ingress(in_filter_terms, ingress_flows, annotator, defs, verbose=False,
                     ingress_ports=None, dns_store=None, asn_db=None, any_rows=None,
-                    host_token=None, declared=None):
+                    host_token=None, declared=None, blind=False, pinned=None):
     """
     Rebuild ingress terms with tightened source-address values.
+
+    `pinned(term)`: why the term must stay open (the site scores its port,
+    or it carries a [score] note), or None. A pinned term is never narrowed
+    and is never a log-drop candidate. A restricted one gains the sources
+    the window shows, so the check that scores it still passes; ANY stays
+    ANY. Its comment says who answered and what tightening would have set.
+
+    `blind`: the definitions give this host no address, so no flow could be
+    attributed to it. Its terms are left as they are and say so; none is a
+    log-drop candidate, because nothing was looked at.
 
     Returns:
         terms          — CommentedSeq of tightened terms
@@ -883,18 +908,29 @@ def tighten_ingress(in_filter_terms, ingress_flows, annotator, defs, verbose=Fal
             return merged, port_summary
 
         ip_counter, port_summary = _resolve_flows(proto, svc)
+        pin = pinned(term) if pinned else None
+        if blind:
+            set_term_comment(
+                new_term,
+                [tagged(TAG_AUTO, "no addresses for this host in the definitions"
+                        " — no evidence either way, source unchanged")],
+                kept_map.get(term.get("name"), []),
+            )
+            unchanged.append(new_term)
+            continue
         if not svc or ip_counter is None:
             set_term_comment(
                 new_term,
                 [tagged(TAG_AUTO, "no flows observed in window — source unchanged"
-                        + ("; log-drop candidate" if svc else ""))],
+                        + (f"; pinned, {pin}" if pin
+                           else "; log-drop candidate" if svc else ""))],
                 kept_map.get(term.get("name"), []),
             )
             # One window without a flow is not proof the service is unused:
             # the term goes to log-drop, where what it would refuse is still
             # recorded, before anyone drops it. Its source does not matter;
             # a listener at ANY that nothing reached is the same finding.
-            if svc:
+            if svc and not pin:
                 unused.append({
                     "name":   term.get("name", ""),
                     "proto":  proto,
@@ -922,7 +958,25 @@ def tighten_ingress(in_filter_terms, ingress_flows, annotator, defs, verbose=Fal
             comment = (f"{comment}\nkept, declared by the site's heuristics: "
                        f"{', '.join(kept)}")
         was_changed = False
-        if token_list:
+        if pin:
+            # Never narrower than it was, and open to whoever kept it in use:
+            # a restricted term gains its checker; ANY stays. ANY_V4 is
+            # restricted too: a checker may come over IPv6.
+            added = ([t for t in token_list if t not in old_tokens]
+                     if old_tokens and "ANY" not in old_tokens else [])
+            would = ", ".join(token_list) if token_list else None
+            if added:
+                new_src = old_tokens + added
+                new_term["source-address"] = new_src
+                new_term.yaml_add_eol_comment(f"was: {', '.join(old_tokens)}",
+                                              "source-address")
+                was_changed = True
+                n_changed += 1
+            comment = (f"{comment}\npinned, {pin} — "
+                       + (f"source kept, added what the window showed: {', '.join(added)}"
+                          if added else "source unchanged")
+                       + (f"; tightening would set: {would}" if would else ""))
+        elif token_list:
             new_src = token_list[0] if len(token_list) == 1 else token_list
             new_term["source-address"] = new_src
             if old_src != new_src:
@@ -1447,7 +1501,8 @@ Each line ends in its reason, so a posture is a grep:
 
     for policy_path, policy, host_token, host_ips in ctx.hosts:
       if not host_ips:
-        print(f"Warning: no IPs found for {host_token} in defs — egress will be empty",
+        print(f"Warning: no addresses for {host_token} in defs — no flows can be "
+              f"attributed to it; its terms are left unchanged and egress is empty",
               file=sys.stderr)
 
       print(f"Host: {host_token}  IPs: {host_ips or '(none in defs)'}", file=sys.stderr)
@@ -1488,9 +1543,13 @@ Each line ends in its reason, so a posture is a grep:
       all_unused        = []
       all_n_changed     = 0
       new_filters = CommentedSeq()
+      # The sh output prints a pinned term's edit commented out, so it is
+      # diffed against the proposal without pins: what tightening would do.
+      sh_filters, sh_unused = CommentedSeq(), []
       host_meta = ctx.metadata.get(host_token) or {}
       declared = (lambda svc, h=host_token, m=host_meta:
                   declared_sources(h, svc, m, profile))
+      site_scored = scored_ports(host_token, host_meta, profile)
 
       for filt in policy.get("filters", []):
           header  = filt.get("header", {})
@@ -1517,12 +1576,25 @@ Each line ends in its reason, so a posture is a grep:
                   verbose=args.verbose,
                   ingress_ports=ingress_ports, dns_store=dns_store, asn_db=asn_db,
                   any_rows=any_rows, host_token=host_token, declared=declared,
+                  blind=not host_ips,
+                  pinned=pin_reasons(filt.get("terms", []), defs, site_scored),
               )
               all_unused.extend(unused)
               all_n_changed += n_changed
               new_filt["terms"] = tightened
+              if sh:
+                  loose, loose_unused, _ = tighten_ingress(
+                      filt.get("terms", []), ingress_flows, annotator, defs,
+                      ingress_ports=ingress_ports, declared=declared,
+                      blind=not host_ips)
+                  sh_unused.extend(loose_unused)
+                  sh_filt = CommentedMap(new_filt)
+                  sh_filt["terms"] = loose
+                  sh_filters.append(sh_filt)
 
           new_filters.append(new_filt)
+          if sh and is_out:
+              sh_filters.append(new_filt)
 
       original = None
       if sh:
@@ -1547,9 +1619,11 @@ Each line ends in its reason, so a posture is a grep:
             f"candidate{'' if len(all_unused) == 1 else 's'})", file=sys.stderr)
       if sh:
           from firru.cli.propose_sh import emit_host
-          emit_host(str(policy_path), str(out_policy), args.defs, original, policy,
-                    defs, all_unused, declared, window_line(source, span),
-                    scored_ports(host_token, host_meta, profile))
+          sh_policy = CommentedMap(policy)
+          sh_policy["filters"] = sh_filters
+          emit_host(str(policy_path), str(out_policy), args.defs, original, sh_policy,
+                    defs, sh_unused, declared, window_line(source, span),
+                    site_scored)
       sys.stdout.flush()
 
     if any_rows is not None:

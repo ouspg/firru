@@ -42,7 +42,7 @@ about 9 GB of disk: 7.8 GB of dataset, the flow store and the outputs.
 
 ```sh
 git clone https://github.com/ouspg/firru && cd firru
-pip install '.[lspr24]'
+pip install .
 cd examples/lspr24
 make fetch                # the two dataset files from the record, 7.8 GB
 make verify-inputs        # the publisher's MD5s, pinned in INPUTS.md5

@@ -72,7 +72,9 @@ class TestDiffSurface:
         assert len(res["added"]) == 1
         term, ports = res["added"][0]
         assert term["name"] == "allow-tcp-DNS"
-        assert set(ports) == {("in", "tcp", 53), ("in", "udp", 53)}
+        # DNS is tcp and udp 53, but the term says protocol: tcp, and
+        # Aerleon renders only that half
+        assert set(ports) == {("in", "tcp", 53)}
 
     def test_removed(self, tmp_path):
         res = self._run(tmp_path)

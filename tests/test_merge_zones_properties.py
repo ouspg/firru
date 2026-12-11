@@ -236,8 +236,9 @@ def declared_extra(defs, term, dst):
     if not note.startswith("also covers:"):
         return False
     for item in note[len("also covers:"):].replace(",", " ").split():
+        # an address or a prefix (merge-zones writes 10.1.0.11/32), else a token
         try:
-            if ipaddress.ip_address(item) == ipaddress.ip_address(dst):
+            if ipaddress.ip_address(dst) in ipaddress.ip_network(item, strict=False):
                 return True
         except ValueError:
             if addr_match(defs, item, dst):
