@@ -80,11 +80,12 @@ firru merge-zones --hosts 'policies/<variant>/*.yml' --defs def/ --outdir zones/
 | `site/` | `policy.py`, who may administer a host, and `heuristics.py`, what holds by definition; firru commands run here find both |
 | `loot-ossec/` | the measured loot, as the archive has it |
 | `loot-assumed/` | the same with `assumptions.yml` applied: what the policies are built from |
-| `policies/r1-synthesized/` | from the sockets: 460 service terms over 59 hosts |
-| `policies/r2-tightened/` | sources narrowed against the night window: 117 terms, each with `# was:`; a term nothing matched says `log-drop candidate`. What the narrowing would deny is `firru diff` with `--flows` |
+| `policies/r1-synthesized/` | from the sockets: 629 ingress service terms over 59 hosts |
+| `policies/r2-tightened/` | sources narrowed against the night window: 54 terms, each with `# was:`; a term nothing matched says `log-drop candidate`. What the narrowing would deny is `firru diff` with `--flows` |
 | `policies/r3-apparent/` | INFERRED from traffic: the policy that appears to have been running |
-| `policies/r4-block-early/` | r2 with every service the night window never saw removed: 266 of 460 terms, on 50 hosts: every host taking every zero-evidence `rm` its diff proposes, which is exactly the set r2 marks `log-drop candidate` (`verify/r4_marks.py`). ws5-m365, whose address is withheld because the capture does not cover it (`no_flow_data` in `assumptions.yml`), has no evidence either way and keeps its terms |
-| `reports/` | precomputed reports, so the results read without the dataset: `hourly/`, one host's d2 an hour at a time (`make hourly`); `check/`, the night-trained policy against d2's first hour (`make check-live`); `tighten.sh`, the edits that turn r1 into r2 as firru commands, each with its reason, the pinned ones commented out (`make tighten`); `block-early/`, the `firru rm` lines that turn r2 into r4, one script per host, each line with its reason, a scored term's commented out (`make block-early`) |
+| `policies/r4-block-early/` | r2 with every service the night window never saw removed: 266 of 629 terms, on 50 hosts: every host taking every zero-evidence `rm` its diff proposes, which is exactly the set r2 marks `log-drop candidate` (`verify/r4_marks.py`). ws5-m365, whose address is withheld because the capture does not cover it (`no_flow_data` in `assumptions.yml`), has no evidence either way and keeps its terms |
+| `reports/` | precomputed reports, so the results read without the dataset: `hourly/`, one host's d2 an hour at a time (`make hourly`); `check/`, the night-trained policy against d2's first hour (`make check-live`) |
+| `proposals/` | the edits as firru commands, each line with its reason, so a reader sees what was proposed and what was declined: `tighten.sh`, r1 into r2, with the pinned edits commented out (`make tighten`); `block-early/`, the `firru rm` lines that turn r2 into r4, one script per host, a scored term's commented out (`make block-early`) |
 | `zones/<variant>/` | each variant merged per network, the form a firewall takes |
 
 Every policy and zone file compiles with Aerleon against `def/`. Files are
@@ -188,12 +189,14 @@ Kubernetes worker reads:
 
 ### Tightening, and why most terms keep ANY
 
-Tightening narrowed 117 of the 460 terms, onto the green-team hosts, the
-cluster members and the zone groups the inventory defines. It never narrows
-away a source `site/` declares for the service, such as a zone's
-management entry point or its own hosts for NetBIOS: 79 terms keep one the
-night never showed. 200 kept `ANY`,
-and that is the right answer rather than a failure: their clients are the
+Tightening narrowed 48 of the 629 ingress terms, onto the green-team hosts,
+the cluster members and the zone groups the inventory defines, and six pinned
+terms gained a checker their source lacked. It never narrows away a source
+`site/` declares for the service, such as a zone's management entry point or
+its own hosts for NetBIOS: 79 terms keep one the night never showed. 371
+terms kept `ANY`. The night showed 179 of them no client at all, so they are
+log-drop candidates, and 71 are pinned because the site scores the port. The
+other 121 kept it, and that is the right answer rather than a failure: their clients are the
 exercise's simulated internet, addresses with no asset behind them. An
 address resolves to nothing, so the term stays open; minting a token per
 address would only look tighter, since the address is a different host next
