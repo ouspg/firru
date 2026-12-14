@@ -1,254 +1,185 @@
 #!/usr/bin/env python3
 """
-ladder — the block-early counterfactual, on LSPR24 instead of exercise data.
+ladder — what each committed policy variant would have denied on the next day.
 
-    python3 ladder.py --parquet data/lspr24_v2.parquet --loot loot-ossec/
-    python3 ladder.py ... --learn night --eval d2 --protected scored.txt
+    python3 ladder.py                        # eval d2, flows from firru.toml's store
+    python3 ladder.py --eval d1 --scored none
 
-Answers the question the exercise evaluation asks: of the attacker traffic a
-policy admitted, how much would a *stricter* variant have denied, and what
-would that have cost in legitimate traffic? Three variants over one socket
-inventory, matched against traffic the inventory never saw:
+The counterfactual the exercise evaluation asks, scored against the policies
+this example commits rather than a model of them: of the inbound TCP the
+network answered in the eval window, which (host, port, source) tuples would
+each variant have refused, split by whether the source is a red-team host?
 
-    deployed   sources left at ANY, as synthesis emits them
-    R2         tighten each service to the sources observed in the learn
-               window; a service with no observations stays at ANY, because
-               absence of traffic is missing data rather than evidence of
-               disuse
-    R4         R2, plus close every service the learn window never saw at all
-    Rh         an auditable heuristic, independent of per-service evidence:
-               management ports are reachable only from the administrative
-               sources. The exercise pipeline takes that source set from
-               documented environment knowledge; LSPR24 ships none, so it is
-               derived here by fan-out -- a source that reached >= N distinct
-               hosts on a management port during the quiet window is an admin.
-               That derivation is the auditable part: it is a short list a
-               reviewer can read and sign off. On LSPR24 it recovers the
-               documented set exactly -- all 16 sources it finds are
-               `Label_src='2'`, the organiser/green-team infrastructure, and
-               using that label directly instead costs 66 clean tuples against
-               the derivation's 68. So the heuristic does not need the dataset's
-               metadata; observation over a quiet window reconstructs it.
+    r1-synthesized   from the sockets, management limited to the
+                     administrators site/policy.py names
+    r2-tightened     r1 with sources narrowed to what the night window showed
+    r3-apparent      INFERRED: what the traffic shows was running; it is built
+                     from what was answered, so it should refuse next to nothing
+    r4-block-early   r2 without the services the night window never saw
 
-               The remaining cost is the half of the rule not modelled here. The
-               exercise heuristic restricts management to the green team *and a
-               management segment*; this models only the first. The 66 clean
-               tuples Rh still denies are all `Label_src='0'` -- 14 blue-team
-               sources reaching 47 hosts, which is what a management segment
-               looks like. Both halves are load-bearing.
+Each tuple's host is found by address, and each verdict is the first match in
+that host's ingress terms, by the same code `flow-verdict --variant` runs.
+Only ports the host listens on count (its loot, --loot): a policy is about
+those, and a record without a handshake can show a host's own outbound
+connection the wrong way round, landing on its client port. Tuples to an
+address no policy covers are counted, not scored.
 
 WHAT THIS CANNOT SHOW. No policy from this pipeline was ever deployed on
-LSPR24, so the practice outcome reflects that blue team's controls, not ours.
-This is the counterfactual arm only: what a variant *would* have denied. An
-enforcement rate is a property of a deployment and no public dataset supplies
-one.
+LSPR24, so this is the counterfactual arm only: what a variant *would* have
+refused. Whether the refused traffic mattered (a scored service, a user) is
+not in the data. The services the site scores are, as an assumption
+(assumptions.yml `scored`, written to site/scored.yml): refusals on those are
+reported separately (--scored, `none` for no such split).
 
-NO SCORED-SERVICE FLOOR. The exercise evaluation could subtract services the
-scoring system requires to stay reachable, which is one of the two backstops
-evidence-only synthesis depends on (the other being human review). LSPR24 ships
-no such list, so the clean-traffic cost printed here is **unfiltered** and
-overstates what a deployment that knew its scored services would pay. It also
-means block-early
-is genuinely riskier here than it was in the exercise: nothing tells you which
-of the never-sampled services had to stay open. Supply your own list with
---protected (one `host:port` per line) to see the effect.
-
-THREE ENCODING TRAPS, each of which produces a confident wrong answer:
-
-  1. Tightening to exact source addresses makes the result a tautology. The
-     learn window is attack-free by construction, so no attacker address can
-     ever be in the allowed set and R2 "denies" 100% of attacker traffic. It
-     also denies most legitimate traffic. Generalise to the asset, as here.
-  2. R2 must leave never-sampled services at ANY. Deny them and R4 collapses
-     into R2, hiding the only thing the comparison exists to measure.
-  3. "Management is never reachable from outside" is NOT a portable rule.
-     On LSPR24 90% of external SSH is legitimate (172 clean tuples against 18
-     attacker), because legitimate administration originates outside the
-     External_src boundary. Blanket-denying external management costs 204 clean
-     tuples to deny 18 attacker ones. The admin *source set* is what makes the
-     heuristic work, and it is environment knowledge, not a constant.
-  4. `Conn_state` cannot supply the practice axis: `S0` and `REJ` do not occur
-     anywhere in LSPR24's 20.2M flows. Admission is read from packet counts
-     instead (a reply came back), which is what --admitted-by encodes.
+The attacker column counts traffic whose peer is a red-team host (`rt_src`,
+the dataset's Label). Traffic from a compromised internal host is labelled
+clean, so lateral movement is in the clean column.
 """
 
 import argparse
-import glob
+import collections
+import ipaddress
 import json
 import pathlib
 import sys
 
-from lspr24_to_flows import WINDOWS, micros   # firru.toml's windows
+import yaml
+
+from lspr24_to_flows import WINDOWS, flow_rows   # firru.toml's windows
+from firru.cli.flow_verdict import ingress_verdict, load_matcher_dir, lookup_host
+from firru.cli.naming_cache import cached_naming
+
+VARIANTS = ("r1-synthesized", "r2-tightened", "r3-apparent", "r4-block-early")
 
 
-def load_services(lootdir):
-    """Listening TCP services from loot: the policy subjects. Loopback excluded."""
-    out = set()
-    for f in glob.glob(str(pathlib.Path(lootdir) / "*.json")):
-        if f.endswith("manifest.json"):
+def admitted_tuples(flows, window):
+    """{(dst_ip, port, src_ip): is_attacker} for answered inbound TCP."""
+    import duckdb
+    rows = duckdb.connect().execute(f"""
+        select dst_ip, dst_port, src_ip, bool_or(coalesce(rt_src, false))
+          from {flow_rows(flows, window)}
+         where protocol = 'tcp' and responded
+         group by all""").fetchall()
+    return {(d, int(p), s): rt for d, p, s, rt in rows}
+
+
+def listening(policy_dir, loot):
+    """host token -> TCP ports its loot lists as listening (loopback excluded).
+
+    A policy file is named by the host's token and says the collector's label
+    in metadata.host, which is what the loot file is named by."""
+    out = {}
+    for path in sorted(pathlib.Path(policy_dir).glob("*.yml")):
+        label = (yaml.safe_load(path.read_text()).get("metadata") or {}).get("host")
+        lf = pathlib.Path(loot) / f"{label}.json"
+        if not label or not lf.exists():
             continue
-        d = json.loads(pathlib.Path(f).read_text())
-        host = (d.get("metadata") or {}).get("hostname", "").lower()
-        for e in d.get("listen_ports") or []:
-            if e.get("protocol") != "tcp":
-                continue
-            if str(e.get("bind_address", "")).startswith(("127.", "::1")):
-                continue
-            out.add((host, int(e["port"])))
-    return sorted(out)
+        ports = {int(e["port"]) for e in json.loads(lf.read_text()).get("listen_ports") or []
+                 if e.get("protocol") == "tcp"
+                 and not str(e.get("bind_address", "")).startswith(("127.", "::1"))}
+        out[path.stem] = out[label] = ports
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--parquet", required=True)
-    ap.add_argument("--loot", required=True, help="loot directory (ossec-to-loot output)")
-    ap.add_argument("--learn", default="night", choices=sorted(WINDOWS),
-                    help="attack-free window the tightening learns from")
+    ap.add_argument("--flows", default="data/flows/",
+                    help="the flow store (default: firru.toml's, data/flows/)")
     ap.add_argument("--eval", default="d2", choices=sorted(WINDOWS),
-                    help="window the variants are matched against")
-    ap.add_argument("--admin-fanout", type=int, default=2, metavar="N",
-                    help="a learn-window source reaching >= N distinct hosts on "
-                         "a management port is treated as administrative (Rh)")
-    ap.add_argument("--admins", metavar="FILE",
-                    help="administrative sources, one per line: literal "
-                         "addresses or CIDRs. Overrides the fan-out derivation")
-    ap.add_argument("--mgmt-top", type=int, default=0, metavar="N",
-                    help="also treat the top N addresses of every IPv4 /24 as "
-                         "administrative -- the per-segment management hosts. "
-                         "The exercise used the last 3; on LSPR24 any N from 2 "
-                         "to 10 gives the same answer, and no attacker source "
-                         "falls in the band at any width")
-    ap.add_argument("--protected", metavar="FILE",
-                    help="services that must stay reachable, one host:port per "
-                         "line; the scored-service floor LSPR24 does not ship")
+                    help="window the variants are scored against (default d2)")
+    ap.add_argument("--defs", default="def/")
+    ap.add_argument("--policies", default="policies/",
+                    help="directory holding one subdirectory per variant")
+    ap.add_argument("--loot", default="loot-assumed/",
+                    help="the loot the policies were built from (listening ports)")
+    ap.add_argument("--scored", metavar="FILE", default="site/scored.yml",
+                    help="the services that had to stay reachable, as assumptions.py "
+                         "writes them (default site/scored.yml; `none` for none)")
     args = ap.parse_args()
 
-    import duckdb
-    con = duckdb.connect()
-    P = repr(args.parquet)
-    services = load_services(args.loot)
-    if not services:
-        sys.exit(f"no TCP listeners found under {args.loot}")
-
+    # host token -> {proto/port: note}; a policy may be found by its label,
+    # which host_metadata.json aliases to the token.
     protected = set()
-    if args.protected:
-        for line in pathlib.Path(args.protected).read_text().splitlines():
-            line = line.strip()
-            if line and not line.startswith("#"):
-                h, _, p = line.rpartition(":")
-                protected.add((h.lower(), int(p)))
+    if args.scored != "none" and pathlib.Path(args.scored).exists():
+        hm = json.loads((pathlib.Path(args.defs) / "host_metadata.json").read_text())
+        doc = yaml.safe_load(pathlib.Path(args.scored).read_text()) or {}
+        names = collections.defaultdict(set)
+        for name, e in hm.items():
+            names[(e.get("alias_of") if isinstance(e, dict) else None) or name].add(name)
+        for host, ports in doc.items():
+            for spec in ports:
+                proto, port = spec.split("/")
+                if proto == "tcp":
+                    protected |= {(n, int(port)) for n in names[host] | {host}}
 
-    # asset -> addresses, from both ends of the flow table
-    con.execute(f"""create view amap as
-      select lower(split_part("Expoid_src",'.',1)) a, "SrcIP" ip
-        from read_parquet({P}) where "Expoid_src" is not null
-      union
-      select lower(split_part("Expoid_dst",'.',1)) a, "DstIP" ip
-        from read_parquet({P}) where "Expoid_dst" is not null""")
+    defs = cached_naming(args.defs)
+    matchers = {v: load_matcher_dir(str(pathlib.Path(args.policies) / v), defs)
+                for v in VARIANTS}
+    canon = lambda ip: str(ipaddress.ip_address(ip))
 
-    con.execute("create table L(a varchar, port bigint)")
-    con.executemany("insert into L values (?, ?)", services)
-    con.execute("create table PROT(a varchar, port bigint)")
-    if protected:
-        con.executemany("insert into PROT values (?, ?)", sorted(protected))
-    con.execute("create view svc as select distinct L.a, L.port, amap.ip "
-                "from L join amap using (a)")
-
-    for name, key in (("learn", args.learn), ("evalw", args.eval)):
-        con.execute(f"""create view {name} as
-          select "SrcIP" src, "DstIP" dip, "DstPort" dport, "Label_src" lsrc,
-                 "Tot Bwd Pkts" bwd
-          from read_parquet({P}) where "Protocol" = 6
-            and "mTimestampStart" >= {micros(key)}
-            and "mTimestampStart" <  {micros(key, end=True)}""")
-
-    con.execute("""create view obs as select distinct s.a, s.port, l.src,
-      (select min(m.a) from amap m where m.ip = l.src) src_asset
-      from svc s join learn l on l.dip = s.ip and l.dport = s.port""")
-    con.execute("create view sampled as select distinct a, port from obs")
-    # An unresolvable (external) client leaves the term at ANY -- firru's rule.
-    con.execute("create view any_term as select distinct a, port from obs "
-                "where src_asset is null")
-    con.execute("""create view allowed as select distinct o.a, o.port, m.ip
-      from obs o join amap m on m.a = o.src_asset""")
-    # "Admitted" = a reply came back. See trap 3.
-    con.execute("""create view adm as select distinct s.a, s.port, d.src, d.lsrc
-      from svc s join evalw d on d.dip = s.ip and d.dport = s.port and d.bwd > 0""")
-
-    MGMT = "(22, 3389, 5985, 5986, 9389)"
-    if args.admins:
-        entries = [l.strip() for l in pathlib.Path(args.admins).read_text().splitlines()
-                   if l.strip() and not l.startswith("#")]
-        con.execute("create table admins(src varchar)")
-        # A CIDR entry expands against the addresses the capture actually shows,
-        # so the allowed set stays a list of real hosts rather than a range.
-        cidrs = [e for e in entries if "/" in e]
-        con.executemany("insert into admins values (?)",
-                        [(e,) for e in entries if "/" not in e])
-        for c in cidrs:
-            con.execute(f"""insert into admins
-              select distinct src from (select "SrcIP" src from read_parquet({P}))
-              where try_cast(src as inet) is not null
-                and host(try_cast(src as inet)) is not null
-                and src::inet <<= '{c}'::inet""")
-    else:
-        con.execute(f"""create table admins as select l.src src from svc s
-          join learn l on l.dip = s.ip and l.dport = s.port
-          where s.port in {MGMT}
-          group by l.src having count(distinct s.a) >= {args.admin_fanout}""")
-
-    SAMPLED = "exists (select 1 from sampled s where s.a=x.a and s.port=x.port)"
-    R2 = f"""{SAMPLED}
-      and not exists (select 1 from any_term t where t.a=x.a and t.port=x.port)
-      and not exists (select 1 from allowed w
-                      where w.a=x.a and w.port=x.port and w.ip=x.src)"""
-    R4 = f"""({R2}) or (not {SAMPLED}
-      and not exists (select 1 from PROT p where p.a=x.a and p.port=x.port))"""
-
-    top = ""
-    if args.mgmt_top:
-        top = (f" and not (x.src not like '%:%' and "
-               f"try_cast(split_part(x.src,'.',4) as int) >= {256 - args.mgmt_top})")
-    RH = (f"x.port in {MGMT} and x.src not in (select src from admins){top}")
-
-    q = lambda s: con.execute(s).fetchone()[0]
-    nsvc = q("select count(*) from (select distinct a, port from svc)")
-    nadm = q("select count(*) from admins")
-    print(f"learn={args.learn}  eval={args.eval}  loot={args.loot}")
-    print(f"{nsvc} services under policy | sampled {q('select count(*) from sampled')}"
-          f" | kept ANY {q('select count(*) from any_term')}"
-          f" | never sampled {q(f'select count(*) from (select distinct a,port from svc) x where not {SAMPLED}')}"
-          + (f" | protected {len(protected)}" if protected else " | no scored floor"))
-    print(f"admin sources for Rh: {nadm}"
-          + (f" + top {args.mgmt_top} of each /24" if args.mgmt_top else "")
-          + (" (from --admins)" if args.admins else f" (fan-out >= {args.admin_fanout})"))
-    print()
-    # Label_src is 0 / 1 / 2, not a binary: 2 covers a quarter of the dataset
-    # (organiser and user-simulation traffic). It is legitimate traffic a policy
-    # must admit, so "clean" is everything that is not red team, not just '0'.
-    for label, cond in (("attacker", "lsrc = '1'"), ("clean   ", "lsrc <> '1'")):
-        tot = q(f"select count(*) from adm x where {cond}")
-        if not tot:
-            print(f"{label}: no admitted tuples in {args.eval}")
+    # One tuple is (host, port, source): the same pair on two of a host's
+    # addresses is one decision.
+    listens = listening(pathlib.Path(args.policies) / "r1-synthesized", args.loot)
+    tuples, unplaced, not_listening = {}, collections.Counter(), collections.Counter()
+    for (dst, port, src), rt in admitted_tuples(args.flows, args.eval).items():
+        host = lookup_host(canon(dst), matchers["r1-synthesized"])
+        if host is None:
+            unplaced["attacker" if rt else "clean"] += 1
             continue
-        r2 = q(f"select count(*) from adm x where {cond} and ({R2})")
-        r4 = q(f"select count(*) from adm x where {cond} and ({R4})")
-        rh = q(f"select count(*) from adm x where {cond} and ({RH})")
-        both = q(f"select count(*) from adm x where {cond} and (({R4}) or ({RH}))")
-        print(f"{label}: {tot} admitted tuples")
-        print(f"    deployed  would deny {0:>6}")
-        print(f"    R2        would deny {r2:>6}  ({r2/tot*100:4.1f}%)")
-        print(f"    R4        would deny {r4:>6}  ({r4/tot*100:4.1f}%)   "
-              f"block-early edge {r4-r2}")
-        print(f"    Rh        would deny {rh:>6}  ({rh/tot*100:4.1f}%)   "
-              f"adds {both-r4} beyond R4")
-        print(f"    R4+Rh     would deny {both:>6}  ({both/tot*100:4.1f}%)")
+        if port not in listens.get(host, ()):
+            not_listening["attacker" if rt else "clean"] += 1
+            continue
+        key = (host, port, canon(src))
+        tuples[key] = tuples.get(key, False) or rt
+
+    total = collections.Counter("attacker" if rt else "clean" for rt in tuples.values())
+    denied = {v: collections.Counter() for v in VARIANTS}
+    on_protected = {v: collections.Counter() for v in VARIANTS}
+    still_open = {v: collections.Counter() for v in VARIANTS}
+    for (host, port, src), rt in tuples.items():
+        side = "attacker" if rt else "clean"
+        for v, m in matchers.items():
+            verdict, _ = ingress_verdict(host, m, "tcp", port, src, defs)
+            if verdict == "deny":
+                denied[v][side] += 1
+                if (host, port) in protected:
+                    on_protected[v][side] += 1
+            elif rt:
+                still_open[v][port] += 1
+
+    print(f"eval={args.eval}  flows={args.flows}  admitted inbound TCP tuples "
+          f"(host, port, source)")
+    print(f"attacker {total['attacker']:,}   clean {total['clean']:,}   "
+          f"to no policy's address: attacker {unplaced['attacker']:,}, "
+          f"clean {unplaced['clean']:,}; to a port the loot does not list: "
+          f"attacker {not_listening['attacker']:,}, clean {not_listening['clean']:,}")
+    if protected:
+        on = collections.Counter("attacker" if rt else "clean"
+                                 for (h, p, _), rt in tuples.items() if (h, p) in protected)
+        print(f"to a scored service ({args.scored}): attacker {on['attacker']:,}, "
+              f"clean {on['clean']:,}")
+    print()
+    print(f"{'':16}{'attacker denied':>22}{'clean denied':>22}")
+    for v in VARIANTS:
+        cells = []
+        for side in ("attacker", "clean"):
+            n, t = denied[v][side], total[side]
+            cells.append(f"{n:>8,} ({n / t * 100 if t else 0:5.1f}%)")
+        extra = ""
+        if protected:
+            extra = (f"   on scored: attacker {on_protected[v]['attacker']}, "
+                     f"clean {on_protected[v]['clean']}")
+        print(f"{v:16}{cells[0]:>22}{cells[1]:>22}{extra}")
+    print("\nattacker tuples each variant still admits, by port:")
+    for v in VARIANTS:
+        top = ", ".join(f"{p} ({n})" for p, n in still_open[v].most_common(5))
+        print(f"  {v:16} {top or '-'}")
     if not protected:
-        print("\nThe clean cost above is unfiltered: LSPR24 ships no scored-service\n"
-              "list, so services that had to stay reachable cannot be subtracted.\n"
-              "--protected FILE takes one (host:port per line).")
+        print("\nNo scored services: the clean column counts every refusal, scored "
+              "service or not.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

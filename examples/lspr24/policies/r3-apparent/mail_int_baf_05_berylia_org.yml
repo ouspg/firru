@@ -31,6 +31,12 @@ filters:
     action: accept
     source-address: ANY
     comment: every one of 7 sources was answered
+  - name: allow-tcp-WINDOWS-SMB
+    protocol: tcp
+    destination-port: WINDOWS-SMB
+    action: accept
+    source-address: ANY
+    comment: every one of 1 sources was answered
   - name: allow-tcp-SMTPS
     protocol: tcp
     destination-port: SMTPS
@@ -43,6 +49,18 @@ filters:
     action: accept
     source-address: ANY
     comment: every one of 2 sources was answered
+  - name: allow-tcp-RDP
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    comment: every one of 3 sources was answered
+  - name: allow-tcp-WINRM-HTTP
+    protocol: tcp
+    destination-port: WINRM-HTTP
+    action: accept
+    source-address: ANY
+    comment: every one of 3 sources was answered
   - name: allow-udp-NTP
     protocol: udp
     destination-port: NTP

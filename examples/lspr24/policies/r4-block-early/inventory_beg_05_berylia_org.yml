@@ -1,105 +1,105 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/inventory_beg_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:59Z
-# Source suggestions changed: 2 | Log-drop candidates: 3
+# Source suggestions changed: 0 | Log-drop candidates: 3
 metadata:
   host: inventory
   zone: beg_5
-  variant: 'r4-block-early (learn: flows --window night) — services with no observed
-    client are removed, not merely narrowed'
 filters:
-- header:
-    targets:
-      nftables: mixed input DROP noverbose
-  terms:
-
-# [auto] 3616 flows total | 3616 hits: BEG_5_GT (2a07:1182:5:20::60, 100.97.5.60) | via: HTTP/tcp/80
-  - name: allow-tcp-HTTP
-    protocol: tcp
-    destination-port: HTTP
-    action: accept
-    source-address: BEG_5_GT      # was: ANY
-
-# [auto] 3600 flows total | 3600 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | via: HTTPS/tcp/443
-  - name: allow-tcp-HTTPS
-    protocol: tcp
-    destination-port: HTTPS
-    action: accept
-    source-address: BEG_5_GT      # was: ANY
+  - header:
+      targets:
+        nftables: mixed input DROP noverbose
+    terms:
 
 # [auto] no flows observed in window — source unchanged
-  - name: allow-loopback
-    source-address: LOOPBACK
-    action: accept
+      - name: allow-loopback
+        source-address: LOOPBACK
+        action: accept
 
 # [auto] no flows observed in window — source unchanged
-  - name: allow-icmp
-    protocol: icmp
-    action: accept
+      - name: allow-icmp
+        protocol: icmp
+        action: accept
 
 # [auto] no flows observed in window — source unchanged
-  - name: allow-icmpv6
-    protocol: icmpv6
-    action: accept
+      - name: allow-icmpv6
+        protocol: icmpv6
+        action: accept
 
 # [auto] 1808 flows total | 1799 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | 9 hits: MGMT_HOSTS (100.97.5.62) | via: SSH/tcp/22
-  - name: allow-tcp-SSH
-    protocol: tcp
-    destination-port: SSH
-    action: accept
-    source-address:
-    - BEG_5_GT
-    - MGMT_HOSTS
+      - name: allow-tcp-SSH
+        protocol: tcp
+        destination-port: SSH
+        action: accept
+        source-address:
+          - BEG_5_GT
+          - MGMT_HOSTS
+
+# [auto] 3616 flows total | 3616 hits: BEG_5_GT (2a07:1182:5:20::60, 100.97.5.60) | via: HTTP/tcp/80
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 6092 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_5_GT
+      - name: allow-tcp-HTTP
+        protocol: tcp
+        destination-port: HTTP
+        action: accept
+        source-address: ANY
+
+# [auto] 3600 flows total | 3600 hits: BEG_5_GT (100.97.5.60, 2a07:1182:5:20::60) | via: HTTPS/tcp/443
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 6067 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BEG_5_GT
+      - name: allow-tcp-HTTPS
+        protocol: tcp
+        destination-port: HTTPS
+        action: accept
+        source-address: ANY
 
 # [auto] no flows observed in window — source unchanged; log-drop candidate
-  - name: drop-ANY
-    action: deny
-    counter: drop-ANY
+      - name: drop-ANY
+        action: deny
+        counter: drop-ANY
 
-- header:
-    targets:
-      nftables: mixed output noverbose
-  terms:
-  - name: allow-loopback
-    action: accept
-    source-address: LOOPBACK
-  - name: allow-icmp
-    action: accept
-    protocol: icmp
-  - name: allow-icmpv6
-    action: accept
-    protocol: icmpv6
+  - header:
+      targets:
+        nftables: mixed output noverbose
+    terms:
+      - name: allow-loopback
+        action: accept
+        source-address: LOOPBACK
+      - name: allow-icmp
+        action: accept
+        protocol: icmp
+      - name: allow-icmpv6
+        action: accept
+        protocol: icmpv6
 # [auto] 193 hits: beg_5 (2a07:1182:5:20::1) [never answered] | 130 hits: fw1-beg_05_berylia_org (2a07:1182:5:20::11) [never answered] | 76 hits: BEG_5_GT (2a07:1182:5:20::60)
-  - name: allow-icmpv6-ICMPV6
-    protocol: icmpv6
-    destination-address:
-    - fw1-beg
-    - BEG_5_GT
-    - beg_5
-    action: accept
-# [auto] 284 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (284 hits) -- a single destination: name it or deny it, ANY is not the answer either way
-  - name: allow-tcp-TCP_1514
-    protocol: tcp
-    destination-port: TCP_1514
-    action: accept
-# [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
-  - name: allow-tcp-TCP_1515
-    protocol: tcp
-    destination-port: TCP_1515
-    action: accept
+      - name: allow-icmpv6-ICMPV6
+        protocol: icmpv6
+        destination-address:
+          - fw1-beg
+          - BEG_5_GT
+          - beg_5
+        action: accept
+# [auto] 284 hits: siem-server (100.100.108.30) [never answered]
+      - name: allow-tcp-TCP_1514
+        protocol: tcp
+        destination-port: TCP_1514
+        destination-address: siem-server
+        action: accept
+# [auto] 56 hits: siem-server (100.100.108.30) [never answered]
+      - name: allow-tcp-TCP_1515
+        protocol: tcp
+        destination-port: TCP_1515
+        destination-address: siem-server
+        action: accept
 # [auto] 1 hits: MGMT_HOSTS (100.97.5.62) [never answered]
-  - name: allow-tcp-WINDOWS-RPC-DYNAMI
-    protocol: tcp
-    destination-port: WINDOWS-RPC-DYNAMIC
-    destination-address: MGMT_HOSTS
-    action: accept
+      - name: allow-tcp-WINDOWS-RPC-DYNAMI
+        protocol: tcp
+        destination-port: WINDOWS-RPC-DYNAMIC
+        destination-address: MGMT_HOSTS
+        action: accept
 # [auto] 15104 hits: EXTERNAL (2a07:1181:95:95::4, 100.95.95.4) [never answered]
 # [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 2a07:1181:95:95::4/128 (7588 hits), 100.95.95.4/32 (7516 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
-  - name: allow-udp-DNS-UDP
-    protocol: udp
-    destination-port: DNS-UDP
-    action: accept
+      - name: allow-udp-DNS-UDP
+        protocol: udp
+        destination-port: DNS-UDP
+        action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
-  - name: allow-ANY
-    action: accept
+      - name: allow-ANY
+        action: accept

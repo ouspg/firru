@@ -18,7 +18,11 @@ and this is the only code that turns them into data:
                   run it came from; an observed listener always wins. One the
                   baseline bound to its own lab or link-local address is
                   rebound to the host's (`bind_from` keeps the original).
-  def/            MGMT_HOSTS defined, and every host's management source set to
+  def/            addresses and segments written into networks.yml: a host
+                  given an address gets its own token, and its /32 joins the
+                  zone its identity names; a segment is a network token in
+                  no zone;
+                  MGMT_HOSTS defined, and every host's management source set to
                   it in host_metadata.json; with a zone_mgmt section, also
                   <ZONE>_MGMT, each zone's management entry point. A host's
                   `zone_mgmt` in host_metadata.json names its zone's, or for a
@@ -212,7 +216,13 @@ def main():
         entry_of[(Z, ipaddress.ip_network(f"{ip}/24", strict=False))] = tok
         text = text.rstrip("\n") + (f"\n  {tok}:   # assumed: {zm['source']} "
                                      f"(assumptions.yml)\n    values:\n      - address: {ip}\n")
+    text = addresses(text, a.get("addresses") or {},
+                     json.loads((pathlib.Path(args.defs) / "host_metadata.json").read_text()))
+    text = segments(text, a.get("segments") or {})
     nets.write_text(text)
+    for host, entry in sorted((a.get("no_flow_data") or {}).items()):
+        print(f"{host}: address {entry.get('address')} withheld, no flow data "
+              f"(assumptions.yml no_flow_data)")
 
     # Each host's own IPv4 addresses, from the token networks.yml gives it.
     defined = yaml.safe_load(text)["networks"]
@@ -247,7 +257,117 @@ def main():
 
     if args.flows and filled:
         check(args.flows, filled, out, pathlib.Path(args.defs), hm, args.window)
+    if a.get("scored"):
+        if not args.flows:
+            sys.exit("assumptions: the scored section is read from the flows: give --flows")
+        scored(args.flows, a["scored"], yaml.safe_load(text)["networks"], hm,
+               pathlib.Path(args.assumptions).parent / "site" / "policy.py",
+               pathlib.Path(args.defs))
     return 0
+
+
+ASSUMED = "# assumed (assumptions.yml)"
+
+
+def addresses(text, addrs, hm):
+    """networks.yml with each assumed host address written in.
+
+    The host gets a token of its own, and its /32 joins the zone
+    identity-assertions.yml or the inventory gave it (host_metadata.json):
+    the address is the assumption, the zone is not. Every line written is
+    marked and removed first, so a rerun replaces rather than repeats them."""
+    # host tokens first, whole: their header line is the only marked one
+    text = re.sub(rf"^  [^\n]+:   {re.escape(ASSUMED)}\n    values:\n(?:      - [^\n]*\n)+",
+                  "", text, flags=re.M)
+    text = "".join(l for l in text.splitlines(keepends=True) if ASSUMED not in l)
+    for host, entry in sorted(addrs.items()):
+        ip = ipaddress.ip_address(entry["address"])
+        zone = (hm.get(host) or {}).get("zone")
+        if not zone:
+            sys.exit(f"assumptions: addresses: {host} has no zone in host_metadata.json "
+                     f"(run resolve-identity first)")
+        for group, item in ((zone, f"address: {ipaddress.ip_network(ip)}"),
+                            (f"{zone.upper()}_HOSTS", host)):
+            head = re.search(rf"^  {re.escape(group)}:[^\n]*\n    values:\n", text, re.M)
+            if not head:
+                sys.exit(f"assumptions: addresses: networks.yml defines no {group}")
+            text = text[:head.end()] + f"      - {item}   {ASSUMED}\n" + text[head.end():]
+        text = text.rstrip("\n") + (f"\n  {host}:   {ASSUMED}\n"
+                                     f"    values:\n      - address: {ip}\n")
+    return text
+
+
+def segments(text, segs):
+    """networks.yml with each assumed segment as a network token of its own."""
+    for name, entry in sorted(segs.items()):
+        net = ipaddress.ip_network(entry["address"])
+        text = text.rstrip("\n") + (f"\n  {name}:   {ASSUMED}\n"
+                                     f"    values:\n      - address: {net}\n")
+    return text
+
+
+def scored(flows, rule, nets, hm, out, defs):
+    """site/scored.yml: per host, the ports a green-team host got an answer
+    from in the rule's window, less the management services site/policy.py
+    names, which its management sources decide. site/policy.py reads it, and
+    propose never narrows those terms.
+
+    Only aggregates are written: the port, the flows, the hours."""
+    import importlib.util
+    import math
+    import duckdb
+    from firru.cli.naming_cache import cached_naming
+    from lspr24_to_flows import TIMES, flow_rows
+    site = out.parent / "policy.py"
+    spec = importlib.util.spec_from_file_location("site_policy", site)
+    policy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(policy)
+    naming = cached_naming(str(defs))
+    mgmt = {(e.split("/")[1], int(e.split("/")[0]))
+            for svc in policy.MGMT_SERVICES for e in naming.GetService(svc)}
+    start, end = (t.timestamp() for t in TIMES.window(rule["window"]))
+    hours = math.ceil((end - start) / 3600)
+    canon = lambda x: ipaddress.ip_address(x.split("/")[0]).compressed
+    green = sorted({canon(v["address"]) for t, e in nets.items() if t.endswith("_GT")
+                    for v in e.get("values") or [] if "address" in v})
+    owner = {canon(v["address"]): t for t, e in hm.items()
+             if isinstance(e, dict) and "alias_of" not in e
+             for v in (nets.get(t) or {}).get("values") or []
+             if "address" in v and "/" not in v["address"]}
+    con = duckdb.connect()
+    con.execute("create table green(ip varchar)")
+    con.executemany("insert into green values (?)", [(g,) for g in green])
+    rows = con.execute(f"""
+        with f as (select protocol, dst_ip, dst_port, timestamp from {flow_rows(flows, rule['window'])}
+                    where responded and protocol in ('tcp', 'udp')
+                      and src_ip in (select ip from green))
+        select protocol, dst_ip, dst_port,
+               list(distinct cast(floor((timestamp - {start}) / 3600) as int)) hrs,
+               count(*) n
+          from f group by all""").fetchall()
+    per = collections.defaultdict(lambda: [set(), 0])
+    for proto, dst, port, hrs, n in rows:
+        host = owner.get(canon(dst))
+        if host:
+            per[(host, proto, int(port))][0].update(hrs)
+            per[(host, proto, int(port))][1] += n
+    doc, management = {}, 0
+    for (host, proto, port), (hrs, n) in sorted(per.items()):
+        if (proto, port) in mgmt:
+            management += 1
+            continue
+        doc.setdefault(host, {})[f"{proto}/{port}"] = (
+            f"assumed: green-team activity, {n} answered flows in {len(hrs)} of "
+            f"{hours} hours of {rule['window']}")
+    out.with_name("scored.yml").write_text(
+        "# Derived from the flows by assumptions.py, under the rule in\n"
+        "# assumptions.yml `scored`: an assumption about what the site scores,\n"
+        "# not its scoring configuration, which the dataset does not record.\n"
+        "# Rewritten on every run; edit the rule, not this file.\n"
+        + yaml.safe_dump(doc, sort_keys=True, width=200))
+    print(f"\nscored: {sum(map(len, doc.values()))} ports on {len(doc)} hosts answered "
+          f"a green-team host in {rule['window']}; {management} management ports "
+          f"left to the management sources -> {out.with_name('scored.yml')}")
 
 
 def check(flows, filled, out, defs, hm, window=None):

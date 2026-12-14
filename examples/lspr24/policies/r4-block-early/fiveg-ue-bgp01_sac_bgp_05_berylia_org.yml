@@ -4,55 +4,53 @@
 metadata:
   host: fiveg-ue-bgp01
   zone: bgp_sac_8
-  variant: 'r4-block-early (learn: flows --window night) — services with no observed
-    client are removed, not merely narrowed'
 filters:
-- header:
-    targets:
-      nftables: mixed input DROP noverbose
-  terms:
+  - header:
+      targets:
+        nftables: mixed input DROP noverbose
+    terms:
 
 # [auto] 900 flows total | 900 hits: BGP_INT_GT (10.5.13.250) [never answered] | via: SSH/tcp/22
 # [auto] kept, declared by the site's heuristics: MGMT_HOSTS
-  - name: allow-tcp-SSH
-    protocol: tcp
-    destination-port: SSH
-    action: accept
-    source-address:      # was: MGMT_HOSTS
-    - BGP_INT_GT
-    - MGMT_HOSTS
+      - name: allow-tcp-SSH
+        protocol: tcp
+        destination-port: SSH
+        action: accept
+        source-address:  # was: MGMT_HOSTS
+          - BGP_INT_GT
+          - MGMT_HOSTS
 
 # [auto] no flows observed in window — source unchanged
-  - name: allow-loopback
-    source-address: LOOPBACK
-    action: accept
+      - name: allow-loopback
+        source-address: LOOPBACK
+        action: accept
 
 # [auto] no flows observed in window — source unchanged
-  - name: allow-icmp
-    protocol: icmp
-    action: accept
+      - name: allow-icmp
+        protocol: icmp
+        action: accept
 
 # [auto] no flows observed in window — source unchanged
-  - name: allow-icmpv6
-    protocol: icmpv6
-    action: accept
-  - name: drop-ANY
-    action: deny
-    counter: drop-ANY
+      - name: allow-icmpv6
+        protocol: icmpv6
+        action: accept
+      - name: drop-ANY
+        action: deny
+        counter: drop-ANY
 
-- header:
-    targets:
-      nftables: mixed output noverbose
-  terms:
-  - name: allow-loopback
-    action: accept
-    source-address: LOOPBACK
-  - name: allow-icmp
-    action: accept
-    protocol: icmp
-  - name: allow-icmpv6
-    action: accept
-    protocol: icmpv6
+  - header:
+      targets:
+        nftables: mixed output noverbose
+    terms:
+      - name: allow-loopback
+        action: accept
+        source-address: LOOPBACK
+      - name: allow-icmp
+        action: accept
+        protocol: icmp
+      - name: allow-icmpv6
+        action: accept
+        protocol: icmpv6
 # [auto] no egress flows observed — placeholder kept
-  - name: allow-ANY
-    action: accept
+      - name: allow-ANY
+        action: accept

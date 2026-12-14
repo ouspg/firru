@@ -19,6 +19,12 @@ filters:
     action: accept
     source-address: ANY
     comment: 3 sources answered, 1 not
+  - name: allow-tcp-RDP
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    comment: every one of 1 sources was answered
   - name: allow-tcp-HTTP-ALT
     protocol: tcp
     destination-port: HTTP-ALT

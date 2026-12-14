@@ -1,0 +1,297 @@
+# Derived from the flows by assumptions.py, under the rule in
+# assumptions.yml `scored`: an assumption about what the site scores,
+# not its scoring configuration, which the dataset does not record.
+# Rewritten on every run; edit the rule, not this file.
+access_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6050 answered flows in 22 of 22 hours of d1+night'
+adfs_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 3001 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 3002 answered flows in 22 of 22 hours of d1+night'
+alert-system_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6017 answered flows in 22 of 22 hours of d1+night'
+av_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6829 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6019 answered flows in 22 of 22 hours of d1+night'
+borderguard_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 5999 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6008 answered flows in 22 of 22 hours of d1+night'
+cloakkey_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6089 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6003 answered flows in 22 of 22 hours of d1+night'
+code_baf_05_berylia_org:
+  tcp/21: 'assumed: green-team activity, 13073 answered flows in 22 of 22 hours of d1+night'
+  tcp/443: 'assumed: green-team activity, 6000 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6008 answered flows in 22 of 22 hours of d1+night'
+cyberdev_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 2915 answered flows in 11 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 2921 answered flows in 11 of 22 hours of d1+night'
+dc1_int_baf_05_berylia_org:
+  tcp/135: 'assumed: green-team activity, 3896 answered flows in 22 of 22 hours of d1+night'
+  tcp/3268: 'assumed: green-team activity, 3900 answered flows in 22 of 22 hours of d1+night'
+  tcp/3269: 'assumed: green-team activity, 3898 answered flows in 22 of 22 hours of d1+night'
+  tcp/389: 'assumed: green-team activity, 3897 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 5396 answered flows in 22 of 22 hours of d1+night'
+  tcp/464: 'assumed: green-team activity, 3896 answered flows in 22 of 22 hours of d1+night'
+  tcp/636: 'assumed: green-team activity, 3898 answered flows in 22 of 22 hours of d1+night'
+  tcp/88: 'assumed: green-team activity, 3898 answered flows in 22 of 22 hours of d1+night'
+  udp/123: 'assumed: green-team activity, 3897 answered flows in 22 of 22 hours of d1+night'
+  udp/53: 'assumed: green-team activity, 226586 answered flows in 22 of 22 hours of d1+night'
+dc1_int_beg_05_berylia_org:
+  tcp/134: 'assumed: green-team activity, 2025 answered flows in 22 of 22 hours of d1+night'
+  tcp/135: 'assumed: green-team activity, 3038 answered flows in 22 of 22 hours of d1+night'
+  tcp/3268: 'assumed: green-team activity, 4900 answered flows in 22 of 22 hours of d1+night'
+  tcp/389: 'assumed: green-team activity, 3937 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 7060 answered flows in 22 of 22 hours of d1+night'
+  tcp/636: 'assumed: green-team activity, 3937 answered flows in 22 of 22 hours of d1+night'
+  tcp/88: 'assumed: green-team activity, 3940 answered flows in 22 of 22 hours of d1+night'
+  udp/123: 'assumed: green-team activity, 7994 answered flows in 22 of 22 hours of d1+night'
+  udp/53: 'assumed: green-team activity, 312174 answered flows in 22 of 22 hours of d1+night'
+dc2_int_baf_05_berylia_org:
+  tcp/135: 'assumed: green-team activity, 3895 answered flows in 22 of 22 hours of d1+night'
+  tcp/3268: 'assumed: green-team activity, 3895 answered flows in 22 of 22 hours of d1+night'
+  tcp/3269: 'assumed: green-team activity, 3900 answered flows in 22 of 22 hours of d1+night'
+  tcp/389: 'assumed: green-team activity, 3900 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 5398 answered flows in 22 of 22 hours of d1+night'
+  tcp/464: 'assumed: green-team activity, 3898 answered flows in 22 of 22 hours of d1+night'
+  tcp/636: 'assumed: green-team activity, 3897 answered flows in 22 of 22 hours of d1+night'
+  tcp/88: 'assumed: green-team activity, 3898 answered flows in 22 of 22 hours of d1+night'
+  udp/123: 'assumed: green-team activity, 3897 answered flows in 22 of 22 hours of d1+night'
+  udp/53: 'assumed: green-team activity, 23713 answered flows in 22 of 22 hours of d1+night'
+dc2_int_beg_05_berylia_org:
+  tcp/134: 'assumed: green-team activity, 2030 answered flows in 22 of 22 hours of d1+night'
+  tcp/135: 'assumed: green-team activity, 3034 answered flows in 22 of 22 hours of d1+night'
+  tcp/3268: 'assumed: green-team activity, 4903 answered flows in 22 of 22 hours of d1+night'
+  tcp/389: 'assumed: green-team activity, 3934 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 7064 answered flows in 22 of 22 hours of d1+night'
+  tcp/636: 'assumed: green-team activity, 3936 answered flows in 22 of 22 hours of d1+night'
+  tcp/88: 'assumed: green-team activity, 3937 answered flows in 22 of 22 hours of d1+night'
+  udp/123: 'assumed: green-team activity, 7995 answered flows in 22 of 22 hours of d1+night'
+  udp/53: 'assumed: green-team activity, 34609 answered flows in 22 of 22 hours of d1+night'
+devops_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6003 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6004 answered flows in 22 of 22 hours of d1+night'
+elearning_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6000 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6203 answered flows in 22 of 22 hours of d1+night'
+entry_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6000 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6007 answered flows in 22 of 22 hours of d1+night'
+files_int_baf_05_berylia_org:
+  tcp/135: 'assumed: green-team activity, 3002 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 4503 answered flows in 22 of 22 hours of d1+night'
+fiveg-webui_sac_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 992 answered flows in 9 of 22 hours of d1+night'
+gas-historian_beg_05_berylia_org:
+  tcp/3306: 'assumed: green-team activity, 147 answered flows in 3 of 22 hours of d1+night'
+  tcp/8080: 'assumed: green-team activity, 281 answered flows in 3 of 22 hours of d1+night'
+gas-hmi_beg_05_berylia_org:
+  tcp/12349: 'assumed: green-team activity, 2076 answered flows in 16 of 22 hours of d1+night'
+  tcp/3000: 'assumed: green-team activity, 2077 answered flows in 16 of 22 hours of d1+night'
+  tcp/8000: 'assumed: green-team activity, 2077 answered flows in 16 of 22 hours of d1+night'
+hq-gsc01_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3022 answered flows in 22 of 22 hours of d1+night'
+hq-gsc02_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3017 answered flows in 22 of 22 hours of d1+night'
+hq-gsc03_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3013 answered flows in 22 of 22 hours of d1+night'
+hq-gsc04_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3018 answered flows in 22 of 22 hours of d1+night'
+hq-gsc05_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3023 answered flows in 22 of 22 hours of d1+night'
+hq-gsc06_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3020 answered flows in 22 of 22 hours of d1+night'
+hq-gsc07_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3030 answered flows in 22 of 22 hours of d1+night'
+hq-gsc08_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3023 answered flows in 22 of 22 hours of d1+night'
+hq-gsc09_bgp_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 3009 answered flows in 22 of 22 hours of d1+night'
+imagery_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 5104 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 5115 answered flows in 22 of 22 hours of d1+night'
+incident-report_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 8999 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 9004 answered flows in 22 of 22 hours of d1+night'
+inventory_beg_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6067 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6092 answered flows in 22 of 22 hours of d1+night'
+k8s-control-plane_beg_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 28951 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 29024 answered flows in 22 of 22 hours of d1+night'
+keycloak_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6003 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 5998 answered flows in 22 of 22 hours of d1+night'
+lemonldapng_int_beg_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6070 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6103 answered flows in 22 of 22 hours of d1+night'
+lims_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6000 answered flows in 22 of 22 hours of d1+night'
+mail_beg_05_berylia_org:
+  tcp/25: 'assumed: green-team activity, 1894 answered flows in 9 of 22 hours of d1+night'
+  tcp/443: 'assumed: green-team activity, 3750 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 1703 answered flows in 7 of 22 hours of d1+night'
+  tcp/465: 'assumed: green-team activity, 1895 answered flows in 9 of 22 hours of d1+night'
+  tcp/587: 'assumed: green-team activity, 1894 answered flows in 9 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 3748 answered flows in 22 of 22 hours of d1+night'
+mail_int_baf_05_berylia_org:
+  tcp/25: 'assumed: green-team activity, 3888 answered flows in 22 of 22 hours of d1+night'
+  tcp/443: 'assumed: green-team activity, 2991 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 1494 answered flows in 22 of 22 hours of d1+night'
+  tcp/465: 'assumed: green-team activity, 2990 answered flows in 22 of 22 hours of d1+night'
+  tcp/587: 'assumed: green-team activity, 2993 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 2991 answered flows in 22 of 22 hours of d1+night'
+maintenance_beg_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6068 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6084 answered flows in 22 of 22 hours of d1+night'
+map-ads_baf_05_berylia_org:
+  tcp/8080: 'assumed: green-team activity, 448 answered flows in 7 of 22 hours of d1+night'
+mcs_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 9006 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 3001 answered flows in 22 of 22 hours of d1+night'
+news_beg_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6069 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6071 answered flows in 22 of 22 hours of d1+night'
+nextcloud_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6004 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6002 answered flows in 22 of 22 hours of d1+night'
+ns1_baf_05_berylia_org:
+  tcp/53: 'assumed: green-team activity, 5111 answered flows in 22 of 22 hours of d1+night'
+  udp/53: 'assumed: green-team activity, 5116 answered flows in 22 of 22 hours of d1+night'
+ns1_beg_05_berylia_org:
+  udp/53: 'assumed: green-team activity, 4440 answered flows in 22 of 22 hours of d1+night'
+ns2_baf_05_berylia_org:
+  tcp/53: 'assumed: green-team activity, 5113 answered flows in 22 of 22 hours of d1+night'
+  udp/53: 'assumed: green-team activity, 5116 answered flows in 22 of 22 hours of d1+night'
+ns2_beg_05_berylia_org:
+  udp/53: 'assumed: green-team activity, 4437 answered flows in 22 of 22 hours of d1+night'
+owncloud_beg_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6073 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 844 answered flows in 7 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6068 answered flows in 22 of 22 hours of d1+night'
+passengers_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6007 answered flows in 22 of 22 hours of d1+night'
+personnel_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6045 answered flows in 22 of 22 hours of d1+night'
+salt-master_beg_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 1879 answered flows in 22 of 22 hours of d1+night'
+  tcp/4505: 'assumed: green-team activity, 1104 answered flows in 9 of 22 hours of d1+night'
+  tcp/4506: 'assumed: green-team activity, 1106 answered flows in 9 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 1881 answered flows in 22 of 22 hours of d1+night'
+  tcp/9999: 'assumed: green-team activity, 1108 answered flows in 9 of 22 hours of d1+night'
+search_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6013 answered flows in 22 of 22 hours of d1+night'
+service-portal_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6008 answered flows in 22 of 22 hours of d1+night'
+sp_int_baf_05_berylia_org:
+  tcp/444: 'assumed: green-team activity, 2993 answered flows in 22 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 1497 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 2993 answered flows in 22 of 22 hours of d1+night'
+sql_int_baf_05_berylia_org:
+  tcp/1433: 'assumed: green-team activity, 895 answered flows in 7 of 22 hours of d1+night'
+  tcp/445: 'assumed: green-team activity, 1947 answered flows in 22 of 22 hours of d1+night'
+ticketdesk_int_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 5997 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6014 answered flows in 22 of 22 hours of d1+night'
+translator_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6008 answered flows in 22 of 22 hours of d1+night'
+vaccination_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6005 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6074 answered flows in 22 of 22 hours of d1+night'
+visitor_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 5999 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6026 answered flows in 22 of 22 hours of d1+night'
+wap_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 3001 answered flows in 22 of 22 hours of d1+night'
+whistleblowhub_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6000 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6033 answered flows in 22 of 22 hours of d1+night'
+ws1-baf01_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1494 answered flows in 22 of 22 hours of d1+night'
+ws1-baf02_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1493 answered flows in 22 of 22 hours of d1+night'
+ws1-baf03_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1492 answered flows in 22 of 22 hours of d1+night'
+ws1-baf04_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1492 answered flows in 22 of 22 hours of d1+night'
+ws1-baf05_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1493 answered flows in 22 of 22 hours of d1+night'
+ws1-beg01_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws1-beg02_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws1-beg03_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws1-beg04_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 2001 answered flows in 22 of 22 hours of d1+night'
+ws1-beg05_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 2000 answered flows in 22 of 22 hours of d1+night'
+ws2-baf01_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1502 answered flows in 22 of 22 hours of d1+night'
+ws2-baf02_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1501 answered flows in 22 of 22 hours of d1+night'
+ws2-baf03_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1501 answered flows in 22 of 22 hours of d1+night'
+ws2-baf04_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1500 answered flows in 22 of 22 hours of d1+night'
+ws2-baf05_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1501 answered flows in 22 of 22 hours of d1+night'
+ws2-beg01_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 2000 answered flows in 22 of 22 hours of d1+night'
+ws2-beg02_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws2-beg03_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 2000 answered flows in 22 of 22 hours of d1+night'
+ws2-beg04_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 2000 answered flows in 22 of 22 hours of d1+night'
+ws2-beg05_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws3-baf01_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1420 answered flows in 21 of 22 hours of d1+night'
+ws3-baf02_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1493 answered flows in 22 of 22 hours of d1+night'
+ws3-baf03_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1492 answered flows in 22 of 22 hours of d1+night'
+ws3-baf04_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1423 answered flows in 21 of 22 hours of d1+night'
+ws3-baf05_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1493 answered flows in 22 of 22 hours of d1+night'
+ws3-beg01_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1560 answered flows in 16 of 22 hours of d1+night'
+ws3-beg02_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1084 answered flows in 9 of 22 hours of d1+night'
+ws3-beg03_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1496 answered flows in 15 of 22 hours of d1+night'
+ws3-beg04_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1292 answered flows in 12 of 22 hours of d1+night'
+ws3-beg05_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1317 answered flows in 13 of 22 hours of d1+night'
+ws4-beg01_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws4-beg02_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws4-beg03_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1999 answered flows in 22 of 22 hours of d1+night'
+ws4-beg04_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1998 answered flows in 22 of 22 hours of d1+night'
+ws4-beg05_int_beg_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 2000 answered flows in 22 of 22 hours of d1+night'
+wsus_int_baf_05_berylia_org:
+  tcp/445: 'assumed: green-team activity, 1501 answered flows in 22 of 22 hours of d1+night'
+  tcp/8530: 'assumed: green-team activity, 3898 answered flows in 22 of 22 hours of d1+night'
+www_baf_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 5805 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 5813 answered flows in 22 of 22 hours of d1+night'
+www_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 6003 answered flows in 22 of 22 hours of d1+night'
+  tcp/80: 'assumed: green-team activity, 6006 answered flows in 22 of 22 hours of d1+night'
+xroad-securityserver_bgp_05_berylia_org:
+  tcp/443: 'assumed: green-team activity, 3001 answered flows in 22 of 22 hours of d1+night'
+  tcp/5588: 'assumed: green-team activity, 3020 answered flows in 22 of 22 hours of d1+night'

@@ -42,7 +42,10 @@ filters:
         protocol: tcp
         destination-port: VNC
         action: accept
-        source-address: ANY
+        source-address:
+          - BGP_20_GT
+          - BGP_20_MGMT
+          - MGMT_HOSTS
 # [auto] IPv4 10.5.20.12/32 (docker-proxy) | IPv6 2a07:1182:5:f20::1/128 (docker-proxy)
 # [auto] unexpected owner: HTTP-ALT forwarded by docker-proxy; the service is behind it; expected nginx, apache2, httpd, caddy, haproxy, traefik, +5 more
       - name: allow-tcp-HTTP-ALT

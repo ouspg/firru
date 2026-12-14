@@ -80,17 +80,17 @@ filters:
         protocol: tcp
         destination-port: DNS-TCP
         action: accept
-# [auto] 4406 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (4406 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 4406 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 882 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (882 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 882 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 42544 hits: EXTERNAL (100.95.95.4, 2a07:1181:95:95::4) [never answered]
 # [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 100.95.95.4/32 (31329 hits), 2a07:1181:95:95::4/128 (11215 hits) -- 1 of 2 sit in one group, so a named group would cover most of this

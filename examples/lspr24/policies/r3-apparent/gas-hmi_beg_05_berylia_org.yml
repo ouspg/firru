@@ -19,6 +19,12 @@ filters:
     action: accept
     source-address: ANY
     comment: every one of 3 sources was answered
+  - name: allow-tcp-RDP
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    comment: every one of 1 sources was answered
   - name: allow-tcp-TCP_8000
     protocol: tcp
     destination-port: TCP_8000

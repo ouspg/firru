@@ -46,11 +46,13 @@ filters:
   - name: egress-TCP_1514-shared
     protocol: tcp
     destination-port: TCP_1514
+    destination-address: siem-server
     action: accept
     source-address: cctv-ai-monitor_int_bgp_05_berylia_org ws6-m365_int_bgp_05_berylia_org
   - name: egress-TCP_1515-shared
     protocol: tcp
     destination-port: TCP_1515
+    destination-address: siem-server
     action: accept
     source-address: cctv-ai-monitor_int_bgp_05_berylia_org ws6-m365_int_bgp_05_berylia_org
   - name: egress-DNS-UDP-shared

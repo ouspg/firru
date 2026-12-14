@@ -1,6 +1,6 @@
 # firru propose output — review and copy changes to policies/r1-synthesized/mail_int_baf_05_berylia_org.yml
 # Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:59Z
-# Source suggestions changed: 7 | Log-drop candidates: 20
+# Source suggestions changed: 1 | Log-drop candidates: 20
 metadata:
   host: mail
   zone: baf_int
@@ -9,48 +9,6 @@ filters:
       targets:
         windows_advfirewall: in mixed block
     terms:
-
-# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [4 unanswered] | via: SMTP/tcp/25
-      - name: allow-tcp-SMTP
-        protocol: tcp
-        destination-port: SMTP
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [5 unanswered] | via: HTTP/tcp/80
-      - name: allow-tcp-HTTP
-        protocol: tcp
-        destination-port: HTTP
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: HTTPS/tcp/443
-      - name: allow-tcp-HTTPS
-        protocol: tcp
-        destination-port: HTTPS
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 898 flows total | 898 hits: BAF_INT_GT (2a07:1182:5:11::250) | via: WINDOWS-SMB/tcp/445
-      - name: allow-tcp-WINDOWS-SMB
-        protocol: tcp
-        destination-port: WINDOWS-SMB
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1798 flows total | 1798 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: SMTPS/tcp/465
-      - name: allow-tcp-SMTPS
-        protocol: tcp
-        destination-port: SMTPS
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
-
-# [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [4 unanswered] | via: SMTP-SUBMIT/tcp/587
-      - name: allow-tcp-SMTP-SUBMIT
-        protocol: tcp
-        destination-port: SMTP-SUBMIT
-        action: accept
-        source-address: BAF_INT_GT  # was: ANY
 
 # [auto] 312 flows total | 279 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2) | 33 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3) | via: WINDOWS-RPC-DYNAMIC/tcp/54205,59047,64034,49563,54105
       - name: allow-tcp-WINDOWS-RPC-DYNAMIC
@@ -82,6 +40,22 @@ filters:
           - BAF_INT_MGMT
           - MGMT_HOSTS
 
+# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [4 unanswered] | via: SMTP/tcp/25
+# [auto] pinned, the site scores tcp/25 (assumed: green-team activity, 3888 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-SMTP
+        protocol: tcp
+        destination-port: SMTP
+        action: accept
+        source-address: ANY
+
+# [auto] 1799 flows total | 1799 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [5 unanswered] | via: HTTP/tcp/80
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 2991 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-HTTP
+        protocol: tcp
+        destination-port: HTTP
+        action: accept
+        source-address: ANY
+
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: allow-tcp-TCP_81
         protocol: tcp
@@ -104,6 +78,14 @@ filters:
         source-address:
           - BAF_INT_HOSTS
 
+# [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: HTTPS/tcp/443
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 2991 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-HTTPS
+        protocol: tcp
+        destination-port: HTTPS
+        action: accept
+        source-address: ANY
+
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: allow-tcp-TCP_444
         protocol: tcp
@@ -111,10 +93,34 @@ filters:
         action: accept
         source-address: ANY
 
+# [auto] 898 flows total | 898 hits: BAF_INT_GT (2a07:1182:5:11::250) | via: WINDOWS-SMB/tcp/445
+# [auto] pinned, the site scores tcp/445 (assumed: green-team activity, 1494 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-WINDOWS-SMB
+        protocol: tcp
+        destination-port: WINDOWS-SMB
+        action: accept
+        source-address: ANY
+
+# [auto] 1798 flows total | 1798 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [5 unanswered] | via: SMTPS/tcp/465
+# [auto] pinned, the site scores tcp/465 (assumed: green-team activity, 2990 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-SMTPS
+        protocol: tcp
+        destination-port: SMTPS
+        action: accept
+        source-address: ANY
+
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: allow-tcp-MSEXCHANGEDELIVERY
         protocol: tcp
         destination-port: MSEXCHANGEDELIVERY
+        action: accept
+        source-address: ANY
+
+# [auto] 1800 flows total | 1800 hits: BAF_INT_GT (10.5.11.250, 2a07:1182:5:11::250) [4 unanswered] | via: SMTP-SUBMIT/tcp/587
+# [auto] pinned, the site scores tcp/587 (assumed: green-team activity, 2993 answered flows in 22 of 22 hours of d1+night) — source unchanged; tightening would set: BAF_INT_GT
+      - name: allow-tcp-SMTP-SUBMIT
+        protocol: tcp
+        destination-port: SMTP-SUBMIT
         action: accept
         source-address: ANY
 
@@ -317,17 +323,17 @@ filters:
           - dc1_int_baf_05_berylia_org
           - dc2_int_baf_05_berylia_org
         action: accept
-# [auto] 1871 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (1871 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 1871 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 373 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (373 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 373 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 890 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2) | 27 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3)
       - name: allow-tcp-WINDOWS-RPC-DYNAMI

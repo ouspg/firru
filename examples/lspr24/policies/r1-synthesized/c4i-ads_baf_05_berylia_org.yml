@@ -42,7 +42,10 @@ filters:
         protocol: tcp
         destination-port: VNC
         action: accept
-        source-address: ANY
+        source-address:
+          - BAF_15_GT
+          - BAF_15_MGMT
+          - MGMT_HOSTS
 # [auto] IPv4 0.0.0.0/0 (java) | IPv6 ::/0 (java)
       - name: allow-tcp-CEPH-OSD
         protocol: tcp

@@ -2448,7 +2448,7 @@
     "mgmt": "MGMT_HOSTS",
     "role": "workstation",
     "via": "asserted",
-    "zone": "beg",
+    "zone": "sinet",
     "zone_mgmt": null
   },
   "ws6-m365": {

@@ -25,5 +25,11 @@ filters:
     action: accept
     source-address: ANY
     comment: 19 sources answered, 12 not
+  - name: allow-tcp-WINDOWS-SMB
+    protocol: tcp
+    destination-port: WINDOWS-SMB
+    action: accept
+    source-address: ANY
+    comment: every one of 2 sources was answered
   - name: drop-ANY
     action: deny

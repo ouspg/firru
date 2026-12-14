@@ -1,0 +1,6 @@
+firru rm policies/r4-block-early/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_4532  # zero-evidence (0 flows)
+firru rm policies/r4-block-early/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_4533  # zero-evidence (0 flows)
+firru rm policies/r4-block-early/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-VNC  # zero-evidence (0 flows)
+firru rm policies/r4-block-early/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_9000  # zero-evidence (0 flows)
+firru rm policies/r4-block-early/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_19000  # zero-evidence (0 flows)
+firru rm policies/r4-block-early/hq-gsc07_bgp_05_berylia_org.yml allow-udp-NTP  # zero-evidence (0 flows)

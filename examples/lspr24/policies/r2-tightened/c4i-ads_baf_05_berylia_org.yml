@@ -69,7 +69,10 @@ filters:
         protocol: tcp
         destination-port: VNC
         action: accept
-        source-address: ANY
+        source-address:
+          - BAF_15_GT
+          - BAF_15_MGMT
+          - MGMT_HOSTS
 
 # [auto] no flows observed in window — source unchanged; log-drop candidate
       - name: allow-tcp-COCKPIT
@@ -199,17 +202,17 @@ filters:
         destination-port: HTTP-ALT
         destination-address: map-ads_baf_05_berylia_org
         action: accept
-# [auto] 283 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (283 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 283 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 56 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 5984 hits: EXTERNAL (100.95.95.4, 2a07:1181:95:95::4, 192.5.5.241, 192.36.148.17 and 20 more) [never answered]
 # [auto] ANY covers 24 unresolved dst: 24 addresses in 24 blocks, widest /4: 100.95.95.4/32 (2960 hits), 2a07:1181:95:95::4/128 (2958 hits), 2001::/20 (11 dst, 36 hits), 192.0.0.0/4 (11 dst, 30 hits) -- one group per address, so no summary narrows it and ANY stays

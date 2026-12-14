@@ -1,6 +1,6 @@
 metadata:
   host: ws5-m365
-  zone: beg
+  zone: sinet
 filters:
   - header:
       targets:

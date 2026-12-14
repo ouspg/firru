@@ -34,6 +34,27 @@ filters:
     action: accept
     source-address: ANY
     destination-address: adcs-beg_int_beg_05_berylia_org lemonldapng_int_beg_05_berylia_org
+# 15 sources answered, 1 not
+  - name: allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER-shared
+    protocol: tcp
+    destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+# every one of 5 sources was answered
+  - name: allow-tcp-WINDOWS-SMB-shared
+    protocol: tcp
+    destination-port: WINDOWS-SMB
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+# 1 sources answered, 1 not
+  - name: allow-tcp-RDP-shared
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
 # every one of 32 sources was answered
   - name: allow-tcp-DNS-TCP-shared
     protocol: tcp
@@ -59,6 +80,27 @@ filters:
   - name: allow-tcp-LDAPS-shared
     protocol: tcp
     destination-port: LDAPS
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+# every one of 14 sources was answered
+  - name: allow-tcp-LDAP-GC-shared
+    protocol: tcp
+    destination-port: LDAP-GC
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+# every one of 2 sources was answered
+  - name: allow-tcp-WINRM-HTTP-shared
+    protocol: tcp
+    destination-port: WINRM-HTTP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org
+# every one of 6 sources was answered
+  - name: allow-tcp-WINDOWS-AD-ADWS-shared
+    protocol: tcp
+    destination-port: WINDOWS-AD-ADWS
     action: accept
     source-address: ANY
     destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
@@ -97,6 +139,13 @@ filters:
     action: accept
     source-address: ANY
     destination-address: lemonldapng_int_beg_05_berylia_org
+# every one of 2 sources was answered
+  - name: allow-udp-RDP-shared
+    protocol: udp
+    destination-port: RDP
+    action: accept
+    source-address: ANY
+    destination-address: ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
 # Ghost host catch-all: drops traffic to IPs in beg_int_12 not matched by any allow term above.  All legitimate hosts should appear in policies/pol/ and be covered by explicit allow terms.
   - name: drop-ghost-hosts
     action: deny

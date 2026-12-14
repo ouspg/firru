@@ -11,33 +11,45 @@ filters:
     terms:
 
 # [auto] 1800 flows total | 1800 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) | via: HTTP/tcp/80
+# [auto] pinned, the site scores tcp/80 (assumed: green-team activity, 1881 answered flows in 22 of 22 hours of d1+night) — source kept, added what the window showed: BEG_INT_12_GT; tightening would set: BEG_INT_12_GT
       - name: allow-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
         action: accept
-        source-address: BEG_INT_12_GT  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - BEG_INT_12_GT
 
 # [auto] 1799 flows total | 1799 hits: BEG_INT_12_GT (2a07:1182:5:12::250, 10.5.12.250) | via: HTTPS/tcp/443
+# [auto] pinned, the site scores tcp/443 (assumed: green-team activity, 1879 answered flows in 22 of 22 hours of d1+night) — source kept, added what the window showed: BEG_INT_12_GT; tightening would set: BEG_INT_12_GT
       - name: allow-tcp-HTTPS
         protocol: tcp
         destination-port: HTTPS
         action: accept
-        source-address: BEG_INT_12_GT  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - BEG_INT_12_GT
 
 # [auto] 156 flows total | 156 hits: gas-maintenance-terminal_beg_05_berylia_org (10.5.17.150) | via: TCP_4505/tcp/4505
+# [auto] pinned, the site scores tcp/4505 (assumed: green-team activity, 1104 answered flows in 9 of 22 hours of d1+night) — source kept, added what the window showed: gas-maintenance-terminal_beg_05_berylia_org; tightening would set: gas-maintenance-terminal_beg_05_berylia_org
       - name: allow-tcp-TCP_4505
         protocol: tcp
         destination-port: TCP_4505
         action: accept
-        source-address: gas-maintenance-terminal_beg_05_berylia_org  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - gas-maintenance-terminal_beg_05_berylia_org
 
 # [auto] 457 flows total | 156 hits: gas-maintenance-terminal_beg_05_berylia_org (10.5.17.150) | 151 hits: gas-historian_beg_05_berylia_org (10.5.17.100) | 150 hits: gas-hmi_beg_05_berylia_org (10.5.17.111) | via: TCP_4506/tcp/4506
+# [auto] pinned, the site scores tcp/4506 (assumed: green-team activity, 1106 answered flows in 9 of 22 hours of d1+night) — source kept, added what the window showed: BEG_17_HOSTS; tightening would set: BEG_17_HOSTS
 # [auto] Note: BEG_17_HOSTS also permits: BEG_17_GT
       - name: allow-tcp-TCP_4506
         protocol: tcp
         destination-port: TCP_4506
         action: accept
-        source-address: BEG_17_HOSTS  # was: ANY_V4
+        source-address:  # was: ANY_V4
+          - ANY_V4
+          - BEG_17_HOSTS
 
 # [auto] no flows observed in window — source unchanged
       - name: allow-loopback
@@ -95,17 +107,17 @@ filters:
           - BEG_5_GT
           - beg_5
         action: accept
-# [auto] 284 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (284 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 284 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
+        destination-address: siem-server
         action: accept
-# [auto] 56 hits: EXTERNAL (100.100.108.30) [never answered]
-# [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.100.108.30/32 (56 hits) -- a single destination: name it or deny it, ANY is not the answer either way
+# [auto] 56 hits: siem-server (100.100.108.30) [never answered]
       - name: allow-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
+        destination-address: siem-server
         action: accept
 # [auto] 150 hits: gas-hmi_beg_05_berylia_org (10.5.17.111)
       - name: allow-tcp-WINDOWS-RPC-DYNAMI
