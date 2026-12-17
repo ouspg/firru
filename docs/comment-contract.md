@@ -82,6 +82,10 @@ The contract dictates the library, not taste:
 > for writing non-firru compile targets (nftables, VyOS, Calico, nmap), where
 > formatting is discarded anyway.
 
+`firru.policy.read_yaml` is the reader: PyYAML's libyaml loader, about 25x
+the round-trip loader, which is why read-only commands (`check`, `stance`)
+use it and only commands that write a policy back pay for round-trip.
+
 Doing everything with ruamel.yaml would not be *wrong*, just unnecessary — PyYAML is
 the lighter choice where comments are irrelevant. The one hard invariant:
 **never read a firru file with PyYAML and write the same file back.**

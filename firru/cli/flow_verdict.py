@@ -76,10 +76,9 @@ from datetime import datetime
 from ipaddress import ip_address, ip_network
 
 from firru.prefixes import PrefixTree
-import yaml
 
 from firru.policy import (DIR_IN, filter_directions, is_input_filter,
-                          is_transit_filter, target_names)
+                          is_transit_filter, read_yaml, target_names)
 from aerleon.lib import naming
 
 ANY_TOKENS = {"ANY", "INTERNET", "WORLD", "OFF_NET"}
@@ -87,13 +86,6 @@ ANY_TOKENS = {"ANY", "INTERNET", "WORLD", "OFF_NET"}
 # `ip saddr 0.0.0.0/0`, which an IPv6 packet never matches.
 FAMILY_ANY = {"ANY_V4": ip_network("0.0.0.0/0"), "ANY_V6": ip_network("::/0")}
 
-# libyaml where PyYAML was built with it: a run reads every policy in up to
-# three trees, and the pure-Python parser was a quarter of a short run.
-_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-
-
-def _load_yaml(stream):
-    return yaml.load(stream, Loader=_YAML_LOADER)
 
 
 # ---------------------------------------------------------------------------
@@ -267,7 +259,7 @@ def load_matcher_dir(pol_dir, defs):
         if "-netns" in base:
             continue
         try:
-            docs.append(_load_yaml(open(path)))
+            docs.append(read_yaml(open(path)))
         except Exception:
             continue
         names.append(base[:-4])
@@ -294,7 +286,7 @@ def collect_zones(pol_dir):
     zones = set()
     for path in sorted(glob.glob(os.path.join(pol_dir, "*.yml"))):
         try:
-            doc = _load_yaml(open(path))
+            doc = read_yaml(open(path))
         except Exception:
             continue
         z = ((doc or {}).get("metadata") or {}).get("zone")
@@ -437,7 +429,7 @@ class HistoryMatchers:
                 if "-netns" in base:
                     continue
                 try:
-                    docs.append(_load_yaml(self.reader.read(blob_sha)))
+                    docs.append(read_yaml(self.reader.read(blob_sha)))
                 except Exception:
                     continue
                 names.append(base.rsplit(".", 1)[0])

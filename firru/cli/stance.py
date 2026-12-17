@@ -18,8 +18,7 @@ import argparse
 import json
 import sys
 
-from ruamel.yaml import YAML
-
+from firru.policy import read_yaml
 from firru.stance import next_stage, policy_stances
 
 
@@ -27,11 +26,10 @@ def survey(paths):
     """``[{"policy", "stance": {side: stage}, "next": {side: stage|None}}]``,
     plus the paths that could not be read as ``[(path, reason)]``."""
     rows, failed = [], []
-    yaml = YAML(typ="safe")
     for path in paths:
         try:
             with open(path) as f:
-                doc = yaml.load(f)
+                doc = read_yaml(f)
         except Exception as e:                      # unreadable or not YAML
             failed.append((path, str(e).splitlines()[0] if str(e) else type(e).__name__))
             continue

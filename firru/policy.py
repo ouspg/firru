@@ -11,6 +11,18 @@ scored port folded into a group token still resolves to the same surface
 
 from functools import lru_cache
 
+import yaml
+
+# libyaml where PyYAML was built with it: about 25x the pure-Python parsers on
+# a site's policies. For reading only: it keeps no comments, so a file read
+# with it is never written back (docs/comment-contract.md).
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def read_yaml(stream):
+    """A YAML document as plain data, for reading."""
+    return yaml.load(stream, Loader=_YAML_LOADER)
+
 
 def _parse_entry(entry):
     """aerleon service entry '443/tcp' or '49152-65535/tcp' → (proto, lo, hi)."""

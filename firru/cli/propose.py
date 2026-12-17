@@ -45,7 +45,7 @@ from firru.cli.address_summarizer import (_default_asn_db, summarize,
 from firru.comments import TAG_AUTO, detached, tagged, set_term_comment, kept_comments_by_term
 from firru.site_profile import declared_sources, load_profile, scored_ports
 from firru.flows import Hits
-from firru.policy import DIR_IN, DIR_OUT, filter_directions
+from firru.policy import DIR_IN, DIR_OUT, filter_directions, read_yaml
 
 # ---------------------------------------------------------------------------
 # YAML setup
@@ -1258,8 +1258,9 @@ def add_flow_arguments(parser):
     add_window_arguments(parser)
 
 
-def open_flows(args, parser, *, need_arkime_auth=True):
+def open_flows(args, parser, *, need_arkime_auth=True, writes=True):
     """Resolve the flow source, the definitions and every host to read.
+    `writes=False` reads the policies as plain data (faster; no comments).
     Exits through `parser` on a usage error."""
     from firru.project import find, flows_for
     try:
@@ -1366,7 +1367,8 @@ def open_flows(args, parser, *, need_arkime_auth=True):
                 print(f"Policy file not found: {policy_path} — skipping", file=sys.stderr)
                 continue
             with open(policy_path) as f:
-                policy = yaml_handler.load(f)
+                # Round-trip only where the policy is written back.
+                policy = yaml_handler.load(f) if writes else read_yaml(f)
             host_token = policy.get("metadata", {}).get("host")
             # The file is named by the host's inventory token, which is unique;
             # metadata.host is the collector's label, which need not be (two
