@@ -29,6 +29,7 @@ policy refuses of them.
 import argparse
 import os
 import ipaddress
+from functools import lru_cache
 import json
 import sys
 from collections import Counter, defaultdict
@@ -408,12 +409,24 @@ _MULTICAST_NETS = [
     ipaddress.ip_network("255.255.255.255/32"),
 ]
 
+@lru_cache(maxsize=65536)
 def _is_broadcast_or_multicast(ip_str):
     try:
         addr = ipaddress.ip_address(ip_str)
         return any(addr in net for net in _MULTICAST_NETS) or addr.is_multicast
     except ValueError:
         return False
+
+
+@lru_cache(maxsize=None)
+def _port_service(defs, port, proto):
+    """The service name a (port, proto) buckets under, once per defs: an hour
+    of flows asks once per flow group, a million times for a busy hour."""
+    try:
+        svcs = defs.GetPortParents(port, proto)
+    except Exception:
+        return f"unknown-{proto}-{port}"
+    return svcs[0] if svcs else f"unknown-{proto}-{port}"
 
 
 def _count(bucket, peer, n, unanswered):
@@ -441,11 +454,7 @@ def _bucket_flow(flow, host_ips_set, defs, ingress, egress, ingress_ports, egres
     if proto in ("icmp", "icmpv6") or not dst_port:
         svc = proto.upper()
     else:
-        try:
-            svcs = defs.GetPortParents(dst_port, proto)
-            svc  = svcs[0] if svcs else f"unknown-{proto}-{dst_port}"
-        except Exception:
-            svc = f"unknown-{proto}-{dst_port}"
+        svc = _port_service(defs, dst_port, proto)
 
     if flow["dst_ip"] in host_ips_set:
         _count(ingress[(proto, svc)], flow["src_ip"], n, unanswered)
@@ -1345,7 +1354,7 @@ def open_flows(args, parser, *, need_arkime_auth=True, writes=True):
     ctx.window       = window
     ctx.window_label = window_label
     ctx.defs         = naming.Naming(args.defs)
-    ctx.annotator    = PolicyAnnotator(args.defs)
+    ctx.annotator    = PolicyAnnotator(args.defs, ctx.defs)
     # The site's own source policy and host metadata, as synth reads them, so
     # a declared source survives (declared_sources).
     ctx.profile      = load_profile(args.defs)

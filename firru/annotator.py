@@ -32,8 +32,11 @@ class PolicyAnnotator:
         'RFC1918', 'INET6', 'OFF_NET', 'INTERNAL', 'WORLD', 'BOGON',
     }
 
-    def __init__(self, defs_folder: str):
-        self.naming        = naming.Naming(defs_folder)
+    def __init__(self, defs_folder: str, defs=None):
+        # `defs`: a Naming the caller already parsed from defs_folder, shared
+        # rather than parsed twice. The annotator only reads it.
+        self.naming        = defs if defs is not None else naming.Naming(defs_folder)
+        self._ip_cache     = {}
         self.token_meta    = {}        # token -> {cidr: int, is_list: bool}
         self.pyt_v4        = PrefixTree(32)
         self.pyt_v6        = PrefixTree(128)
@@ -192,6 +195,17 @@ class PolicyAnnotator:
     # ------------------------------------------------------------------
 
     def annotate_ip(self, ip_str: str) -> dict:
+        """annotate_ip_uncached, once per address: a flow file names the same
+        addresses millions of times. The result is shared; do not modify it."""
+        try:
+            return self._ip_cache[ip_str]
+        except KeyError:
+            res = self._ip_cache[ip_str] = self.annotate_ip_uncached(ip_str)
+            return res
+        except TypeError:                 # an unhashable value: not an address
+            return self.annotate_ip_uncached(ip_str)
+
+    def annotate_ip_uncached(self, ip_str: str) -> dict:
         """
         Resolve an IP address to its aerleon token and parent groups.
 
