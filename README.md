@@ -171,8 +171,8 @@ Each takes `--help`.
   edit to one term, the commands `firru propose` and `firru diff -o sh`
   write. `firru mass` runs a stream of them in one
   process.
-- `firru merge-zones`: per-host policies into per-zone policy;
-  `aerleon-to-nftables` renders zones as nftables chain fragments.
+- `firru merge-zones`: per-host policies into per-zone policy, which
+  `aclgen` compiles like any other.
 - `nft-to-aerleon`: a running nftables ruleset back into policy YAML.
 - `audit-services`: the ports `def/` cannot name. `firru edit-services` adds
   or removes a service token; `firru annotate-services` refreshes the evidence

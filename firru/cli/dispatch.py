@@ -10,7 +10,7 @@ target — those live in separate commands:
 
     acquisition (ss/pcap/live -> JSON):  loot-listeners, audit-services,
                                          loot-flows, zeek-to-flows, ...
-    converters  (aerleon YAML -> target): aerleon-to-nftables, -calico, ...
+    converters  (aerleon YAML -> target): aerleon-to-bpf, ...
 
 Each verb delegates to its module's main(); `firru <verb> --help` shows that
 verb's own options.
@@ -86,7 +86,7 @@ Maintain definitions:
   baseline-synth     the stock-install records firru ships, from firru-os-baselines
 
 Converters (aerleon YAML -> target) and acquisition (ss/pcap -> JSON) are
-separate commands, e.g. aerleon-to-nftables, loot-listeners, audit-services.
+separate commands, e.g. aerleon-to-bpf, loot-listeners, audit-services.
 """
 
 

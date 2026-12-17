@@ -1461,7 +1461,7 @@ def main():
                              "window (the block-early bet: no client == drop it, log-drop as "
                              "the net). Needs --flows. Scored terms are emitted commented.")
     p_diff.add_argument("--zone-prefix", default=None,
-                        help="Chain-name prefix that aerleon-to-nftables added, stripped "
+                        help="Chain-name prefix to strip (a generator's zone or host prefix) "
                              "when a side is an `nft -j list ruleset` dump so term names "
                              "line up with the policy they were generated from. Without "
                              "it the drift reads as cosmetic on every term.")

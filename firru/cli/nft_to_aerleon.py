@@ -247,8 +247,8 @@ def main():
     p.add_argument("--defs", "-d", default="def", help="Aerleon definitions, for "
                                                        "naming addresses back")
     p.add_argument("--zone-prefix", default=None,
-                   help="Chain-name prefix added by aerleon-to-nftables, stripped "
-                        "so term names match the policy they came from")
+                   help="Chain-name prefix to strip (a generator's zone or host "
+                        "prefix), so term names match the policy they came from")
     p.add_argument("--host", default=None,
                    help="Hostname to record in metadata, so merge-zones "
                         "accepts the result")

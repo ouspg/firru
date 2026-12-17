@@ -8,12 +8,7 @@ is the one failure that matters, because it turns a firewall audit into a
 false clean bill.
 """
 
-import shutil
-import subprocess
 
-import pytest
-
-from firru.cli.aerleon_to_nftables import add_counters, drop_family_mismatch
 from firru.cli.nft_to_aerleon import convert
 from firru.nftparse import chains_with_rules, merge_rules, named_sets, parse_rule
 
@@ -155,50 +150,3 @@ def test_metadata_is_written_so_merge_zones_accepts_the_result():
     doc = {"nftables": [chain("c"), rule("c", [MATCH_DPORT, ACCEPT])]}
     policy, _ = convert(doc, defs=None, host="web1", zone="DMZ")
     assert policy["metadata"] == {"host": "web1", "zone": "DMZ"}
-
-
-def test_counters_go_before_the_verdict_and_not_on_chain_headers():
-    src = ("chain c {\n"
-           "    type filter hook input priority 0; policy drop;\n"
-           "    ip saddr 0.0.0.0/0 tcp dport 22 ct state new accept\n"
-           "    jump other\n"
-           "}\n")
-    out = add_counters(src)
-    assert "ct state new counter accept" in out
-    assert "policy drop;" in out and "counter policy" not in out
-    assert "    jump other" in out
-
-
-def test_an_icmp_match_on_a_v6_rule_is_dropped_because_it_will_not_load():
-    src = ("    ip daddr 10.0.0.1/32 ip protocol icmp ct state new accept\n"
-           "    ip6 daddr 2001:db8::1/128 ip protocol icmp ct state new accept\n")
-    out, dropped = drop_family_mismatch(src)
-    assert dropped == 1 and "ip6 daddr" not in out and "# dropped:" in out
-
-
-def test_an_icmpv6_match_on_a_v4_rule_is_dropped_because_it_can_never_match():
-    out, dropped = drop_family_mismatch(
-        "    ip daddr 10.0.0.1/32 meta l4proto icmpv6 accept\n")
-    assert dropped == 1 and "# dropped:" in out
-
-
-@pytest.mark.skipif(not shutil.which("nft") or not shutil.which("unshare"),
-                    reason="needs nft and unshare")
-def test_a_generated_ruleset_loads_into_a_real_kernel(tmp_path):
-    """The check the pipeline never ran. No root: unshare -rn is enough."""
-    src = ("chain allow-icmp {\n"
-           "    ip daddr 10.0.0.1/32 ip protocol icmp ct state new accept\n"
-           "    ip6 daddr 2001:db8::1/128 ip protocol icmp ct state new accept\n"
-           "}\n"
-           "chain root0 {\n"
-           "    type filter hook input priority 0; policy drop;\n"
-           "    jump allow-icmp\n"
-           "}\n")
-    fixed, _ = drop_family_mismatch(src)
-    path = tmp_path / "r.nft"
-    path.write_text("table inet filter {\n" + add_counters(fixed) + "}\n")
-    r = subprocess.run(["unshare", "-rn", "nft", "-f", str(path)],
-                       capture_output=True, text=True)
-    if "Operation not permitted" in r.stderr or "unshare failed" in r.stderr:
-        pytest.skip("user namespaces unavailable here")
-    assert r.returncode == 0, r.stderr

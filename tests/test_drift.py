@@ -61,7 +61,7 @@ def _dport(port):
 
 def _ruleset(exprs, chain="web1_ssh", policy="drop", packets=7):
     """An `nft -j list ruleset` document: one hooked base chain that jumps to
-    one generated per-term chain, which is the shape aerleon-to-nftables emits.
+    one generated per-term chain, prefixed by host.
     """
     return {"nftables": [
         {"chain": {"family": "inet", "table": "filter", "name": "input",
