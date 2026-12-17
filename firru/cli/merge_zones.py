@@ -632,8 +632,8 @@ def dump_zone_yaml(doc, stream):
     aclgen would compile them into the ruleset, where anyone who can list it
     reads them (and nftables refuses one over 128 characters).
     """
-    from ruyaml import YAML
-    from ruyaml.comments import CommentedMap, CommentedSeq
+    from ruamel.yaml import YAML
+    from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
     def convert(obj):
         if isinstance(obj, dict):

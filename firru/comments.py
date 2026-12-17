@@ -10,7 +10,7 @@ machine-owned line; an untagged line is human-authored and inviolable.
     # (untagged) authored by a human — never rewritten by a tool
 
 A generator rewrites only its own tag's lines and carries every other line
-forward unchanged. ruyaml stores the block of comment lines that visually
+forward unchanged. ruamel.yaml stores the block of comment lines that visually
 precede sequence item N as a trailing comment on item N-1's last key; the
 readers here hide that quirk.
 """
@@ -24,7 +24,7 @@ _TAG_RE = re.compile(r"^\[(\w+)\]\s?(.*)$")
 
 
 def _clean_lines(raw):
-    """Split a ruyaml-stored comment block into clean text (no '#', no indent)."""
+    """Split a ruamel.yaml-stored comment block into clean text (no '#', no indent)."""
     if not raw:
         return []
     out = []
@@ -66,7 +66,7 @@ def partition_comment(raw, owned=TAG_AUTO):
 def preceding_raw_comment(seq, idx):
     """
     Raw comment block stored for the lines that visually precede seq[idx], or
-    None. Hides ruyaml's "attach to previous sibling's last key" placement.
+    None. Hides ruamel.yaml's "attach to previous sibling's last key" placement.
     """
     if idx >= 1:
         prev = seq[idx - 1]
@@ -89,9 +89,9 @@ def preceding_raw_comment(seq, idx):
 def detached(term):
     """
     A shallow copy of ``term`` whose list values are copies too, without the
-    comments ruyaml hung on them.
+    comments ruamel.yaml hung on them.
 
-    ruyaml stores a comment written above a list item on the *previous* item's
+    ruamel.yaml stores a comment written above a list item on the *previous* item's
     last value: the `# [auto]` line above term B lives on term A's
     `source-address` list. `CommentedMap(term)` copies the map but shares the
     list, so a generator that rebuilds or reorders terms carried B's line along
@@ -99,7 +99,7 @@ def detached(term):
     regenerated or re-attached to their own term, so dropping them here loses
     nothing.
     """
-    from ruyaml.comments import CommentedMap, CommentedSeq
+    from ruamel.yaml.comments import CommentedMap, CommentedSeq
     out = CommentedMap(term)
     for key, value in out.items():
         if isinstance(value, CommentedSeq):

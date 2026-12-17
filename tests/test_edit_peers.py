@@ -3,7 +3,7 @@ and a line edits only what it names."""
 
 import argparse
 
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.edit import (cmd_add_destination, cmd_add_source, cmd_remove_destination,
                             cmd_remove_source, cmd_set_action)

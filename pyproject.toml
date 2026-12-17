@@ -17,7 +17,7 @@ dependencies = [
     "jc>=1.26.1",            # conntrack parser
     "duckdb>=1.1",           # the parquet flow store a project's firru.toml names
     "requests",
-    "ruyaml",
+    "ruamel.yaml>=0.18",
     "pyyaml",
 ]
 

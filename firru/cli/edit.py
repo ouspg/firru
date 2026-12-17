@@ -59,10 +59,10 @@ from collections import Counter, defaultdict
 from aerleon.lib import naming
 
 from firru.cli.naming_cache import cached_naming
-from ruyaml import YAML
-from ruyaml.comments import CommentedMap, CommentedSeq
-from ruyaml.error import CommentMark
-from ruyaml.tokens import CommentToken
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml.error import CommentMark
+from ruamel.yaml.tokens import CommentToken
 
 from firru.comments import partition_comment, preceding_raw_comment, set_term_comment
 from firru.policy import (
@@ -1120,7 +1120,7 @@ def cmd_add_term(args):
 def _detach_value_comments(term, field):
     """Raw comment text anchored on or inside the field's current value.
 
-    Replacing a value discards whatever ruyaml had attached to it: the EOL
+    Replacing a value discards whatever ruamel.yaml had attached to it: the EOL
     comment of a scalar, and any comment lines anchored to the items of a
     list — which is where a human line following the list (a scoring note,
     typically) actually lives. Harvest them before the swap so the contract's
@@ -1384,7 +1384,7 @@ _SCORE_MARKERS = ("scoring", "do not block", "[score]")
 def _scored_term_names(seq):
     """Names of terms carrying a human scoring / 'do not block' comment.
 
-    The comment trails the term it protects, so ruyaml stores it on this term's
+    The comment trails the term it protects, so ruamel.yaml stores it on this term's
     last key and it reads back as the block preceding the *next* term. Both that
     position and any comment attached to the term itself are scanned; the check
     is deliberately broad, because a false positive only makes a drop less

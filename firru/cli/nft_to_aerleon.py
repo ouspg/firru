@@ -42,8 +42,8 @@ import sys
 
 from collections import Counter
 
-from ruyaml import YAML
-from ruyaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from firru.comments import TAG_AUTO, set_term_comment, tagged
 from firru.nftparse import (_collapse, chains_with_rules, merge_rules,

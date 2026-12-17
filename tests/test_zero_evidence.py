@@ -7,7 +7,7 @@ import json
 import textwrap
 
 import pytest
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.edit import cmd_diff, cmd_rm
 

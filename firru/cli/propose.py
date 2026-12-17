@@ -35,8 +35,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from aerleon.lib import naming
-from ruyaml import YAML
-from ruyaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from firru.annotator import PolicyAnnotator
 from firru.arkime import ArkimeAPI, SESSION_FIELDS, process_flow

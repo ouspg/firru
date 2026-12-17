@@ -209,7 +209,7 @@ def test_expect_does_not_change_which_name_wins(defs, owners):
 
 def test_synthesis_puts_the_surprise_on_its_own_comment_line(defs, owners, expected):
     import io
-    from ruyaml import YAML
+    from ruamel.yaml import YAML
     from firru.cli.synth import synth_host
     data = {"metadata": {"hostname": "h1.example.org", "os": "linux"},
             "listen_ports": [{"protocol": "tcp", "port": 8080, "bind_address": "0.0.0.0/0",

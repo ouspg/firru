@@ -39,8 +39,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from aerleon.lib import naming
-from ruyaml import YAML
-from ruyaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from firru.ephemeral import (RANGE_TOKEN_FLOOR, ephemeral_for, is_ephemeral,
                              parse_range, range_for_os)
@@ -383,7 +383,7 @@ def build_policy(host_token, terms, os_type, host_meta, notes=(), generator=None
     # firewall -- so the term is inert there, and an inert term in a reviewable
     # artifact is noise. On Linux it is load-bearing: the input filter's policy
     # is DROP, so without an explicit accept, loopback traffic is dropped.
-    # Built twice rather than shared between the two filters. ruyaml emits an
+    # Built twice rather than shared between the two filters. ruamel.yaml emits an
     # anchor and an alias (`&id001` / `*id001`) for any object it sees more
     # than once, so reusing these dicts turns a readable policy into one where
     # the egress filter's terms are references the reader has to resolve by

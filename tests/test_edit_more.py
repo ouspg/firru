@@ -2,7 +2,7 @@ import argparse
 import textwrap
 
 from aerleon.lib import naming
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.edit import cmd_add_term, cmd_set_source, cmd_rm, cmd_diff
 

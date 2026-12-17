@@ -4,7 +4,7 @@ for the emitted edit scripts. Same input as `| sh`, comments and tags skipped.""
 import textwrap
 
 import pytest
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.mass import iter_commands, main as mass_main
 

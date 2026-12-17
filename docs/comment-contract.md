@@ -67,7 +67,7 @@ generator that rewrites a term's whole comment block — as `tighten` (now `prop
 with an unconditional `yaml_set_start_comment` — violates it and silently eats
 intent. The `firru.comments` helper is the shared implementation: it recovers
 each term's non-`[auto]` lines before a rebuild and re-attaches them, hiding
-ruyaml's quirk of storing a term's leading comment on the previous sibling.
+ruamel.yaml's quirk of storing a term's leading comment on the previous sibling.
 
 Once every generator honors it, both adoption flows below are safe *for the
 same reason*.
@@ -76,13 +76,13 @@ same reason*.
 
 The contract dictates the library, not taste:
 
-> **ruyaml** for any tool that emits or round-trips a human-facing firru YAML
+> **ruamel.yaml** for any tool that emits or round-trips a human-facing firru YAML
 > (pol, staged, def stubs) — only round-trip loading preserves the comments the
 > tags live in. **PyYAML** (`import yaml`) is fine for reading YAML as data and
 > for writing non-firru compile targets (nftables, VyOS, Calico, nmap), where
 > formatting is discarded anyway.
 
-Doing everything with ruyaml would not be *wrong*, just unnecessary — PyYAML is
+Doing everything with ruamel.yaml would not be *wrong*, just unnecessary — PyYAML is
 the lighter choice where comments are irrelevant. The one hard invariant:
 **never read a firru file with PyYAML and write the same file back.**
 `safe_load` silently drops every comment and tag, so a read-modify-write through
