@@ -219,6 +219,10 @@ aerleon-to-bpf --policy policies/pol/win1.yml --defs def
 `def/` nearest the policy, so `examples/fleet/expected/` can be read the same
 way.
 
+A host whose namespaces or containers share its address under policies of
+their own takes `--siblings policies/pol`: a port any of those policies
+accepts no longer trips the host's catch-all.
+
 ## 9. Keep checking
 
 Policy and practice drift apart: someone opens a port by hand, a package adds

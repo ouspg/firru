@@ -189,8 +189,16 @@ def _by_family(items):
     return [(fam, sub) for fam, sub in ((4, v4), (6, v6)) if sub]
 
 
-def _tcp_flags(family):
-    return "tcp[13]" if family == 4 else "ip6[53]"
+def _flags_eq(family, value):
+    """TCP flags test for one family. tcp[13] implies TCP; ip6[53] is a bare
+    byte offset, so the v6 arm also requires TCP as the next header
+    (ip6[6] == 6), or an ICMPv6 or UDP packet whose byte 53 happens to carry
+    those bits would match. The guard keeps the no-extension-header
+    assumption above: a packet with extension headers fails it, as it fails
+    libpcap's own tcp port primitive."""
+    if family == 4:
+        return f"tcp[13] & 0x12 == {value}"
+    return f"(ip6[6] == 6 and ip6[53] & 0x12 == {value})"
 
 
 def _family_nets(nets, family):
@@ -214,7 +222,7 @@ def bpf_tcp_syn(host_ips, port, allowed_nets):
     arms = []
     for fam, hosts in _by_family(host_ips):
         parts = [_bpf_dst_host(hosts), _bpf_port("tcp", port, "dst"),
-                 f"{_tcp_flags(fam)} & 0x12 == 0x02"]
+                 _flags_eq(fam, "0x02")]
         nets = _family_nets(allowed_nets, fam)
         if _admits_family(nets):
             continue
@@ -229,7 +237,7 @@ def bpf_tcp_synack(host_ips, port, allowed_nets):
     arms = []
     for fam, hosts in _by_family(host_ips):
         parts = [_bpf_src_host(hosts), _bpf_port("tcp", port, "src"),
-                 f"{_tcp_flags(fam)} & 0x12 == 0x12"]
+                 _flags_eq(fam, "0x12")]
         nets = _family_nets(allowed_nets, fam)
         if _admits_family(nets):
             continue
@@ -333,15 +341,14 @@ def bpf_uncovered(host_ips, covered_tcp, covered_udp):
     for fam, hosts in _by_family(host_ips):
         dst = _bpf_dst_host(hosts)
         src = _bpf_src_host(hosts)
-        flags = _tcp_flags(fam)
         if covered_tcp:
             not_dst = " or ".join(_bpf_port_exprs("tcp", covered_tcp, "dst"))
             not_src = " or ".join(_bpf_port_exprs("tcp", covered_tcp, "src"))
-            exprs.append(f"({dst} and {flags} & 0x12 == 0x02 and not ({not_dst}))")  # SYN in
-            exprs.append(f"({src} and {flags} & 0x12 == 0x12 and not ({not_src}))")  # SYN-ACK out
+            exprs.append(f"({dst} and {_flags_eq(fam, '0x02')} and not ({not_dst}))")  # SYN in
+            exprs.append(f"({src} and {_flags_eq(fam, '0x12')} and not ({not_src}))")  # SYN-ACK out
         else:
-            exprs.append(f"({dst} and {flags} & 0x12 == 0x02)")
-            exprs.append(f"({src} and {flags} & 0x12 == 0x12)")
+            exprs.append(f"({dst} and {_flags_eq(fam, '0x02')})")
+            exprs.append(f"({src} and {_flags_eq(fam, '0x12')})")
     # UDP needs no flags byte, so no family split: port primitives match both.
     src_all = _bpf_src_host(host_ips)
     if covered_udp:
@@ -434,7 +441,7 @@ def arkime_uncovered(host_ips, covered_tcp, covered_udp):
 # Core: walk policy and generate filters
 # ---------------------------------------------------------------------------
 
-def generate_filters(policy, defs, default_host_ips):
+def generate_filters(policy, defs, default_host_ips, extra_covered=None):
     """
     Returns list of dicts:
         name, comment, bpf, arkime
@@ -443,10 +450,13 @@ def generate_filters(policy, defs, default_host_ips):
     to default_host_ips (resolved from metadata.host). This makes zone files
     work correctly: each term names its target hosts via destination-address.
 
-    Last entry is always the "uncovered ports" catch-all.
+    Last entry is always the "uncovered ports" catch-all. extra_covered,
+    (tcp_ports, udp_ports), adds ports that other policies on the same
+    address accept (see sibling_coverage), so the catch-all does not fire on
+    a port this policy leaves to them.
     """
-    covered_tcp    = set()
-    covered_udp    = set()
+    covered_tcp    = set(extra_covered[0]) if extra_covered else set()
+    covered_udp    = set(extra_covered[1]) if extra_covered else set()
     all_host_ips   = set()   # union across all terms, for the catch-all
     results        = []
 
@@ -561,6 +571,35 @@ def generate_filters(policy, defs, default_host_ips):
     })
 
     return results
+
+
+def _policy_host_ips(policy, defs):
+    host_token = policy.get("metadata", {}).get("host")
+    return get_host_ips(host_token, defs) if host_token else []
+
+
+def sibling_coverage(policy_path, sibling_dir, defs, host_ips):
+    """Ports accepted by the other policies in sibling_dir that share an
+    address with this one: a host and its network namespaces or containers
+    often do. Each policy alone would call the others' ports uncovered, and
+    its catch-all would fire on traffic a sibling admits. Returns
+    (tcp_ports, udp_ports, sibling_names)."""
+    mine = set(host_ips)
+    tcp, udp, names = set(), set(), []
+    for other in sorted(Path(sibling_dir).glob("*.yml")):
+        if other.resolve() == Path(policy_path).resolve():
+            continue
+        with open(other) as f:
+            pol = yaml_handler.load(f) or {}
+        ips = _policy_host_ips(pol, defs)
+        results = generate_filters(pol, defs, ips)
+        catch = results[-1] if results and results[-1]["name"] == "uncovered-ports" else None
+        if not catch or not mine & set(catch["host_ips"]):
+            continue
+        tcp |= catch["covered_tcp"]
+        udp |= catch["covered_udp"]
+        names.append(other.stem)
+    return tcp, udp, names
 
 
 # ---------------------------------------------------------------------------
@@ -697,6 +736,10 @@ Examples:
                              "embedding: Arkime's with --format arkime, else BPF")
     parser.add_argument("--host-ip",  "-H", nargs="+", default=None,
                         help="Override host IP(s) instead of resolving from defs")
+    parser.add_argument("--siblings", "-s", default=None, metavar="DIR",
+                        help="Directory of the other host policies (e.g. policies/pol): "
+                             "ports accepted by any policy sharing an address with this "
+                             "one count as covered in the catch-all")
     parser.add_argument("--from-ip",  "-I", default=None,
                         help="IP of the scanning host; nmap output filtered to meaningful tests only")
     args = parser.parse_args()
@@ -725,9 +768,24 @@ Examples:
               f"(networks.yml, or --host-ip) — relying on destination-address in terms",
               file=sys.stderr)
 
-    results = generate_filters(policy, defs, host_ips)
+    extra = None
+    if args.siblings:
+        first = generate_filters(policy, defs, host_ips)
+        catch_ips = first[-1]["host_ips"] if first and first[-1]["name"] == "uncovered-ports" else host_ips
+        tcp, udp, names = sibling_coverage(policy_path, args.siblings, defs, catch_ips)
+        if names:
+            extra = (tcp, udp)
+            print(f"Note: catch-all also covers the ports of {len(names)} policies "
+                  f"sharing an address: {', '.join(names)}", file=sys.stderr)
+    results = generate_filters(policy, defs, host_ips, extra_covered=extra)
 
     if not results:
+        # --combined is embedded in a shell command: an empty or comment-only
+        # expression would be a tcpdump syntax error, or match everything.
+        if args.combined:
+            print(f"No violation filters for {policy_path} (no host address and no "
+                  f"source-restricted terms)", file=sys.stderr)
+            sys.exit(1)
         print("# No violation filters generated (no source-restricted terms found)")
         return
 
