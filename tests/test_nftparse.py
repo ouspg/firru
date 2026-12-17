@@ -10,7 +10,7 @@ false clean bill.
 
 
 from firru.cli.nft_to_aerleon import convert
-from firru.nftparse import chains_with_rules, merge_rules, named_sets, parse_rule
+from firru.nftparse import chains_with_rules, named_sets, parse_rule
 
 
 def rule(chain="c", expr=None, handle=1):

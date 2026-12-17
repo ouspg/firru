@@ -56,7 +56,6 @@ import pathlib
 import sys
 from collections import Counter, defaultdict
 
-from aerleon.lib import naming
 
 from firru.cli.naming_cache import cached_naming
 from ruamel.yaml import YAML
@@ -76,7 +75,6 @@ from firru.policy import (
     filter_directions,
     normalize_source,
     peer_field,
-    port_surface,
     source_peers,
     target_names,
     term_covers,
