@@ -33,7 +33,7 @@ import os
 import re
 import sys
 
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 yaml_handler = YAML()
 yaml_handler.indent(mapping=2, sequence=4, offset=2)

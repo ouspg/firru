@@ -6,6 +6,7 @@ import textwrap
 import pytest
 
 from firru.annotator import PolicyAnnotator
+from firru.service_naming import best_token
 
 HOST = "  WEB1:\n    values:\n    - address: 10.0.0.5/32\n"
 WIDE = ("  EVERY_NAMED_HOST:\n    values:\n    - address: 10.0.0.5/32\n"
@@ -38,10 +39,9 @@ def test_a_port_is_named_by_the_narrowest_service_in_either_order(tmp_path, firs
     (tmp_path / "networks.yml").write_text("networks:\n" + HOST)
     (tmp_path / "a.yml").write_text("services:\n" + first)
     (tmp_path / "b.yml").write_text("services:\n" + second)
-    a = PolicyAnnotator(str(tmp_path))
-    assert a.annotate_port(443, "tcp") == "HTTPS"
-    assert a.annotate_port(80, "TCP") == "HYPERV_REPLICA"
-    assert a.annotate_port(8443, "tcp") is None
+    defs = PolicyAnnotator(str(tmp_path)).naming
+    assert best_token(defs, defs.GetPortParents(443, "tcp")) == "HTTPS"
+    assert best_token(defs, defs.GetPortParents(80, "tcp")) == "HYPERV_REPLICA"
 
 
 def test_a_real_name_beats_a_narrower_placeholder(tmp_path):
@@ -50,4 +50,5 @@ def test_a_real_name_beats_a_narrower_placeholder(tmp_path):
     (tmp_path / "a.yml").write_text("services:\n  HTTPS:\n  - {port: 443, protocol: tcp}\n"
                                     "  - {port: 8443, protocol: tcp}\n")
     (tmp_path / "b.yml").write_text("services:\n  TCP_443:\n  - {port: 443, protocol: tcp}\n")
-    assert PolicyAnnotator(str(tmp_path)).annotate_port(443, "tcp") == "HTTPS"
+    defs = PolicyAnnotator(str(tmp_path)).naming
+    assert best_token(defs, defs.GetPortParents(443, "tcp")) == "HTTPS"

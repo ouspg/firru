@@ -18,8 +18,8 @@ import json
 import sys
 from collections import Counter
 
-from ruyaml import YAML
-from ruyaml.comments import CommentedMap
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap
 
 from firru.ss import SsParseError, parse_ss_safe, get_process_name_pid
 from firru.discovery import get_ss_file_list

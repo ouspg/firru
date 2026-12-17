@@ -29,14 +29,15 @@ policy refuses of them.
 import argparse
 import os
 import ipaddress
+from functools import lru_cache
 import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from aerleon.lib import naming
-from ruyaml import YAML
-from ruyaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from firru.annotator import PolicyAnnotator
 from firru.arkime import ArkimeAPI, SESSION_FIELDS, process_flow
@@ -45,7 +46,7 @@ from firru.cli.address_summarizer import (_default_asn_db, summarize,
 from firru.comments import TAG_AUTO, detached, tagged, set_term_comment, kept_comments_by_term
 from firru.site_profile import declared_sources, load_profile, scored_ports
 from firru.flows import Hits
-from firru.policy import DIR_IN, DIR_OUT, filter_directions
+from firru.policy import DIR_IN, DIR_OUT, filter_directions, read_yaml
 
 # ---------------------------------------------------------------------------
 # YAML setup
@@ -408,12 +409,24 @@ _MULTICAST_NETS = [
     ipaddress.ip_network("255.255.255.255/32"),
 ]
 
+@lru_cache(maxsize=65536)
 def _is_broadcast_or_multicast(ip_str):
     try:
         addr = ipaddress.ip_address(ip_str)
         return any(addr in net for net in _MULTICAST_NETS) or addr.is_multicast
     except ValueError:
         return False
+
+
+@lru_cache(maxsize=None)
+def _port_service(defs, port, proto):
+    """The service name a (port, proto) buckets under, once per defs: an hour
+    of flows asks once per flow group, a million times for a busy hour."""
+    try:
+        svcs = defs.GetPortParents(port, proto)
+    except Exception:
+        return f"unknown-{proto}-{port}"
+    return svcs[0] if svcs else f"unknown-{proto}-{port}"
 
 
 def _count(bucket, peer, n, unanswered):
@@ -441,11 +454,7 @@ def _bucket_flow(flow, host_ips_set, defs, ingress, egress, ingress_ports, egres
     if proto in ("icmp", "icmpv6") or not dst_port:
         svc = proto.upper()
     else:
-        try:
-            svcs = defs.GetPortParents(dst_port, proto)
-            svc  = svcs[0] if svcs else f"unknown-{proto}-{dst_port}"
-        except Exception:
-            svc = f"unknown-{proto}-{dst_port}"
+        svc = _port_service(defs, dst_port, proto)
 
     if flow["dst_ip"] in host_ips_set:
         _count(ingress[(proto, svc)], flow["src_ip"], n, unanswered)
@@ -962,7 +971,7 @@ def tighten_ingress(in_filter_terms, ingress_flows, annotator, defs, verbose=Fal
             # Never narrower than it was, and open to whoever kept it in use:
             # a restricted term gains its checker; ANY stays. ANY_V4 is
             # restricted too: a checker may come over IPv6.
-            added = ([t for t in token_list if t not in old_tokens]
+            added = ([t for t in (token_list or []) if t not in old_tokens]
                      if old_tokens and "ANY" not in old_tokens else [])
             would = ", ".join(token_list) if token_list else None
             if added:
@@ -1258,8 +1267,9 @@ def add_flow_arguments(parser):
     add_window_arguments(parser)
 
 
-def open_flows(args, parser, *, need_arkime_auth=True):
+def open_flows(args, parser, *, need_arkime_auth=True, writes=True):
     """Resolve the flow source, the definitions and every host to read.
+    `writes=False` reads the policies as plain data (faster; no comments).
     Exits through `parser` on a usage error."""
     from firru.project import find, flows_for
     try:
@@ -1344,7 +1354,7 @@ def open_flows(args, parser, *, need_arkime_auth=True):
     ctx.window       = window
     ctx.window_label = window_label
     ctx.defs         = naming.Naming(args.defs)
-    ctx.annotator    = PolicyAnnotator(args.defs)
+    ctx.annotator    = PolicyAnnotator(args.defs, ctx.defs)
     # The site's own source policy and host metadata, as synth reads them, so
     # a declared source survives (declared_sources).
     ctx.profile      = load_profile(args.defs)
@@ -1366,7 +1376,8 @@ def open_flows(args, parser, *, need_arkime_auth=True):
                 print(f"Policy file not found: {policy_path} — skipping", file=sys.stderr)
                 continue
             with open(policy_path) as f:
-                policy = yaml_handler.load(f)
+                # Round-trip only where the policy is written back.
+                policy = yaml_handler.load(f) if writes else read_yaml(f)
             host_token = policy.get("metadata", {}).get("host")
             # The file is named by the host's inventory token, which is unique;
             # metadata.host is the collector's label, which need not be (two

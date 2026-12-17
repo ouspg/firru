@@ -11,7 +11,7 @@ import textwrap
 import pytest
 from aerleon import api
 from aerleon.lib import naming
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.synth import synth_host
 

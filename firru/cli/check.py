@@ -94,7 +94,7 @@ def main():
     parser.add_argument("--limit", type=int, default=20,
                         help="rows per section and host (default 20)")
     args = parser.parse_args()
-    ctx = open_flows(args, parser)
+    ctx = open_flows(args, parser, writes=False)
     prescan(ctx, args)
     rc = 0
     for policy_path, policy, host_token, host_ips in ctx.hosts:

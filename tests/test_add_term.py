@@ -4,7 +4,7 @@ terminal, with its comments; never twice, never a different term's place."""
 import argparse
 import textwrap
 
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.edit import cmd_add_term
 from tests.test_edit_more import DROP, _defs, _pol, _t, _write

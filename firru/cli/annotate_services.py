@@ -27,9 +27,9 @@ from collections import Counter
 from pathlib import Path
 
 from aerleon.lib import naming
-from ruyaml import YAML
-from ruyaml.error import CommentMark
-from ruyaml.tokens import CommentToken
+from ruamel.yaml import YAML
+from ruamel.yaml.error import CommentMark
+from ruamel.yaml.tokens import CommentToken
 
 from firru.comments import TAG_AUTO, line_tag, tagged
 from firru.policy import port_ranges
@@ -120,7 +120,7 @@ def _set_eol_comment(node, key, text, tail=""):
     Set a mapping key's end-of-line comment, preserving any comment block that
     precedes the key.
 
-    ruyaml's own ``yaml_add_eol_comment`` raises on a key that already carries a
+    ruamel.yaml's own ``yaml_add_eol_comment`` raises on a key that already carries a
     preceding block (it extends a slot that holds a bare CommentToken rather
     than a list), and several def files open a section with exactly that kind of
     banner. Writing the token into its slot leaves the other slots untouched.
@@ -135,7 +135,7 @@ def split_eol(raw):
     """
     Split a key's comment slot into (replaceable, kept, tail).
 
-    ruyaml stores a key's end-of-line comment and any full-line comments that
+    ruamel.yaml stores a key's end-of-line comment and any full-line comments that
     follow it in one slot. Only the first line is the end-of-line comment and
     only it is ever rewritten:
 

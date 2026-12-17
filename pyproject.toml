@@ -13,11 +13,11 @@ dependencies = [
     # The fork is 1.18.0 plus fixes not yet merged upstream. Which ones firru
     # relies on is pinned by tests/test_aerleon_upstream.py: when that file
     # passes on a stock release, depend on the release instead.
-    "aerleon @ git+https://github.com/ppietikainen/aerleon@firru-1.0.1",
+    "aerleon @ git+https://github.com/ppietikainen/aerleon@firru-1.0.2",
     "jc>=1.26.1",            # conntrack parser
     "duckdb>=1.1",           # the parquet flow store a project's firru.toml names
     "requests",
-    "ruyaml",
+    "ruamel.yaml>=0.18",
     "pyyaml",
 ]
 
@@ -55,7 +55,6 @@ address-summarizer          = "firru.cli.address_summarizer:main"
 aerleon-to-bpf              = "firru.cli.aerleon_to_bpf:main"
 policy-to-nmap              = "firru.cli.policy_to_nmap:main"
 arkime-filter               = "firru.cli.arkime_filter:main"
-aerleon-to-nftables         = "firru.cli.aerleon_to_nftables:main"
 nft-to-aerleon              = "firru.cli.nft_to_aerleon:main"
 winfw-to-aerleon            = "firru.cli.winfw_to_aerleon:main"
 flow-verdict                = "firru.cli.flow_verdict:main"

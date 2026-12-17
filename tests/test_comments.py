@@ -1,8 +1,8 @@
 import io
 import textwrap
 
-from ruyaml import YAML
-from ruyaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from firru.comments import (
     TAG_AUTO,
@@ -23,7 +23,7 @@ def _yaml():
     return y
 
 
-# ruyaml stores a comment block preceding item N with '#', indentation, and
+# ruamel.yaml stores a comment block preceding item N with '#', indentation, and
 # newlines, exactly like this.
 RAW_BLOCK = "\n      # [auto] IPv4 10.0.0.5 (postgres)\n      # [score] DO NOT BLOCK\n      # keep ANY until Q3\n"
 

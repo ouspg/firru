@@ -8,7 +8,6 @@ parent groups. Used by tighten.py to suggest source restrictions.
 
 import ipaddress
 from firru.prefixes import PrefixTree
-from firru.service_naming import _is_auto
 from aerleon.lib import naming
 
 
@@ -33,50 +32,17 @@ class PolicyAnnotator:
         'RFC1918', 'INET6', 'OFF_NET', 'INTERNAL', 'WORLD', 'BOGON',
     }
 
-    def __init__(self, defs_folder: str):
-        self.naming        = naming.Naming(defs_folder)
+    def __init__(self, defs_folder: str, defs=None):
+        # `defs`: a Naming the caller already parsed from defs_folder, shared
+        # rather than parsed twice. The annotator only reads it.
+        self.naming        = defs if defs is not None else naming.Naming(defs_folder)
+        self._ip_cache     = {}
         self.token_meta    = {}        # token -> {cidr: int, is_list: bool}
         self.pyt_v4        = PrefixTree(32)
         self.pyt_v6        = PrefixTree(128)
         self.group_members = {}        # group_token -> frozenset of member host tokens
         self._build_trees()
         self.group_members = {g: frozenset(m) for g, m in self.group_members.items()}
-        self._port_map     = self._build_port_map()  # (port, proto) -> token
-
-    def _build_port_map(self) -> dict:
-        """Reverse map (port, proto) -> service token, built once at init.
-
-        Where several tokens name a port, the choice is synthesis's
-        (service_naming.best_token): a real name over a TCP_/UDP_ placeholder,
-        then the token naming the fewest ports, then the name. So HTTPS wins
-        443/tcp over WINDOWS-HYPERV-REPLICATION, never the order the
-        definition files were read in.
-        """
-        best = {}
-        for token in self.naming.GetServiceNames():
-            try:
-                entries = self.naming.GetService(token)
-            except Exception:
-                continue
-            ports = []
-            for entry in entries:
-                try:
-                    port_str, proto = entry.split('/')
-                    lo, _, hi = port_str.partition('-')
-                    ports += [(p, proto.lower()) for p in range(int(lo), int(hi or lo) + 1)]
-                except Exception:
-                    continue
-            rank = (_is_auto(token), len(ports), token)
-            for key in ports:
-                if key not in best or rank < best[key]:
-                    best[key] = rank
-        return {key: rank[2] for key, rank in best.items()}
-
-    def annotate_port(self, port: int, proto: str) -> str | None:
-        """Return the service token for (port, proto), or None if unknown."""
-        if port is None:
-            return None
-        return self._port_map.get((int(port), proto.lower()))
 
     # ------------------------------------------------------------------
     # Tree construction
@@ -229,6 +195,17 @@ class PolicyAnnotator:
     # ------------------------------------------------------------------
 
     def annotate_ip(self, ip_str: str) -> dict:
+        """annotate_ip_uncached, once per address: a flow file names the same
+        addresses millions of times. The result is shared; do not modify it."""
+        try:
+            return self._ip_cache[ip_str]
+        except KeyError:
+            res = self._ip_cache[ip_str] = self.annotate_ip_uncached(ip_str)
+            return res
+        except TypeError:                 # an unhashable value: not an address
+            return self.annotate_ip_uncached(ip_str)
+
+    def annotate_ip_uncached(self, ip_str: str) -> dict:
         """
         Resolve an IP address to its aerleon token and parent groups.
 

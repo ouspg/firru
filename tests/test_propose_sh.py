@@ -4,7 +4,7 @@ whose trailing comment is its reason; nothing that widens runs by accident."""
 import textwrap
 
 from aerleon.lib import naming
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.propose_sh import egress_lines, ingress_lines
 

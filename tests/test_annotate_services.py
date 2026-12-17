@@ -3,7 +3,7 @@ import textwrap
 
 import pytest
 from aerleon.lib import naming
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.annotate_services import (
     annotate_file,
@@ -103,7 +103,7 @@ class TestCommentOwnership:
         assert not replaceable and kept == "[score] DO NOT BLOCK"
 
     def test_following_lines_are_a_verbatim_tail(self):
-        # ruyaml keeps commented-out data in the same slot as the EOL comment.
+        # ruamel.yaml keeps commented-out data in the same slot as the EOL comment.
         raw = "# [auto] Procs: {}\n#    - HTTPS\n#    - HTTP\n"
         replaceable, kept, tail = split_eol(raw)
         assert replaceable.startswith("[auto]") and kept == ""
@@ -205,7 +205,7 @@ class TestAnnotateFile:
         assert changed_again == 0
 
     def test_a_banner_before_the_key_survives(self, tmp_path):
-        # ruyaml's own yaml_add_eol_comment raises on exactly this shape.
+        # ruamel.yaml's own yaml_add_eol_comment raises on exactly this shape.
         src = ("services:\n"
                "  # ----------------------------\n"
                "  # Remote access\n"

@@ -36,7 +36,7 @@ from ipaddress import ip_address, ip_network
 from pathlib import Path
 
 from aerleon.lib import naming
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.policy import DIR_IN, filter_directions
 

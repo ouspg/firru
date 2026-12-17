@@ -4,7 +4,7 @@ must refresh only [auto] lines and preserve human + [score] lines."""
 import io
 import textwrap
 
-from ruyaml import YAML
+from ruamel.yaml import YAML
 
 from firru.cli.propose import tighten_ingress
 
@@ -107,14 +107,14 @@ def test_a_host_without_addresses_has_no_evidence_and_no_log_drop_candidates():
 
 
 def test_the_next_terms_auto_line_does_not_travel_with_this_term():
-    # ruyaml hangs the comment above term B on term A's source list.
-    import ruyaml
+    # ruamel.yaml hangs the comment above term B on term A's source list.
+    import ruamel.yaml
     from firru.comments import detached
-    doc = ruyaml.YAML().load("terms:\n  - name: a\n    source-address:\n      - X\n"
+    doc = ruamel.yaml.YAML().load("terms:\n  - name: a\n    source-address:\n      - X\n"
                              "# [auto] for b\n  - name: b\n    source-address: ANY\n")
     import io
     out = io.StringIO()
-    ruyaml.YAML().dump({"terms": [detached(doc["terms"][0])]}, out)
+    ruamel.yaml.YAML().dump({"terms": [detached(doc["terms"][0])]}, out)
     assert "for b" not in out.getvalue()
 
 
@@ -213,3 +213,22 @@ def test_a_pinned_restricted_term_gains_its_checker_and_loses_nothing():
     buf = io.StringIO()
     y.dump({"terms": tightened}, buf)
     assert "source kept, added what the window showed: checker" in buf.getvalue()
+
+
+def test_a_pinned_restricted_term_whose_sources_name_no_token_keeps_its_source():
+    # Every source unresolved (best_tokens gives no tokens): nothing to add,
+    # and nothing to say tightening would set.
+    y = _yaml()
+    terms = y.load("terms:\n  - name: allow-tcp-SSH\n    protocol: tcp\n"
+                   "    destination-port: SSH\n    source-address: [ADMINS]\n"
+                   "    action: accept\n")["terms"]
+    tightened, _, changed = tighten_ingress(
+        terms, ingress_flows={("tcp", "SSH"): {"203.0.113.9": 50}},
+        annotator=StubAnnotator(), defs=StubDefs(),
+        pinned=lambda t: "the site scores tcp/22 (check)")
+    assert list(tightened[0]["source-address"]) == ["ADMINS"]
+    assert changed == 0
+    buf = io.StringIO()
+    y.dump({"terms": tightened}, buf)
+    out = buf.getvalue()
+    assert "source unchanged" in out and "tightening would set" not in out

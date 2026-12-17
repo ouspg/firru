@@ -33,7 +33,7 @@ import json
 import sys
 from collections import Counter
 
-from ruyaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 from firru import winfw
 from firru.comments import TAG_AUTO, set_term_comment, tagged

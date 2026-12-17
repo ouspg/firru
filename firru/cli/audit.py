@@ -268,7 +268,7 @@ def main():
 
     match = winfw.layer_matcher(None)
     if a.layers:
-        from ruyaml import YAML
+        from ruamel.yaml import YAML
         with open(a.layers) as f:
             match = winfw.layer_matcher((YAML(typ='safe').load(f) or {}).get('layers'))
     from firru.cli.loot_diff import pick_baseline
