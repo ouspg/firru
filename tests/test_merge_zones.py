@@ -107,13 +107,17 @@ class TestZoneEgress:
         return emit_zone_yaml("NET_DMZ", data, terminal=terminal, defs=defs)
 
     def _out_filter(self, doc):
-        return [f for f in doc["filters"] if "output" in str(f["header"])][0]
+        # The egress filter is the second: both are on the forward hook, told
+        # apart by what their terms scope (source vs destination).
+        assert len(doc["filters"]) == 2
+        return doc["filters"][1]
 
     def test_the_egress_terminal_follows_the_mode(self, defs):
         terms = self._out_filter(self._zone(defs, "log-drop"))["terms"]
         last = terms[-1]
-        assert last["name"] == "log-drop-ANY-egress"
+        assert last["name"] == "NET_DMZ-log-drop-ANY-egress"
         assert last["action"] == "deny" and last.get("logging") is True
+        assert last["source-address"] == "NET_DMZ"
 
     def test_log_accept_mode_keeps_egress_open_but_logged(self, defs):
         # The regression: this used to be a hardcoded deny-ANY, silently
@@ -285,5 +289,5 @@ def test_intrazone_ports_mixing_tokens_and_numbers_merge(defs):
     doc = emit_zone_yaml("NET_DMZ", {"ingress": ingress, "intrazone": intrazone,
                                      "egress": egress, "hosts": {"H1"}},
                          terminal="drop", defs=defs)
-    denies = [t for t in doc["filters"][0]["terms"] if t["name"].startswith("deny-ext")]
+    denies = [t for t in doc["filters"][0]["terms"] if t["name"].startswith("NET_DMZ-deny-ext")]
     assert {t["destination-port"] for t in denies} == {8080, "SSH"}

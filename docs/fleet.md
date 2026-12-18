@@ -314,4 +314,5 @@ Learn from a window you have reason to trust, and read what tightening
 proposes before you accept it.
 
 `examples/fleet-zones/` goes on from here: twelve hosts in four zones, merged
-into one policy per zone for the firewall between them.
+into one ruleset for the firewall between them, with each zone's transit
+policy in a file of its own.

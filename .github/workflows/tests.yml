@@ -25,8 +25,14 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install
         run: pip install '.[test]'
+      # tests/test_merge_zones_forward.py sends packets through a namespace
+      # firewall: nft, and unprivileged user namespaces (Ubuntu restricts them).
+      - name: Namespaces for the firewall test
+        run: |
+          sudo apt-get install -y -qq nftables
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Test
-        run: pytest -q
+        run: pytest -q -rs
 
   examples:
     runs-on: ubuntu-latest

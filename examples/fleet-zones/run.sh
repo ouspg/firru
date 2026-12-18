@@ -61,10 +61,10 @@ done
 firru set-source policies/pol/db1.yml allow-tcp-POSTGRES web1
 
 step "7. merge: one policy per zone, for the firewall between them"
-firru merge-zones --hosts 'policies/pol/*.yml' --defs def --outdir zones/pol --terminal log-drop
-cat zones/pol/SERVERS.yml
+firru merge-zones --hosts 'policies/pol/*.yml' --defs def --outdir zones --terminal log-drop
+cat zones/includes/SERVERS.yml zones/pol/firewall.yml
 
-step "8. compile: the hosts, and the zones"
+step "8. compile: the hosts, and the firewall (one ruleset, every zone)"
 mkdir -p out/hosts out/zones
 aclgen --base_directory policies --definitions_directory def --output_directory out/hosts > aclgen.log 2>&1 \
   || { cat aclgen.log; exit 1; }

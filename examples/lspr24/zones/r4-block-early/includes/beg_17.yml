@@ -1,0 +1,104 @@
+metadata:
+  host: beg_17
+  zone: beg_17
+  hosts:
+  - gas-historian_beg_05_berylia_org
+  - gas-hmi_beg_05_berylia_org
+filters_include_only:
+- header:
+    targets:
+      nftables: mixed forward ACCEPT noverbose
+  terms:
+  - name: beg_17-allow-icmp-any-shared
+    protocol: icmp
+    action: accept
+    destination-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+  - name: beg_17-allow-icmpv6-any-shared
+    protocol: icmpv6
+    action: accept
+    destination-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+  - name: beg_17-allow-tcp-SSH-shared
+    protocol: tcp
+    destination-port: SSH
+    action: accept
+    source-address:
+    - BEG_17_GT
+    - BEG_17_MGMT
+    - MGMT_HOSTS
+    destination-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+  - name: beg_17-gas-historian_beg_05_berylia_org-allow-tcp-MYSQL
+    protocol: tcp
+    destination-port: MYSQL
+    action: accept
+    source-address: ANY
+    destination-address: gas-historian_beg_05_berylia_org
+  - name: beg_17-gas-historian_beg_05_berylia_org-allow-tcp-HTTP-ALT
+    protocol: tcp
+    destination-port: HTTP-ALT
+    action: accept
+    source-address: ANY_V4
+    destination-address: gas-historian_beg_05_berylia_org
+  - name: beg_17-gas-hmi_beg_05_berylia_org-allow-tcp-TCP_8000
+    protocol: tcp
+    destination-port: TCP_8000
+    action: accept
+    source-address:
+    - ANY_V4
+    - BEG_17_GT
+    destination-address: gas-hmi_beg_05_berylia_org
+  - name: beg_17-gas-hmi_beg_05_berylia_org-allow-tcp-TCP_12349
+    protocol: tcp
+    destination-port: TCP_12349
+    action: accept
+    source-address:
+    - ANY_V4
+    - BEG_17_GT
+    destination-address: gas-hmi_beg_05_berylia_org
+  - name: beg_17-gas-hmi_beg_05_berylia_org-allow-tcp-TCP_3000
+    protocol: tcp
+    destination-port: TCP_3000
+    action: accept
+    source-address: ANY
+    destination-address: gas-hmi_beg_05_berylia_org
+# Ghost host catch-all: drops traffic to addresses in beg_17 that no host policy covers. Every legitimate host should appear in policies/pol/.
+  - name: beg_17-drop-ghost-hosts
+    action: deny
+    destination-address: beg_17
+    destination-exclude: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+# INITIAL DEPLOYMENT: accept + log all unmatched traffic. Promote to log-drop (--terminal log-drop) once rules are stable.
+  - name: beg_17-log-accept-ANY
+    action: accept
+    logging: true
+    destination-address: beg_17
+- header:
+    targets:
+      nftables: mixed forward ACCEPT noverbose
+  terms:
+  - name: beg_17-egress-TCP_1514-shared
+    protocol: tcp
+    destination-port: TCP_1514
+    destination-address: siem-server
+    action: accept
+    source-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+  - name: beg_17-egress-TCP_1515-shared
+    protocol: tcp
+    destination-port: TCP_1515
+    destination-address: siem-server
+    action: accept
+    source-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+  - name: beg_17-egress-TCP_4506-shared
+    protocol: tcp
+    destination-port: TCP_4506
+    destination-address: salt-master_beg_05_berylia_org
+    action: accept
+    source-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+  - name: beg_17-egress-DNS-UDP-shared
+    protocol: udp
+    destination-port: DNS-UDP
+    action: accept
+    source-address: gas-historian_beg_05_berylia_org gas-hmi_beg_05_berylia_org
+# INITIAL DEPLOYMENT: accept + log all unmatched traffic. Promote to log-drop (--terminal log-drop) once rules are stable.
+  - name: beg_17-log-accept-ANY-egress
+    action: accept
+    logging: true
+    source-address: beg_17

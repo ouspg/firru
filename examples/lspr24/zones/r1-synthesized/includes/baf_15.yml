@@ -1,0 +1,142 @@
+metadata:
+  host: baf_15
+  zone: baf_15
+  hosts:
+  - c4i-ads_baf_05_berylia_org
+filters_include_only:
+- header:
+    targets:
+      nftables: mixed forward ACCEPT noverbose
+  terms:
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-icmp
+    protocol: icmp
+    action: accept
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-icmpv6
+    protocol: icmpv6
+    action: accept
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-SSH
+    protocol: tcp
+    destination-port: SSH
+    action: accept
+    source-address:
+    - BAF_15_GT
+    - BAF_15_MGMT
+    - MGMT_HOSTS
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-DNS-TCP
+    protocol: tcp
+    destination-port: DNS-TCP
+    action: accept
+    source-address: ANY_V4
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-RPCBIND
+    protocol: tcp
+    destination-port: RPCBIND
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-VNC
+    protocol: tcp
+    destination-port: VNC
+    action: accept
+    source-address:
+    - BAF_15_GT
+    - BAF_15_MGMT
+    - MGMT_HOSTS
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-CEPH-OSD
+    protocol: tcp
+    destination-port: CEPH-OSD
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-COCKPIT
+    protocol: tcp
+    destination-port: COCKPIT
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-TCP_9099
+    protocol: tcp
+    destination-port: TCP_9099
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-TCP_9536
+    protocol: tcp
+    destination-port: TCP_9536
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-TCP_13075
+    protocol: tcp
+    destination-port: TCP_13075
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-TCP_16567
+    protocol: tcp
+    destination-port: TCP_16567
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-tcp-K8S-NODEPORT
+    protocol: tcp
+    destination-port: K8S-NODEPORT
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-udp-DNS-UDP
+    protocol: udp
+    destination-port: DNS-UDP
+    action: accept
+    source-address: ANY_V4
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-udp-DHCP-SERVER
+    protocol: udp
+    destination-port: DHCP-SERVER
+    action: accept
+    source-address: ANY_V4
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-udp-RPCBIND
+    protocol: udp
+    destination-port: RPCBIND
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-udp-UDP_5000
+    protocol: udp
+    destination-port: UDP_5000
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-udp-UDP_5101
+    protocol: udp
+    destination-port: UDP_5101
+    action: accept
+    source-address: ANY_V4
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-udp-UDP_9001
+    protocol: udp
+    destination-port: UDP_9001
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+  - name: baf_15-c4i-ads_baf_05_berylia_org-allow-udp-UDP_9101
+    protocol: udp
+    destination-port: UDP_9101
+    action: accept
+    source-address: ANY
+    destination-address: c4i-ads_baf_05_berylia_org
+# Ghost host catch-all: drops traffic to addresses in baf_15 that no host policy covers. Every legitimate host should appear in policies/pol/.
+  - name: baf_15-drop-ghost-hosts
+    action: deny
+    destination-address: baf_15
+    destination-exclude: c4i-ads_baf_05_berylia_org
+# INITIAL DEPLOYMENT: accept + log all unmatched traffic. Promote to log-drop (--terminal log-drop) once rules are stable.
+  - name: baf_15-log-accept-ANY
+    action: accept
+    logging: true
+    destination-address: baf_15

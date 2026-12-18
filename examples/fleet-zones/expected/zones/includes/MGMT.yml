@@ -1,0 +1,40 @@
+metadata:
+  host: MGMT
+  zone: MGMT
+  hosts:
+  - jump1
+filters_include_only:
+- header:
+    targets:
+      nftables: mixed forward ACCEPT noverbose
+  terms:
+  - name: MGMT-jump1-allow-icmp
+    protocol: icmp
+    action: accept
+    destination-address: jump1
+  - name: MGMT-jump1-allow-icmpv6
+    protocol: icmpv6
+    action: accept
+    destination-address: jump1
+  - name: MGMT-jump1-allow-udp-DHCP-CLIENT
+    protocol: udp
+    destination-port: DHCP-CLIENT
+    action: accept
+    source-address: ANY_V4
+    destination-address: jump1
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: MGMT-deny-ext-tcp-SSH
+    action: deny
+    destination-address: jump1
+    protocol: tcp
+    destination-port: SSH
+# Ghost host catch-all: drops traffic to addresses in MGMT that no host policy covers. Every legitimate host should appear in policies/pol/.
+  - name: MGMT-drop-ghost-hosts
+    action: deny
+    destination-address: MGMT
+    destination-exclude: jump1
+# SETTLING: drop + log unmatched traffic to catch false positives. Promote to drop (--terminal drop) when the log has been quiet.
+  - name: MGMT-log-drop-ANY
+    action: deny
+    logging: true
+    destination-address: MGMT

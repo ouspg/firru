@@ -24,10 +24,14 @@ What to look at:
 - **Step 6**: tighten narrows db1's PostgreSQL to `[web1, ws2]`, because ws2
   connected too. What happened is not what is intended, so the review sets it
   to `web1` by hand.
-- **Step 7**: `zones/pol/SERVERS.yml`. Intra-zone access is left to the host
-  firewalls (NetBIOS gets an explicit deny), addresses in a zone that no policy
-  names are dropped, and the rest is logged and dropped (`--terminal
-  log-drop`).
+- **Step 7**: `zones/includes/SERVERS.yml`, one zone's transit policy on the
+  nftables forward hook, and `zones/pol/firewall.yml`, which includes every
+  zone, so the firewall gets one ruleset. Intra-zone access is left to the
+  host firewalls (NetBIOS gets an explicit deny), addresses in a zone that no
+  host policy covers are dropped, and the rest of the zone's traffic is logged
+  and dropped (`--terminal log-drop`). Each zone's terms and terminal name its
+  own addresses: on the forward hook every chain sees every packet.
+  A real firewall's own policy (`input`) goes in with `--firewall`.
 
 The services nobody used are still open from `ANY` in the zone policy: a
 stock domain controller listens on more than its clients need, and

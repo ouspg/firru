@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-merge-zones — Merge per-host aerleon YAMLs into per-zone firewall policy YAMLs.
+merge-zones — Merge per-host aerleon YAMLs into policy for the central
+firewall between the zones.
 
 Usage:
     firru merge-zones \\
         --hosts  'policies/pol/*.yml' \\
         --defs   def \\
-        --outdir zones/ \\
+        --outdir zones \\
+        --firewall policies/fw/fw1.yml \\
         --terminal log-accept
 
 Each host YAML must have:
@@ -14,7 +16,23 @@ Each host YAML must have:
       host: hostname
       zone: NET_DMZ        # must match a network object in defs
 
-Output: one aerleon YAML per zone under --outdir, e.g. zones/NET_DMZ.yml
+Output, under --outdir (an aclgen base directory):
+  includes/<ZONE>.yml   the zone's transit policy: an ingress filter (traffic
+                        to the zone) and, when hosts restrict egress, an egress
+                        filter (traffic from it), on the nftables forward hook
+  includes/<FW>.yml     --firewall: the firewall's own host policy (input,
+                        output), as synthesized from its loot
+  pol/<NAME>.yml        what aclgen compiles: includes every file above, so
+                        the firewall gets one ruleset (NAME: --name, else the
+                        firewall's host token, else "firewall")
+
+One ruleset, because every Aerleon nftables policy lands in the same table
+with chains named after its terms: two compiled files loaded on one firewall
+merge their chains. On the forward hook every chain sees every packet, so each
+zone's chains decide only for the zone: the chain policy is accept, the
+ghost-host drop and the terminal name the zone's addresses, and term names
+carry the zone. Traffic between two zones passes both, the destination's
+ingress and the source's egress.
 
 Terminal rule modes (--terminal):
   log-accept  Initial deployment: accept + log everything unmatched.
@@ -23,13 +41,14 @@ Terminal rule modes (--terminal):
               Use to catch false positives before going silent.
   drop        Confident: silent drop. Use when the log has been quiet.
 
-Rule ordering in emitted zone policy:
+Rule ordering in a zone's ingress filter:
   1. Allow terms  — merged from host policies (external sources only)
   2. Deny terms   — ports open on hosts but intra-zone-only; explicit so the
                     terminal rule is unambiguous about what it's catching
-  3. Ghost-host   — drops traffic to/from zone IPs not present in the policy
-                    inventory (rogue hosts, newly deployed, unmanaged)
-  4. Terminal     — log-accept / log-drop / drop
+  3. Ghost-host   — drops traffic to zone addresses no host in the inventory
+                    owns (rogue hosts, newly deployed, unmanaged), whatever
+                    the stage
+  4. Terminal     — log-accept / log-drop / drop, for the zone's addresses
 
 Logic:
   - Intra-zone source terms are skipped (host firewall handles them); the
@@ -530,22 +549,27 @@ def build_explicit_denies(intrazone_terms):
     return denies
 
 
-def build_ghost_host_drop(zone_name):
+def build_ghost_host_drop(zone_name, hosts=()):
     """
-    Explicit deny for any IP in the zone subnet not covered by an allow rule above.
+    Deny for the zone's addresses that no host in the inventory owns.
     Prevents ghost/rogue/newly-deployed hosts from inheriting implicit access by
-    virtue of being in the zone subnet.
+    virtue of being in the zone subnet. The inventory's own hosts are excluded:
+    their unmatched traffic is the terminal's, which follows the stage. Without
+    the exclusion this term dropped it at every stage, log-accept included.
     """
-    return {
+    term = {
         "name":                "drop-ghost-hosts",
         "action":              "deny",
         "destination-address": zone_name,
         "comment": (
-            f"Ghost host catch-all: drops traffic to IPs in {zone_name} not matched "
-            "by any allow term above.  All legitimate hosts should appear in "
-            "policies/pol/ and be covered by explicit allow terms."
+            f"Ghost host catch-all: drops traffic to addresses in {zone_name} that "
+            "no host policy covers. Every legitimate host should appear in "
+            "policies/pol/."
         ),
     }
+    if hosts:
+        term["destination-exclude"] = " ".join(normalize_token(h) for h in sorted(hosts))
+    return term
 
 
 def build_terminal_rule(mode):
@@ -658,12 +682,22 @@ def dump_zone_yaml(doc, stream):
     y.dump(convert(doc), stream)
 
 
-def _options(target, options):
-    """Header options; nftables gets noverbose (see synth's header)."""
-    return f"{options} noverbose" if target == "nftables" else options
+#: A zone filter's header: transit traffic, and a chain policy of accept so
+#: the chain decides only what its zone-scoped terms say (see the module doc).
+#: Aerleon reads the default action as the literal word ACCEPT.
+FORWARD_HEADER = "mixed forward ACCEPT noverbose"
+
+
+def _prefixed(terms, prefix):
+    """The terms with `prefix-` on each name: chains are named after terms,
+    and every file the firewall loads shares one table."""
+    return [dict(t, name=f"{prefix}-{t['name']}") for t in terms]
 
 
 def emit_zone_yaml(zone_name, data, terminal="log-accept", target="nftables", defs=None):
+    if target != "nftables":
+        raise ValueError(f"merge-zones writes nftables forward policy; "
+                         f"target {target!r} is not supported")
     merged_terms, warnings = merge_terms(data["ingress"], zone_name, data["hosts"], defs=defs)
 
     if warnings:
@@ -674,14 +708,14 @@ def emit_zone_yaml(zone_name, data, terminal="log-accept", target="nftables", de
         print(f"{'='*60}\n", file=sys.stderr)
 
     explicit_denies = build_explicit_denies(data["intrazone"])
-    ghost_drop      = build_ghost_host_drop(zone_name)
-    terminal_rule   = build_terminal_rule(terminal)
+    ghost_drop      = build_ghost_host_drop(zone_name, data["hosts"])
+    terminal_rule   = dict(build_terminal_rule(terminal), **{"destination-address": zone_name})
     ingress_terms   = merged_terms + explicit_denies + [ghost_drop, terminal_rule]
 
     filters = [
         {
-            "header": {"targets": {target: _options(target, "mixed input")}},
-            "terms":  ingress_terms,
+            "header": {"targets": {target: FORWARD_HEADER}},
+            "terms":  _prefixed(ingress_terms, zone_name),
         }
     ]
 
@@ -693,12 +727,12 @@ def emit_zone_yaml(zone_name, data, terminal="log-accept", target="nftables", de
         # open end) would have its unmatched egress silently dropped at the
         # zone edge — the breakage log-accept exists to prevent, enforced one
         # layer up where the host cannot see it.
-        eg_terminal = dict(build_terminal_rule(terminal))
+        eg_terminal = dict(build_terminal_rule(terminal), **{"source-address": zone_name})
         eg_terminal["name"] += "-egress"
         egress_terms.append(eg_terminal)
         filters.append({
-            "header": {"targets": {target: _options(target, "mixed output")}},
-            "terms":  egress_terms,
+            "header": {"targets": {target: FORWARD_HEADER}},
+            "terms":  _prefixed(egress_terms, zone_name),
         })
 
     return {
@@ -715,18 +749,63 @@ def emit_zone_yaml(zone_name, data, terminal="log-accept", target="nftables", de
 # Main
 # ---------------------------------------------------------------------------
 
+def firewall_include(path, defs=None):
+    """The firewall's own host policy, as a filter list for the include: its
+    nftables filters (input, output) with term names prefixed by the host, so
+    they cannot share a chain with a zone's. The host token is the file name,
+    as for every host policy."""
+    doc = load_yaml(path)
+    host = normalize_token(os.path.splitext(os.path.basename(path))[0])
+    filters = []
+    for f in doc.get("filters") or []:
+        opts = (f.get("header", {}).get("targets") or {}).get("nftables")
+        if opts is None:
+            continue
+        filters.append({"header": {"targets": {"nftables": opts}},
+                        "terms": _prefixed(f.get("terms") or [], host)})
+    if not filters:
+        raise ValueError(f"{path}: no nftables filter to take the firewall's own policy from")
+    return host, filters
+
+
+def write_include(path, metadata, filters):
+    """An include-only policy: aclgen compiles it only through pol/<NAME>.yml."""
+    with open(path, "w") as f:
+        dump_zone_yaml({"metadata": metadata, "filters_include_only": filters}, f)
+
+
+def _base_dir(outdir):
+    """--outdir is the aclgen base directory. An older call named its pol/
+    directory (zones/pol); take the parent rather than nest pol/pol."""
+    outdir = os.path.normpath(outdir)
+    if os.path.basename(outdir) == "pol":
+        parent = os.path.dirname(outdir) or "."
+        print(f"note: --outdir names a pol/ directory; writing to {parent}/ "
+              f"(includes/ and pol/)", file=sys.stderr)
+        return parent
+    return outdir
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description="Merge per-host aerleon YAMLs into per-zone firewall policy."
+        description="Merge per-host aerleon YAMLs into policy for the central firewall."
     )
     parser.add_argument("--hosts",    required=True,
                         help="Glob pattern for host policy YAMLs, e.g. 'policies/pol/*.yml'")
     parser.add_argument("--defs",     default="def",
                         help="Aerleon definitions directory (default: def)")
     parser.add_argument("--outdir",   default="zones",
-                        help="Output directory for zone YAMLs (default: zones/)")
-    parser.add_argument("--target",   default="nftables",
-                        help="Aerleon target platform (default: nftables)")
+                        help="aclgen base directory to write includes/ and pol/ under "
+                             "(default: zones)")
+    parser.add_argument("--firewall", default=None, metavar="POLICY",
+                        help="The firewall's own host policy (input, output); "
+                             "included in the ruleset beside the zones")
+    parser.add_argument("--name",     default=None,
+                        help="Name of the compiled policy, pol/NAME.yml (default: the "
+                             "--firewall host token, else 'firewall')")
+    parser.add_argument("--target",   default="nftables", choices=["nftables"],
+                        help="Aerleon target platform; the forward hook is nftables' "
+                             "(default: nftables)")
     parser.add_argument("--terminal", default="log-accept",
                         choices=["log-accept", "log-drop", "drop"],
                         help=(
@@ -738,20 +817,34 @@ def main():
     args = parser.parse_args()
 
     host_yamls = glob.glob(args.hosts)
+    if args.firewall:
+        # The firewall is not a member of a zone it filters for.
+        fw_real = os.path.realpath(args.firewall)
+        host_yamls = [h for h in host_yamls if os.path.realpath(h) != fw_real]
     if not host_yamls:
         print(f"No files matched: {args.hosts}", file=sys.stderr)
         sys.exit(1)
 
     defs = naming.Naming(args.defs)
-    os.makedirs(args.outdir, exist_ok=True)
+    base = _base_dir(args.outdir)
+    inc_dir, pol_dir = os.path.join(base, "includes"), os.path.join(base, "pol")
+    os.makedirs(inc_dir, exist_ok=True)
+    os.makedirs(pol_dir, exist_ok=True)
 
+    if not args.firewall:
+        print("note: no --firewall policy: the ruleset filters transit only, and "
+              "the firewall's own traffic is left to whatever else it loads "
+              "(a second compiled policy would share this one's table)",
+              file=sys.stderr)
     zones = build_zones(host_yamls, defs)
+    includes = []
 
-    for zone_name, data in zones.items():
+    for zone_name, data in sorted(zones.items()):
         out = emit_zone_yaml(zone_name, data, terminal=args.terminal, target=args.target, defs=defs)
-        outpath = os.path.join(args.outdir, f"{zone_name}.yml")
-        with open(outpath, "w") as f:
-            dump_zone_yaml(out, f)
+        outpath = os.path.join(inc_dir, f"{zone_name}.yml")
+        write_include(outpath, out["metadata"], out["filters"])
+        includes.append(f"includes/{zone_name}.yml")
+        ghost = f"{zone_name}-drop-ghost-hosts"
         allow_count = sum(
             1 for t in out["filters"][0]["terms"]
             if t.get("action", "accept").lower() not in ("drop", "deny")
@@ -760,7 +853,7 @@ def main():
         deny_count = sum(
             1 for t in out["filters"][0]["terms"]
             if t.get("action", "accept").lower() in ("drop", "deny")
-            and t.get("name") not in ("drop-ghost-hosts",)
+            and t.get("name") != ghost
             and t.get("logging") is None
         )
         print(
@@ -769,6 +862,27 @@ def main():
             f"ghost-drop, {args.terminal} terminal — "
             f"{len(data['hosts'])} hosts)"
         )
+
+    name = args.name
+    if args.firewall:
+        try:
+            fw_host, fw_filters = firewall_include(args.firewall, defs)
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            sys.exit(1)
+        outpath = os.path.join(inc_dir, f"{fw_host}.yml")
+        write_include(outpath, {"host": fw_host, "firewall": True}, fw_filters)
+        includes.append(f"includes/{fw_host}.yml")
+        name = name or fw_host
+        print(f"Written {outpath} (the firewall's own policy, "
+              f"{len(fw_filters)} filter(s))")
+    name = name or "firewall"
+
+    master = os.path.join(pol_dir, f"{name}.yml")
+    with open(master, "w") as f:
+        dump_zone_yaml({"filters": [{"include": i} for i in includes]}, f)
+    print(f"Written {master}: includes {len(includes)} file(s); compile with "
+          f"aclgen --base_directory {base}")
 
 
 if __name__ == "__main__":

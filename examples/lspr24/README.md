@@ -86,7 +86,7 @@ firru merge-zones --hosts 'policies/<variant>/*.yml' --defs def/ --outdir zones/
 | `policies/r4-block-early/` | r2 with every service the night window never saw removed: 266 of 629 terms, on 50 hosts: every host taking every zero-evidence `rm` its diff proposes, which is exactly the set r2 marks `log-drop candidate` (`verify/r4_marks.py`). ws5-m365, whose address is withheld because the capture does not cover it (`no_flow_data` in `assumptions.yml`), has no evidence either way and keeps its terms |
 | `reports/` | precomputed reports, so the results read without the dataset: `hourly/`, one host's d2 an hour at a time (`make hourly`); `check/`, the night-trained policy against d2's first hour (`make check-live`) |
 | `proposals/` | the edits as firru commands, each line with its reason, so a reader sees what was proposed and what was declined: `tighten.sh`, r1 into r2, with the pinned edits commented out (`make tighten`); `block-early/`, the `firru rm` lines that turn r2 into r4, one script per host, a scored term's commented out (`make block-early`) |
-| `zones/<variant>/` | each variant merged per network, the form a firewall takes |
+| `zones/<variant>/` | each variant merged per network for a central firewall: `includes/<zone>.yml` per zone, `pol/firewall.yml` includes them |
 
 Every policy and zone file compiles with Aerleon against `def/`. Files are
 named by inventory token (`dc1_int_beg_05_berylia_org.yml`) rather than the

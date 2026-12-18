@@ -1,0 +1,10 @@
+filters:
+- include: includes/baf_15.yml
+- include: includes/baf_int.yml
+- include: includes/beg_17.yml
+- include: includes/beg_5.yml
+- include: includes/beg_int_12.yml
+- include: includes/bgp_20.yml
+- include: includes/bgp_5.yml
+- include: includes/bgp_int.yml
+- include: includes/core.yml

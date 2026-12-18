@@ -1,0 +1,235 @@
+metadata:
+  host: baf_int
+  zone: baf_int
+  hosts:
+  - mail_int_baf_05_berylia_org
+  - ticketdesk_int_baf_05_berylia_org
+  - ws1-baf01_int_baf_05_berylia_org
+  - ws3-baf05_int_baf_05_berylia_org
+filters_include_only:
+- header:
+    targets:
+      nftables: mixed forward ACCEPT noverbose
+  terms:
+  - name: baf_int-allow-icmp-any-shared
+    protocol: icmp
+    action: accept
+    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
+  - name: baf_int-allow-icmpv6-any-shared
+    protocol: icmpv6
+    action: accept
+    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
+  - name: baf_int-allow-tcp-SSH-shared
+    protocol: tcp
+    destination-port: SSH
+    action: accept
+    source-address:
+    - BAF_INT_GT
+    - BAF_INT_MGMT
+    - MGMT_HOSTS
+    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-SMTP
+    protocol: tcp
+    destination-port: SMTP
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-allow-tcp-HTTP-shared
+    protocol: tcp
+    destination-port: HTTP
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-TCP_81
+    protocol: tcp
+    destination-port: TCP_81
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER-shared
+    protocol: tcp
+    destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+  - name: baf_int-allow-tcp-HTTPS-shared
+    protocol: tcp
+    destination-port: HTTPS
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-TCP_444
+    protocol: tcp
+    destination-port: TCP_444
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-allow-tcp-WINDOWS-SMB-shared
+    protocol: tcp
+    destination-port: WINDOWS-SMB
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-SMTPS
+    protocol: tcp
+    destination-port: SMTPS
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-MSEXCHANGEDELIVERY
+    protocol: tcp
+    destination-port: MSEXCHANGEDELIVERY
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-SMTP-SUBMIT
+    protocol: tcp
+    destination-port: SMTP-SUBMIT
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-WINDOWS-RPC-HTTPS
+    protocol: tcp
+    destination-port: WINDOWS-RPC-HTTPS
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-MSEXCHANGEFRONTENDTRANSPORT
+    protocol: tcp
+    destination-port: MSEXCHANGEFRONTENDTRANSPORT
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-SMSVCHOST
+    protocol: tcp
+    destination-port: SMSVCHOST
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-MSEXCHANGEADTOPOLOGY
+    protocol: tcp
+    destination-port: MSEXCHANGEADTOPOLOGY
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-EDGETRANSPORT
+    protocol: tcp
+    destination-port: EDGETRANSPORT
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-allow-tcp-RDP-shared
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address:
+    - BAF_INT_GT
+    - BAF_INT_MGMT
+    - MGMT_HOSTS
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-TCP_3800
+    protocol: tcp
+    destination-port: TCP_3800
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-HOSTCONTROLLERSERVICE
+    protocol: tcp
+    destination-port: HOSTCONTROLLERSERVICE
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-NODERUNNER
+    protocol: tcp
+    destination-port: NODERUNNER
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-allow-tcp-WINRM-HTTP-shared
+    protocol: tcp
+    destination-port: WINRM-HTTP
+    action: accept
+    source-address:
+    - BAF_INT_GT
+    - BAF_INT_MGMT
+    - MGMT_HOSTS
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-MSEXCHANGERPC
+    protocol: tcp
+    destination-port: MSEXCHANGERPC
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-mail_int_baf_05_berylia_org-allow-tcp-WINDOWS-RPC-DYNAMIC
+    protocol: tcp
+    destination-port: WINDOWS-RPC-DYNAMIC
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org
+  - name: baf_int-allow-udp-NTP-shared
+    protocol: udp
+    destination-port: NTP
+    action: accept
+    source-address: ANY
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
+  - name: baf_int-allow-udp-RDP-shared
+    protocol: udp
+    destination-port: RDP
+    action: accept
+    source-address:
+    - BAF_INT_GT
+    - BAF_INT_MGMT
+    - MGMT_HOSTS
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+  - name: baf_int-ws1-baf01_int_baf_05_berylia_org-allow-tcp-WINDOWS-WINRM-UNCONFIGURED
+    protocol: tcp
+    destination-port: WINDOWS-WINRM-UNCONFIGURED
+    action: accept
+    source-address: ANY
+    destination-address: ws1-baf01_int_baf_05_berylia_org
+  - name: baf_int-ws3-baf05_int_baf_05_berylia_org-allow-udp-IPP
+    protocol: udp
+    destination-port: IPP
+    action: accept
+    source-address: ANY_V4
+    destination-address: ws3-baf05_int_baf_05_berylia_org
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: baf_int-deny-ext-tcp-NETBIOS-SSN-LEGACY
+    action: deny
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+    protocol: tcp
+    destination-port: NETBIOS-SSN-LEGACY
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: baf_int-deny-ext-tcp-WINDOWS-CDP
+    action: deny
+    destination-address: ws1-baf01_int_baf_05_berylia_org
+    protocol: tcp
+    destination-port: WINDOWS-CDP
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: baf_int-deny-ext-udp-NETBIOS-DGM-LEGACY
+    action: deny
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+    protocol: udp
+    destination-port: NETBIOS-DGM-LEGACY
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: baf_int-deny-ext-udp-NETBIOS-NS-LEGACY
+    action: deny
+    destination-address: mail_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org
+    protocol: udp
+    destination-port: NETBIOS-NS-LEGACY
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: baf_int-deny-ext-udp-WINDOWS-CDP
+    action: deny
+    destination-address: ws1-baf01_int_baf_05_berylia_org
+    protocol: udp
+    destination-port: WINDOWS-CDP
+# Ghost host catch-all: drops traffic to addresses in baf_int that no host policy covers. Every legitimate host should appear in policies/pol/.
+  - name: baf_int-drop-ghost-hosts
+    action: deny
+    destination-address: baf_int
+    destination-exclude: mail_int_baf_05_berylia_org ticketdesk_int_baf_05_berylia_org ws1-baf01_int_baf_05_berylia_org ws3-baf05_int_baf_05_berylia_org
+# INITIAL DEPLOYMENT: accept + log all unmatched traffic. Promote to log-drop (--terminal log-drop) once rules are stable.
+  - name: baf_int-log-accept-ANY
+    action: accept
+    logging: true
+    destination-address: baf_int

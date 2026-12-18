@@ -14,7 +14,7 @@ UPDATE=
 # examples/baselines/, flows are generated).
 declare -A KEEP=(
   [fleet]="review.sh def policies/staged policies/tightened policies/pol policies/block-early out"
-  [fleet-zones]="policies/pol zones/pol out"
+  [fleet-zones]="policies/pol zones/includes zones/pol out"
 )
 
 status=0
