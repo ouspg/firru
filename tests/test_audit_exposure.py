@@ -200,6 +200,28 @@ def test_rules_windows_reports_inert_are_ignored():
     assert not winfw.inert(dict(live, Enforcement='ProfileInactive Enforced'))
 
 
+def test_local_rules_under_a_policy_that_disallows_them_are_ignored():
+    """With AllowLocalFirewallRules False (a GPO such as a DC firewall
+    baseline), the ActiveStore still lists every local rule, but Windows
+    evaluates only the policy's. Windows marks most of them
+    LocalFirewallRulesNotAllowed, others only OptimizedOut."""
+    gpo = dict(rule('ldap', '389'), Source='GroupPolicy', Enforcement='ProfileInactive Enforced')
+    marked = dict(rule('smb', '445'), Source='Local',
+                  Enforcement='LocalFirewallRulesNotAllowed LocalFirewallRulesNotAllowed')
+    optimized = dict(rule('rdp', '3389'), Source='Local', Enforcement='OptimizedOut')
+    lsts = [lst(389), lst(445), lst(3389)]
+    f = fw([gpo, marked, optimized])
+    for p in f['profiles']:
+        p['AllowLocalFirewallRules'] = 'False'
+    assert classes(winfw.exposure(f, lsts)) == {
+        ('tcp', 389): 'open', ('tcp', 445): 'blocked', ('tcp', 3389): 'blocked'}
+    # The flag on another profile than the live one changes nothing.
+    for p in f['profiles']:
+        p['AllowLocalFirewallRules'] = 'False' if p['Name'] == 'Domain' else 'NotConfigured'
+    assert classes(winfw.exposure(f, lsts))[('tcp', 3389)] == 'open'
+    assert winfw.inert(marked)
+
+
 def test_system_scoped_stale_rules_are_open_to_httpsys_and_owners_resolve():
     f = fw([rule('RemoteDesktop-In-TCP-WSS', '3392', program='System'),
             rule('winrm', '5985', program='System')])

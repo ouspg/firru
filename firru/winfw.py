@@ -124,15 +124,38 @@ def parse_profiles(v):
 def inert(r):
     """Windows' own word that an enabled rule has no effect: an EnforcementStatus
     reason starting with 'No' (NoDynamicTransport, NoRemoteAddress, NoLocalPort
-    ...). Absent in loot from before loot-host.ps1 collected it."""
-    return any(t.startswith('No') for t in re.split(r'[\s,]+', str(r.get('Enforcement') or '')) if t)
+    ...), or LocalFirewallRulesNotAllowed (a local rule under a policy that
+    sets AllowLocalFirewallRules False). Absent in loot from before
+    loot-host.ps1 collected it."""
+    return any(t.startswith('No') or t == 'LocalFirewallRulesNotAllowed'
+               for t in re.split(r'[\s,]+', str(r.get('Enforcement') or '')) if t)
+
+
+def local_rules_ignored(fw):
+    """Profiles where Group Policy sets AllowLocalFirewallRules False: there
+    Windows evaluates only the policy's rules, though the ActiveStore still
+    lists the local ones. NotConfigured, or not recorded, allows them."""
+    return frozenset(p['Name'] for p in fw.get('profiles') or []
+                     if p.get('Name') and str(p.get('AllowLocalFirewallRules')).lower() == 'false')
+
+
+def _ignored_local(r, ignored, live):
+    """A local rule whose every live profile ignores local rules. Windows does
+    not always say so per rule (OptimizedOut), so the profile flag decides."""
+    if not ignored or str(r.get('Source') or '').lower() != 'local':
+        return False
+    where = (parse_profiles(r.get('Profile')) or ALL_PROFILES) & live
+    return bool(where) and where <= ignored
 
 
 def rules(fw, direction='Inbound'):
     """Enabled, effective rules of one direction, normalized."""
     out = []
+    ignored, live = local_rules_ignored(fw), active_profiles(fw)
     for r in fw.get('rules') or []:
         if not _bool(r.get('Enabled')) or str(r.get('Direction')) != direction or inert(r):
+            continue
+        if _ignored_local(r, ignored, live):
             continue
         ranges, port_kws, port_any = parse_ports(r.get('LocalPort'))
         nets, addr_kws, remote_any = parse_addrs(r.get('RemoteAddress'))
