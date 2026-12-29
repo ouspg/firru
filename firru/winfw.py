@@ -1,7 +1,8 @@
 """
 firru.winfw — Windows Firewall rules as loot-host.ps1 collects them
 (firewall.json: profiles, interfaces, and every ActiveStore rule joined with
-its port, address, application and service filters), normalized once so the
+its port, address, application and service filters; a GPO rule's filters
+from RSOP when collected), normalized once so the
 ruleset reader (winfw-to-aerleon) and the exposure check read them alike.
 
 What Windows evaluates and the normalization keeps:
@@ -148,11 +149,30 @@ def _ignored_local(r, ignored, live):
     return bool(where) and where <= ignored
 
 
+#: What a rule's filters say, as opposed to the rule itself (name, enabled,
+#: action, enforcement), which the ActiveStore gets right.
+FILTER_FIELDS = ('Protocol', 'LocalPort', 'RemotePort', 'IcmpType', 'LocalAddress',
+                 'RemoteAddress', 'Program', 'Package', 'Service', 'InterfaceAlias',
+                 'InterfaceType')
+
+
+def records(fw):
+    """The ActiveStore rules, with each Group Policy rule's filters taken from
+    its RSOP record when loot-host read one. A GPO rule that reuses the ID of
+    a built-in local rule (DC firewall baselines do) shows that local rule's
+    filters in the ActiveStore; RSOP keeps the policy's own."""
+    rsop = {(r.get('Name'), r.get('Direction')): r for r in fw.get('rsop_rules') or []}
+    for r in fw.get('rules') or []:
+        p = rsop.get((r.get('Name'), r.get('Direction'))) \
+            if str(r.get('Source') or '').lower() == 'grouppolicy' else None
+        yield dict(r, **{k: p.get(k) for k in FILTER_FIELDS}) if p else r
+
+
 def rules(fw, direction='Inbound'):
     """Enabled, effective rules of one direction, normalized."""
     out = []
     ignored, live = local_rules_ignored(fw), active_profiles(fw)
-    for r in fw.get('rules') or []:
+    for r in records(fw):
         if not _bool(r.get('Enabled')) or str(r.get('Direction')) != direction or inert(r):
             continue
         if _ignored_local(r, ignored, live):
@@ -394,8 +414,8 @@ def layer_matcher(layers):
 def rule_diff(base_fw, host_fw):
     """{'profiles': [(name, {field: (stock, host)})], 'added', 'enabled', 'disabled',
     'removed': [rule], 'changed': [(rule, [(field, stock, host)])]}"""
-    base = {rule_key(r): _norm_rule(r) for r in base_fw.get('rules') or []}
-    host = {rule_key(r): _norm_rule(r) for r in host_fw.get('rules') or []}
+    base = {rule_key(r): _norm_rule(r) for r in records(base_fw)}
+    host = {rule_key(r): _norm_rule(r) for r in records(host_fw)}
     bp = {p.get('Name'): p for p in base_fw.get('profiles') or []}
     profiles = []
     for p in host_fw.get('profiles') or []:
