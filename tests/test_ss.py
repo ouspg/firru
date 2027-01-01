@@ -130,7 +130,8 @@ class TestIproute2SixHeader:
         import jc
         lines = self.FIXTURE.read_text().splitlines(True)
         body = [l for l in lines[1:] if "tcp" in l]
-        with pytest.raises(KeyError):
+        # A KeyError up to jc 1.26, its own ParseError from 1.27.
+        with pytest.raises((KeyError, jc.exceptions.ParseError)):
             jc.parse("ss", "".join(["# ss-version: whatever\n"] + body))
 
 
