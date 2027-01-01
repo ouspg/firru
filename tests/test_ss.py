@@ -128,10 +128,11 @@ class TestIproute2SixHeader:
         """Reproduced directly, so the real cause is pinned rather than the
         one I guessed."""
         import jc
+        from jc.exceptions import ParseError
         lines = self.FIXTURE.read_text().splitlines(True)
         body = [l for l in lines[1:] if "tcp" in l]
         # A KeyError up to jc 1.26, its own ParseError from 1.27.
-        with pytest.raises((KeyError, jc.exceptions.ParseError)):
+        with pytest.raises((KeyError, ParseError)):
             jc.parse("ss", "".join(["# ss-version: whatever\n"] + body))
 
 
