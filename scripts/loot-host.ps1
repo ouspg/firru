@@ -39,8 +39,11 @@
 #                       enforced -- joined with its port, address, application
 #                       and service filters. Get-NetFirewallRule alone, which
 #                       is what PoSh-R2 exports, carries none of those: no
-#                       ports, no addresses, no program. Plus the count of
-#                       IPsec connection security / main mode rules.
+#                       ports, no addresses, no program. With Group Policy
+#                       rules present, also rsop_rules: the same records from
+#                       the RSOP store, whose filters are the policy's own.
+#                       Plus the count of IPsec connection security / main
+#                       mode rules.
 #   hostname         -- the FQDN, or the bare name off a domain.
 #   errors.txt       -- whatever failed. Absent means nothing did.
 #   manifest.sha256  -- sha256 of the sorted (proto, scope, port, process)
@@ -287,16 +290,6 @@ Step 'firewall' {
         foreach ($i in $items) { $h[$i.InstanceID] = $i }
         $h
     }
-    $ports = & $index (Get-NetFirewallPortFilter -All -PolicyStore $store)
-    $addrs = & $index (Get-NetFirewallAddressFilter -All -PolicyStore $store)
-    $apps  = & $index (Get-NetFirewallApplicationFilter -All -PolicyStore $store)
-    $svcs  = & $index (Get-NetFirewallServiceFilter -All -PolicyStore $store)
-    # Interface scoping: a rule for Wi-Fi Direct or one adapter only reads as
-    # "any interface" without these (Server 2025 enables WFD driver rules for
-    # System on every port).
-    $ifs   = & $index (Get-NetFirewallInterfaceFilter -All -PolicyStore $store -ErrorAction SilentlyContinue)
-    $iftys = & $index (Get-NetFirewallInterfaceTypeFilter -All -PolicyStore $store -ErrorAction SilentlyContinue)
-
     # The comma keeps a one-element list a list: PowerShell unrolls arrays
     # out of an `if` or a function, and ConvertTo-Json then writes "3389"
     # where every other rule has ["80", "443"].
@@ -304,43 +297,69 @@ Step 'firewall' {
         if ($filter) { , @($filter.$field) } else { , @() }
     }
 
-    $rules = Get-NetFirewallRule -PolicyStore $store | ForEach-Object {
-        $id = $_.InstanceID
-        $pf = $ports[$id]; $af = $addrs[$id]; $ap = $apps[$id]; $sf = $svcs[$id]
-        $if = $ifs[$id]; $it = $iftys[$id]
-        [ordered]@{
-            Name          = $_.Name
-            DisplayName   = $_.DisplayName
-            Group         = $_.Group
-            DisplayGroup  = $_.DisplayGroup
-            Enabled       = [string]$_.Enabled -eq 'True'
-            # Whether Windows actually plumbed the rule into WFP. Enabled rules
-            # can still be inert: Server 2025's Wi-Fi Direct rules (System,
-            # every port) are 'ProfileInactive NoDynamicTransport' and have no
-            # filter until a WFD link exists; keyword rules whose keyword
-            # resolves to nothing are NoRemoteAddress / NoLocalPort.
-            Enforcement   = [string]$_.EnforcementStatus
-            Status        = [string]$_.PrimaryStatus
-            Direction     = [string]$_.Direction
-            Action        = [string]$_.Action
-            Profile       = [string]$_.Profile
-            EdgeTraversal = [string]$_.EdgeTraversalPolicy
-            Source        = [string]$_.PolicyStoreSourceType
-            Protocol      = if ($pf) { [string]$pf.Protocol } else { $null }
-            LocalPort     = List-Of $pf 'LocalPort'
-            RemotePort    = List-Of $pf 'RemotePort'
-            IcmpType      = List-Of $pf 'IcmpType'
-            LocalAddress  = List-Of $af 'LocalAddress'
-            RemoteAddress = List-Of $af 'RemoteAddress'
-            Program       = if ($ap) { $ap.Program } else { $null }
-            Package       = if ($ap) { $ap.Package } else { $null }
-            Service       = if ($sf) { $sf.Service } else { $null }
-            # Store-app rules: the AppContainer SID that owns the rule, when
-            # the application filter does not carry it as Package.
-            Owner         = if ($_.Owner) { [string]$_.Owner } else { $null }
-            InterfaceAlias = List-Of $if 'InterfaceAlias'
-            InterfaceType = if ($it) { [string]$it.InterfaceType } else { $null }
+    # One record per rule of a store, with its filters. ActiveStore is what
+    # the host enforces; see RSOP below for why a GPO rule needs a second read.
+    function Rule-Records([string]$store) {
+        $ports = & $index (Get-NetFirewallPortFilter -All -PolicyStore $store)
+        $addrs = & $index (Get-NetFirewallAddressFilter -All -PolicyStore $store)
+        $apps  = & $index (Get-NetFirewallApplicationFilter -All -PolicyStore $store)
+        $svcs  = & $index (Get-NetFirewallServiceFilter -All -PolicyStore $store)
+        # Interface scoping: a rule for Wi-Fi Direct or one adapter only reads as
+        # "any interface" without these (Server 2025 enables WFD driver rules for
+        # System on every port).
+        $ifs   = & $index (Get-NetFirewallInterfaceFilter -All -PolicyStore $store -ErrorAction SilentlyContinue)
+        $iftys = & $index (Get-NetFirewallInterfaceTypeFilter -All -PolicyStore $store -ErrorAction SilentlyContinue)
+
+        Get-NetFirewallRule -PolicyStore $store | ForEach-Object {
+            $id = $_.InstanceID
+            $pf = $ports[$id]; $af = $addrs[$id]; $ap = $apps[$id]; $sf = $svcs[$id]
+            $if = $ifs[$id]; $it = $iftys[$id]
+            [ordered]@{
+                Name          = $_.Name
+                DisplayName   = $_.DisplayName
+                Group         = $_.Group
+                DisplayGroup  = $_.DisplayGroup
+                Enabled       = [string]$_.Enabled -eq 'True'
+                # Whether Windows actually plumbed the rule into WFP. Enabled rules
+                # can still be inert: Server 2025's Wi-Fi Direct rules (System,
+                # every port) are 'ProfileInactive NoDynamicTransport' and have no
+                # filter until a WFD link exists; keyword rules whose keyword
+                # resolves to nothing are NoRemoteAddress / NoLocalPort.
+                Enforcement   = [string]$_.EnforcementStatus
+                Status        = [string]$_.PrimaryStatus
+                Direction     = [string]$_.Direction
+                Action        = [string]$_.Action
+                Profile       = [string]$_.Profile
+                EdgeTraversal = [string]$_.EdgeTraversalPolicy
+                Source        = [string]$_.PolicyStoreSourceType
+                Protocol      = if ($pf) { [string]$pf.Protocol } else { $null }
+                LocalPort     = List-Of $pf 'LocalPort'
+                RemotePort    = List-Of $pf 'RemotePort'
+                IcmpType      = List-Of $pf 'IcmpType'
+                LocalAddress  = List-Of $af 'LocalAddress'
+                RemoteAddress = List-Of $af 'RemoteAddress'
+                Program       = if ($ap) { $ap.Program } else { $null }
+                Package       = if ($ap) { $ap.Package } else { $null }
+                Service       = if ($sf) { $sf.Service } else { $null }
+                # Store-app rules: the AppContainer SID that owns the rule, when
+                # the application filter does not carry it as Package.
+                Owner         = if ($_.Owner) { [string]$_.Owner } else { $null }
+                InterfaceAlias = List-Of $if 'InterfaceAlias'
+                InterfaceType = if ($it) { [string]$it.InterfaceType } else { $null }
+            }
         }
+
+    }
+
+    $rules = Rule-Records $store
+    # A GPO rule can reuse the ID of a built-in local rule (DC firewall
+    # baselines do), and then the ActiveStore resolves its address and port
+    # filters to the local rule's. RSOP holds the policy's own values, so a
+    # host with any Group Policy rule gets them as rsop_rules too.
+    $rsop = @()
+    if (@($rules | Where-Object { $_.Source -eq 'GroupPolicy' }).Count) {
+        try { $rsop = @(Rule-Records 'RSOP') }
+        catch { Write-Warning "firewall: RSOP not read: $_" }
     }
 
     $profiles = Get-NetFirewallProfile -PolicyStore $store | ForEach-Object {
@@ -372,6 +391,7 @@ Step 'firewall' {
         profiles   = @($profiles)
         interfaces = @($nets)
         rules      = @($rules)
+        rsop_rules = @($rsop)
         ipsec      = $ipsec
     })
 }

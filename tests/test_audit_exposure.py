@@ -200,6 +200,49 @@ def test_rules_windows_reports_inert_are_ignored():
     assert not winfw.inert(dict(live, Enforcement='ProfileInactive Enforced'))
 
 
+def test_local_rules_under_a_policy_that_disallows_them_are_ignored():
+    """With AllowLocalFirewallRules False (a GPO such as a DC firewall
+    baseline), the ActiveStore still lists every local rule, but Windows
+    evaluates only the policy's. Windows marks most of them
+    LocalFirewallRulesNotAllowed, others only OptimizedOut."""
+    gpo = dict(rule('ldap', '389'), Source='GroupPolicy', Enforcement='ProfileInactive Enforced')
+    marked = dict(rule('smb', '445'), Source='Local',
+                  Enforcement='LocalFirewallRulesNotAllowed LocalFirewallRulesNotAllowed')
+    optimized = dict(rule('rdp', '3389'), Source='Local', Enforcement='OptimizedOut')
+    lsts = [lst(389), lst(445), lst(3389)]
+    f = fw([gpo, marked, optimized])
+    for p in f['profiles']:
+        p['AllowLocalFirewallRules'] = 'False'
+    assert classes(winfw.exposure(f, lsts)) == {
+        ('tcp', 389): 'open', ('tcp', 445): 'blocked', ('tcp', 3389): 'blocked'}
+    # The flag on another profile than the live one changes nothing.
+    for p in f['profiles']:
+        p['AllowLocalFirewallRules'] = 'False' if p['Name'] == 'Domain' else 'NotConfigured'
+    assert classes(winfw.exposure(f, lsts))[('tcp', 3389)] == 'open'
+    assert winfw.inert(marked)
+
+
+def test_a_gpo_rule_reads_its_filters_from_rsop():
+    """A GPO rule reusing a built-in rule's ID shows the built-in rule's
+    filters in the ActiveStore (here: any source); RSOP has the policy's
+    own (one management host). The rule itself, enabled and enforced, is the
+    ActiveStore's."""
+    local = dict(rule('WINRM-HTTP-In-TCP', '5985'), Source='Local',
+                 Enforcement='LocalFirewallRulesNotAllowed')
+    gpo = dict(rule('WINRM-HTTP-In-TCP', '5985'), Source='GroupPolicy',
+               Enforcement='ProfileInactive Enforced')
+    f = fw([local, gpo])
+    for p in f['profiles']:
+        p['AllowLocalFirewallRules'] = 'False'
+    assert winfw.rules(f)[0]['remote_any']
+    f['rsop_rules'] = [dict(rule('WINRM-HTTP-In-TCP', '5985', remote='192.0.2.5'),
+                            Enabled='True', Enforcement='')]
+    [r] = winfw.rules(f)
+    assert not r['remote_any'] and [str(n) for n in r['remote']] == ['192.0.2.5/32']
+    # A local rule never takes RSOP filters, even with the same name.
+    assert winfw.records(dict(f, rules=[local])).__next__() is local
+
+
 def test_system_scoped_stale_rules_are_open_to_httpsys_and_owners_resolve():
     f = fw([rule('RemoteDesktop-In-TCP-WSS', '3392', program='System'),
             rule('winrm', '5985', program='System')])
