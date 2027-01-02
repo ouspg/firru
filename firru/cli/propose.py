@@ -1076,11 +1076,9 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
         comment, annotations, raw_ips = summarise_annotations(ip_counter, annotator)
         token_list, _ = best_tokens(annotations, annotator.group_members)
 
-        term_name = (
-            f"{EGRESS_PREFIX}-{proto}-{svc}"
-            if len(svc) < 18
-            else f"{EGRESS_PREFIX}-{proto}-{svc[:18]}"
-        )
+        # The whole service name: cut short, two services can end up as one name,
+        # which aerleon refuses. nft takes 255 characters.
+        term_name = f"{EGRESS_PREFIX}-{proto}-{svc}"
         t = CommentedMap()
         notes = [comment]
         t["name"]     = term_name

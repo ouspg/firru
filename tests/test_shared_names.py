@@ -81,6 +81,13 @@ def test_proposed_egress_terms_are_named_apart(flows):
     assert all(t["name"].startswith(EGRESS_PREFIX) for t in terms)
 
 
+def test_services_with_a_long_common_start_keep_their_own_names():
+    flows = {("tcp", f"WINDOWS-HYPERV-REPLICA-{s}"): Counter({"203.0.113.7": 3})
+             for s in ("HTTP", "HTTPS")}
+    got = [t["name"] for t in build_egress_terms(flows, Annotator(), None)]
+    assert len(got) == len(set(got)) and "allow-egress-tcp-WINDOWS-HYPERV-REPLICA-HTTPS" in got
+
+
 def test_a_synthesized_policy_compiles_to_one_chain_per_term():
     from aerleon import api
     from aerleon.lib import naming
