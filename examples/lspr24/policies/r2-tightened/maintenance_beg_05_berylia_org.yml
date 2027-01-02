@@ -58,17 +58,17 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 181 hits: beg_5 (2a07:1182:5:20::1) [never answered] | 137 hits: fw1-beg_05_berylia_org (2a07:1182:5:20::11) [never answered] | 84 hits: BEG_5_GT (2a07:1182:5:20::60)
-      - name: allow-icmpv6-ICMPV6
+      - name: allow-egress-icmpv6-ICMPV6
         protocol: icmpv6
         destination-address:
           - fw1-beg
@@ -76,29 +76,29 @@ filters:
           - beg_5
         action: accept
 # [auto] 283 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1514
+      - name: allow-egress-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
         destination-address: siem-server
         action: accept
 # [auto] 56 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1515
+      - name: allow-egress-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
         destination-address: siem-server
         action: accept
 # [auto] 1 hits: MGMT_HOSTS (100.97.5.62) [never answered]
-      - name: allow-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address: MGMT_HOSTS
         action: accept
 # [auto] 14094 hits: EXTERNAL (2a07:1181:95:95::4, 100.95.95.4) [never answered]
 # [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 2a07:1181:95:95::4/128 (7106 hits), 100.95.95.4/32 (6988 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

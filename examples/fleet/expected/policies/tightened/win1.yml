@@ -108,63 +108,63 @@ filters:
       targets:
         windows_advfirewall: out mixed
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 12 hits: dc1 (192.168.150.194)
-      - name: allow-tcp-KERBEROS-TCP
+      - name: allow-egress-tcp-KERBEROS-TCP
         protocol: tcp
         destination-port: KERBEROS-TCP
         destination-address: dc1
         action: accept
 # [auto] 10 hits: dc1 (192.168.150.194)
-      - name: allow-tcp-LDAP-TCP
+      - name: allow-egress-tcp-LDAP-TCP
         protocol: tcp
         destination-port: LDAP-TCP
         destination-address: dc1
         action: accept
 # [auto] 3 hits: dc1 (192.168.150.194)
-      - name: allow-tcp-WINDOWS-RPC-ENDPOI
+      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
         protocol: tcp
         destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
         destination-address: dc1
         action: accept
 # [auto] 6 hits: dc1 (192.168.150.194)
-      - name: allow-tcp-WINDOWS-SMB
+      - name: allow-egress-tcp-WINDOWS-SMB
         protocol: tcp
         destination-port: WINDOWS-SMB
         destination-address: dc1
         action: accept
 # [auto] 40 hits: dc1 (192.168.150.194)
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         destination-address: dc1
         action: accept
 # [auto] 4 hits: dc1 (192.168.150.194)
-      - name: allow-udp-KERBEROS-UDP
+      - name: allow-egress-udp-KERBEROS-UDP
         protocol: udp
         destination-port: KERBEROS-UDP
         destination-address: dc1
         action: accept
 # [auto] 6 hits: dc1 (192.168.150.194)
-      - name: allow-udp-LDAP-UDP
+      - name: allow-egress-udp-LDAP-UDP
         protocol: udp
         destination-port: LDAP-UDP
         destination-address: dc1
         action: accept
 # [auto] 24 hits: dc1 (192.168.150.194)
-      - name: allow-udp-NTP
+      - name: allow-egress-udp-NTP
         protocol: udp
         destination-port: NTP
         destination-address: dc1
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

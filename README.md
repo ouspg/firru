@@ -185,7 +185,9 @@ Each takes `--help`.
   the case study's inputs (`examples/lspr24/`).
 - `scripts/conn-audit.sh`, `scripts/conn-audit.ps1`: which process connected
   where, collected beside `loot-host/`. Nothing in firru 1.0 reads it yet;
-  `firru propose` builds egress terms from flows.
+  `firru propose` builds egress terms from flows. Their names start with
+  `allow-egress-`: nftables makes one chain of two terms with the same name, so
+  a name used on both sides applies both rules in both directions.
 
 ## Status
 

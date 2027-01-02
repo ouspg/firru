@@ -126,7 +126,7 @@ db1:
   postures: review-then-deploy takes `observed` only; block-early also takes `unexercised` and drops zero-evidence listeners (no data == can deny, log-drop as the net). CONTRADICTED and widenings are never runnable.
 web1:
   added (1) — new relations, safe to apply:
-    + allow-tcp-POSTGRES       out tcp/5432           dest db1
+    + allow-egress-tcp-POSTGRES out tcp/5432           dest db1
 
 == 6. accept the narrowings, then one decision tighten cannot make
 policies/pol/db1.yml: allow-tcp-POSTGRES source -> [web1, ws2]

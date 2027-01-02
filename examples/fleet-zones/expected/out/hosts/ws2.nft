@@ -25,26 +25,26 @@ table inet filtering_policies {
         jump allow-udp-MDNS
         jump drop-ANY
     }
-    chain allow-loopback {
+    chain allow-egress-loopback {
         ip saddr 127.0.0.0/8 ct state new accept
         ip6 saddr ::1/128 ct state new accept
     }
-    chain allow-icmp {
+    chain allow-egress-icmp {
         ip protocol icmp ct state new accept
     }
-    chain allow-icmpv6 {
+    chain allow-egress-icmpv6 {
         meta l4proto icmpv6 accept
     }
-    chain allow-ANY {
+    chain allow-egress-ANY {
         ct state new accept
     }
     chain root1 {
         type filter hook output priority 0; policy drop;
         ct state established,related accept
-        jump allow-loopback
-        jump allow-icmp
-        jump allow-icmpv6
-        jump allow-ANY
+        jump allow-egress-loopback
+        jump allow-egress-icmp
+        jump allow-egress-icmpv6
+        jump allow-egress-ANY
     }
 }
 

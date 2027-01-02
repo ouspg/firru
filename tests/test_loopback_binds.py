@@ -99,14 +99,14 @@ def test_linux_gets_an_explicit_loopback_term_in_both_filters():
     """nftables input policy is DROP, so the accept is load-bearing."""
     p = build("linux")
     assert "allow-loopback" in term_names(p, 0)
-    assert "allow-loopback" in term_names(p, 1)
+    assert "allow-egress-loopback" in term_names(p, 1)
 
 
 def test_windows_gets_no_loopback_term():
     """WFP permits loopback implicitly; the term would be inert noise."""
     p = build("windows")
     assert "allow-loopback" not in term_names(p, 0)
-    assert "allow-loopback" not in term_names(p, 1)
+    assert "allow-egress-loopback" not in term_names(p, 1)
 
 
 def test_windows_still_gets_icmp_and_the_terminal_drop():

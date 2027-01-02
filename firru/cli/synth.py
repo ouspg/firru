@@ -45,6 +45,7 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 from firru.ephemeral import (RANGE_TOKEN_FLOOR, ephemeral_for, is_ephemeral,
                              parse_range, range_for_os)
 from firru.owners import load_expected, load_owners, owner_evidence
+from firru.policy import EGRESS_PREFIX
 from firru.service_naming import choose_token, owner_surprise, token_width
 from firru.site_profile import get_dynamic_rules, get_suggested_rule, load_profile
 from firru.tokens import is_loopback, normalize_token
@@ -283,16 +284,17 @@ def pick_role(host, roles):
 # Policy skeleton builder
 # ---------------------------------------------------------------------------
 
-def loopback_term():
-    """Allow all loopback traffic — must be in both input and output filters."""
+def loopback_term(prefix="allow"):
+    """Allow all loopback traffic — must be in both input and output filters,
+    under a name of its own in each (firru.policy.EGRESS_PREFIX)."""
     t = CommentedMap()
-    t["name"]           = "allow-loopback"
+    t["name"]           = f"{prefix}-loopback"
     t["source-address"] = "LOOPBACK"
     t["action"]         = "accept"
     return t
 
 
-def icmp_terms():
+def icmp_terms(prefix="allow"):
     """
     Allow ICMP and ICMPv6 in both directions.
 
@@ -302,12 +304,12 @@ def icmp_terms():
     filtering can be added in the nftables wrapper if needed.
     """
     t4 = CommentedMap()
-    t4["name"]     = "allow-icmp"
+    t4["name"]     = f"{prefix}-icmp"
     t4["protocol"] = "icmp"
     t4["action"]   = "accept"
 
     t6 = CommentedMap()
-    t6["name"]     = "allow-icmpv6"
+    t6["name"]     = f"{prefix}-icmpv6"
     t6["protocol"] = "icmpv6"
     t6["action"]   = "accept"
 
@@ -317,7 +319,7 @@ def icmp_terms():
 def output_term():
     """Placeholder output term — tighten later with egress data."""
     t = CommentedMap()
-    t["name"]   = "allow-ANY"
+    t["name"]   = f"{EGRESS_PREFIX}-ANY"
     t["action"] = "accept"
     return t
 
@@ -388,8 +390,9 @@ def build_policy(host_token, terms, os_type, host_meta, notes=(), generator=None
     # than once, so reusing these dicts turns a readable policy into one where
     # the egress filter's terms are references the reader has to resolve by
     # hand -- and any tool that edits one filter silently edits the other.
-    def structural_terms():
-        return ([] if os_type == 'windows' else [loopback_term()]) + icmp_terms()
+    def structural_terms(prefix="allow"):
+        return (([] if os_type == 'windows' else [loopback_term(prefix)])
+                + icmp_terms(prefix))
 
     structural = structural_terms()
 
@@ -423,7 +426,7 @@ def build_policy(host_token, terms, os_type, host_meta, notes=(), generator=None
     filters = CommentedSeq([
         {'header': in_header,  'terms': in_terms},
         {'header': out_header,
-         'terms': CommentedSeq(structural_terms() + [output_term()])},
+         'terms': CommentedSeq(structural_terms(EGRESS_PREFIX) + [output_term()])},
     ])
     filters.yaml_set_comment_before_after_key(1, before='\negress')
     policy['filters'] = filters

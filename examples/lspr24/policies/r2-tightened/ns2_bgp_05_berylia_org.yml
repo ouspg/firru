@@ -72,33 +72,33 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 4571 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1514
+      - name: allow-egress-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
         destination-address: siem-server
         action: accept
 # [auto] 915 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1515
+      - name: allow-egress-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
         destination-address: siem-server
         action: accept
 # [auto] 1680 hits: EXTERNAL (100.95.95.4) [never answered]
 # [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /32: 100.95.95.4/32 (1680 hits) -- a single destination: name it or deny it, ANY is not the answer either way
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

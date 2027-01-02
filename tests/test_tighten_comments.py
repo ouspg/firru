@@ -144,7 +144,7 @@ def test_an_egress_note_is_a_review_line_not_a_rule_comment():
 
     terms = build_egress_terms({("tcp", "HTTPS"): Counter({"203.0.113.7": 914})},
                                StubAnnotator(), StubDefs())
-    term = next(t for t in terms if t["name"] == "allow-tcp-HTTPS")
+    term = next(t for t in terms if t["name"] == "allow-egress-tcp-HTTPS")
     assert "comment" not in term
     buf = io.StringIO()
     _yaml().dump({"terms": terms}, buf)

@@ -75,17 +75,17 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 390 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 390 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34) | 389 hits: k8s-worker01_beg_05_berylia_org (100.97.5.31) | 288 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30)
-      - name: allow-4-4
+      - name: allow-egress-4-4
         protocol: '4'
         destination-address:
           - k8s-control-plane
@@ -94,11 +94,11 @@ filters:
           - k8s-worker04
         action: accept
 # [auto] 605 hits: k8s-worker01_beg_05_berylia_org (2a07:1182:5:20::31, fe80::250:56ff:fe89:2819) | 604 hits: k8s-worker03_beg_05_berylia_org (2a07:1182:5:20::33, fe80::250:56ff:fe89:3811) | 564 hits: k8s-worker04_beg_05_berylia_org (2a07:1182:5:20::34, fe80::250:56ff:fe89:f7d1) | 326 hits: beg_5 (2a07:1182:5:20::1) [never answered] | 279 hits: BEG_5_GT (2a07:1182:5:20::60) | 181 hits: fw1-beg_05_berylia_org (2a07:1182:5:20::11) [never answered]
-      - name: allow-icmpv6-ICMPV6
+      - name: allow-egress-icmpv6-ICMPV6
         protocol: icmpv6
         action: accept
 # [auto] 336 hits: k8s-worker01_beg_05_berylia_org (2a07:1182:5:20::31, 100.97.5.31) | 303 hits: k8s-control-plane_beg_05_berylia_org (2a07:1182:5:20::30, 100.97.5.30)
-      - name: allow-tcp-BGP
+      - name: allow-egress-tcp-BGP
         protocol: tcp
         destination-port: BGP
         destination-address:
@@ -106,7 +106,7 @@ filters:
           - k8s-worker01
         action: accept
 # [auto] 399 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 393 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34) | 386 hits: k8s-worker01_beg_05_berylia_org (100.97.5.31) | 382 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30)
-      - name: allow-tcp-DOCKER-SWARM
+      - name: allow-egress-tcp-DOCKER-SWARM
         protocol: tcp
         destination-port: DOCKER-SWARM
         destination-address:
@@ -116,25 +116,25 @@ filters:
           - k8s-worker04
         action: accept
 # [auto] 1559 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30)
-      - name: allow-tcp-ETCD-METRICS
+      - name: allow-egress-tcp-ETCD-METRICS
         protocol: tcp
         destination-port: ETCD-METRICS
         destination-address: k8s-control-plane_beg_05_berylia_org
         action: accept
 # [auto] 5797 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30, 2a07:1182:5:20::30)
-      - name: allow-tcp-K8S-API-SERVER
+      - name: allow-egress-tcp-K8S-API-SERVER
         protocol: tcp
         destination-port: K8S-API-SERVER
         destination-address: k8s-control-plane_beg_05_berylia_org
         action: accept
 # [auto] 1560 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30)
-      - name: allow-tcp-K8S-CONTROLLER-MAN
+      - name: allow-egress-tcp-K8S-CONTROLLER-MANAGER
         protocol: tcp
         destination-port: K8S-CONTROLLER-MANAGER
         destination-address: k8s-control-plane_beg_05_berylia_org
         action: accept
 # [auto] 1091 hits: k8s-worker01_beg_05_berylia_org (100.97.5.31) | 801 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30) | 781 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 481 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34)
-      - name: allow-tcp-K8S-KUBELET
+      - name: allow-egress-tcp-K8S-KUBELET
         protocol: tcp
         destination-port: K8S-KUBELET
         destination-address:
@@ -144,13 +144,13 @@ filters:
           - k8s-worker04
         action: accept
 # [auto] 1559 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30)
-      - name: allow-tcp-K8S-SCHEDULER
+      - name: allow-egress-tcp-K8S-SCHEDULER
         protocol: tcp
         destination-port: K8S-SCHEDULER
         destination-address: k8s-control-plane_beg_05_berylia_org
         action: accept
 # [auto] 377 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30) | 377 hits: k8s-worker01_beg_05_berylia_org (100.97.5.31) | 298 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34) | 281 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33)
-      - name: allow-tcp-NODE-EXPORTER
+      - name: allow-egress-tcp-NODE-EXPORTER
         protocol: tcp
         destination-port: NODE-EXPORTER
         destination-address:
@@ -160,19 +160,19 @@ filters:
           - k8s-worker04
         action: accept
 # [auto] 283 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1514
+      - name: allow-egress-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
         destination-address: siem-server
         action: accept
 # [auto] 56 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1515
+      - name: allow-egress-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
         destination-address: siem-server
         action: accept
 # [auto] 214 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 165 hits: k8s-worker04_beg_05_berylia_org (2a07:1182:5:20::34)
-      - name: allow-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address:
@@ -181,12 +181,12 @@ filters:
         action: accept
 # [auto] 25656 hits: EXTERNAL (2a07:1181:95:95::4, 100.95.95.4) [never answered]
 # [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 2a07:1181:95:95::4/128 (12905 hits), 100.95.95.4/32 (12751 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         action: accept
 # [auto] 303 hits: k8s-worker04_beg_05_berylia_org (100.97.5.34) | 95 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30) | 94 hits: k8s-worker01_beg_05_berylia_org (100.97.5.31) | 27 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33)
-      - name: allow-udp-DOCKER-SWARM
+      - name: allow-egress-udp-DOCKER-SWARM
         protocol: udp
         destination-port: DOCKER-SWARM
         destination-address:
@@ -196,5 +196,5 @@ filters:
           - k8s-worker04
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready; unnamed ports only this allows: tcp/10249 (6239 hits, 4 dst), tcp/41227 (215 hits, 1 dst), tcp/48045 (140 hits, 1 dst) -- name them (firru edit-services add) to get terms
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

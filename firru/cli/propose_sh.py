@@ -188,9 +188,13 @@ def egress_lines(pol, proposal, defs_dir, original, proposed, defs):
     result = diff_surface(original, proposed, defs, DIR_OUT)
     lines = []
     for cls in ("added", "narrowed", "widened", "cosmetic"):
-        for term, _ in result[cls]:
+        for term, ports in result[cls]:
+            # A renamed term takes the old one's place; added beside it, the
+            # old name would stay.
+            replace = (f"--replace {result['_old'][ports[0]].get('name')} "
+                       if cls == "cosmetic" else "")
             lines.append(f"# firru add-term {pol} {term.get('name')} --from {proposal} "
-                         f"--direction out --defs {defs_dir}  # egress proposed ({cls})")
+                         f"{replace}--direction out --defs {defs_dir}  # egress proposed ({cls})")
     for term, _ in result["removed"]:
         lines.append(f"# firru rm {pol} {term.get('name')}  # egress proposed (removed)")
     return lines

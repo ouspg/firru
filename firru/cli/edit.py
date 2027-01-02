@@ -44,10 +44,10 @@ is deployment drift -- what was committed against what the host is running --
 in the same six classes as every other diff.
 
 One change sits outside the classes entirely: the terminal. A filter ending in
-an open `allow-ANY` versus one ending in `log-drop-egress-ANY` is the
+an open `allow-egress-ANY` versus one ending in `log-drop-egress-ANY` is the
 enforcement decision for the host, so the swap is emitted only as a *comment*:
 
-    firru rm pol.yml allow-ANY
+    firru rm pol.yml allow-egress-ANY
     firru add-term pol.yml log-drop-egress-ANY --from egress.yml --direction out
 """
 
@@ -75,12 +75,14 @@ from firru.policy import (
     filter_directions,
     normalize_source,
     peer_field,
+    shared_term_names,
     source_peers,
     target_names,
     term_covers,
     term_peers,
     term_ports,
     term_surface_keys,
+    warn_shared_names,
 )
 
 yaml_handler = YAML()
@@ -238,6 +240,7 @@ def _load_side(path, defs_dir, zone_prefix=None, allow_ruleset=False):
 def _write(path, doc):
     with open(path, "w") as f:
         yaml_handler.dump(doc, f)
+    warn_shared_names(path, doc)
 
 
 # ---------------------------------------------------------------------------
@@ -662,7 +665,7 @@ def _clone_term(seq, idx):
     return nt
 
 
-# The egress stub `allow-ANY` is an accept, so an insertion that only looks
+# The egress stub `allow-egress-ANY` is an accept, so an insertion that only looks
 # for a deny lands after it and is dead on arrival — a rule that reads as
 # enforcement and performs none. Hence catch-all, not just deny, is terminal.
 _is_catch_all = is_catch_all
@@ -1056,6 +1059,7 @@ def cmd_add_term(args):
         print("--replace takes the place of one term: name one", file=sys.stderr)
         return 1
     wrote = False
+    shared = set(shared_term_names(pol))
     for name in args.terms:
         found = _find_term(new_doc, name, direction)
         if found is None:
@@ -1104,6 +1108,12 @@ def cmd_add_term(args):
         print(f"{args.pol}: + {name}"
               + (f"  (terminal: {dead.get('name')!r} is now dead; firru rm {args.pol} "
                  f"{dead.get('name')})" if dead else ""))
+    clash = sorted(set(shared_term_names(pol)) - shared)
+    if clash:
+        print(f"{args.pol}: not written: {', '.join(clash)} is already a term of another "
+              f"filter, and nftables would make one chain of the two. Rename it in "
+              f"{args.from_}", file=sys.stderr)
+        return 1
     if from_unknown:
         _report_undefined(from_unknown, args.defs, sh=False)
     if wrote:

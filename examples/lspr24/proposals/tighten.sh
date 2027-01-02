@@ -17,16 +17,16 @@ firru set-action policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml all
 # firru set-action policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-udp-RDP deny --log  # pinned, denied: no flows in the window; the site declares BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
 # firru set-action policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-tcp-LDAP-GC --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-udp-LDAP-UDP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-GC --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-udp-LDAP-UDP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/adcs-beg_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # alert-system: policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/alert-system_bgp_05_berylia_org.yml
@@ -36,9 +36,9 @@ firru set-action policies/r1-synthesized/adcs-beg_int_beg_05_berylia_org.yml all
 firru set-action policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-tcp-TCP_5001 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-tcp-TCP_5002 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-tcp-REDIS deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/alert-system_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/alert-system_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/alert-system_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/alert-system_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/alert-system_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/alert-system_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/alert-system_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # c4i-ads: policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml
 #   proposal: policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml
@@ -61,23 +61,23 @@ firru set-action policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-ud
 # firru set-action policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 firru set-action policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-udp-UDP_9001 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-udp-UDP_9101 deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-tcp-CEPH-OSD --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-tcp-HTTP-ALT --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-udp-UDP_5000 --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-egress-tcp-CEPH-OSD --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-egress-tcp-HTTP-ALT --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/c4i-ads_baf_05_berylia_org.yml allow-egress-udp-UDP_5000 --from policies/r2-tightened/c4i-ads_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # cctv-ai-monitor: policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:57Z
 firru set-action policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-tcp-HTTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-tcp-HTTPS deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/cctv-ai-monitor_int_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/cctv-ai-monitor_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # dc1: policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/dc1_int_beg_05_berylia_org.yml
@@ -103,12 +103,12 @@ firru set-action policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-ud
 # firru set-action policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-udp-RDP deny --log  # pinned, denied: no flows in the window; the site declares BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
 # firru set-action policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-udp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc1_int_beg_05_berylia_org.yml allow-egress-udp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/dc1_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # dc2: policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/dc2_int_beg_05_berylia_org.yml
@@ -134,14 +134,14 @@ firru set-action policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-ud
 # firru set-action policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-udp-RDP deny --log  # pinned, denied: no flows in the window; the site declares BEG_INT_12_GT, BEG_INT_12_MGMT, MGMT_HOSTS
 # firru set-action policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-udp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-egress-udp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/dc2_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # entry: policies/r1-synthesized/entry_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/entry_bgp_05_berylia_org.yml
@@ -149,9 +149,9 @@ firru set-action policies/r1-synthesized/dc2_int_beg_05_berylia_org.yml allow-ud
 # firru set-source policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-tcp-HTTP BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/80 (assumed: green-team activity, 6007 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6000 answered flows in 22 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-tcp-MYSQL deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/entry_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/entry_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/entry_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/entry_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/entry_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/entry_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # fiveg-ue-bgp01: policies/r1-synthesized/fiveg-ue-bgp01_sac_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/fiveg-ue-bgp01_sac_bgp_05_berylia_org.yml
@@ -177,10 +177,10 @@ firru set-action policies/r1-synthesized/entry_bgp_05_berylia_org.yml allow-tcp-
 firru set-action policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-tcp-MYSQL-X deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-tcp-TCP_4506 --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-egress-tcp-TCP_4506 --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/gas-historian_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # gas-hmi: policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml
@@ -191,10 +191,10 @@ firru set-action policies/r1-synthesized/gas-historian_beg_05_berylia_org.yml al
 # firru set-action policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-tcp-RDP deny --log  # pinned, denied: no flows in the window; the site declares BEG_17_GT, BEG_17_MGMT, MGMT_HOSTS
 firru set-action policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-tcp-TCP_4506 --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-egress-tcp-TCP_4506 --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/gas-hmi_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/gas-hmi_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc01: policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml
@@ -207,12 +207,12 @@ firru set-action policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc01_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc01_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc02: policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml
@@ -225,12 +225,12 @@ firru set-action policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc02_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc02_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc03: policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml
@@ -243,12 +243,12 @@ firru set-action policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc03_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc03_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc04: policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml
@@ -261,12 +261,12 @@ firru set-action policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc04_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc04_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc05: policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml
@@ -279,12 +279,12 @@ firru set-action policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc05_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc05_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc06: policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml
@@ -297,12 +297,12 @@ firru set-action policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc06_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc06_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc07: policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml
@@ -315,12 +315,12 @@ firru set-action policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc07_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc07_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc08: policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml
@@ -333,12 +333,12 @@ firru set-action policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc08_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc08_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # hq-gsc09: policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml
@@ -351,12 +351,12 @@ firru set-action policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-t
 firru set-action policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-tcp-TCP_9000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-tcp-TCP_19000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4532 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-egress-tcp-TCP_4533 --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/hq-gsc09_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # imagery: policies/r1-synthesized/imagery_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/imagery_bgp_05_berylia_org.yml
@@ -364,9 +364,9 @@ firru set-action policies/r1-synthesized/hq-gsc09_bgp_05_berylia_org.yml allow-u
 # firru set-source policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-tcp-HTTP BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/80 (assumed: green-team activity, 5115 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 5104 answered flows in 22 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-tcp-TCP_18336 deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/imagery_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/imagery_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/imagery_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/imagery_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/imagery_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/imagery_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # inventory: policies/r1-synthesized/inventory_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/inventory_beg_05_berylia_org.yml
@@ -376,10 +376,10 @@ firru set-action policies/r1-synthesized/imagery_bgp_05_berylia_org.yml allow-tc
 firru set-action policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-tcp-MYSQL deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-tcp-REDIS deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-tcp-MYSQL-X deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/inventory_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/inventory_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # k8s-control-plane: policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml
@@ -393,14 +393,14 @@ firru set-action policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.ym
 firru set-action policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-ETCD-PEER deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-METALLB-METRICS deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-K8S-KUBE-PROXY deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-CEPH-OSD --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-K8S-NODEPORT --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-tcp-CEPH-OSD --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-tcp-K8S-NODEPORT --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-control-plane_beg_05_berylia_org.yml allow-egress-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-control-plane_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # k8s-worker01: policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml
@@ -412,15 +412,15 @@ firru set-source policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml all
 # firru set-source policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-udp-METALLB-MEMBERLIST k8s-control-plane k8s-worker02 k8s-worker03 k8s-worker04  # widened REVIEW: ANY_V4 -> [k8s-control-plane, k8s-worker02, k8s-worker03, k8s-worker04]
 firru set-action policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-METALLB-METRICS deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-K8S-KUBE-PROXY deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-BGP --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-tcp-BGP --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker01_beg_05_berylia_org.yml allow-egress-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker01_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # k8s-worker02: policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml
@@ -432,19 +432,19 @@ firru set-action policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml all
 firru set-action policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-NODE-EXPORTER deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-K8S-KUBELET deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-K8S-KUBE-PROXY deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-BGP --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-ETCD-METRICS --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-K8S-CONTROLLER-MAN --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-K8S-KUBELET --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-K8S-SCHEDULER --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-NODE-EXPORTER --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-BGP --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-ETCD-METRICS --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-K8S-CONTROLLER-MANAGER --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-K8S-KUBELET --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-K8S-SCHEDULER --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-NODE-EXPORTER --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker02_beg_05_berylia_org.yml allow-egress-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker02_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # k8s-worker03: policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml
@@ -456,15 +456,15 @@ firru set-source policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml all
 # firru set-source policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-udp-METALLB-MEMBERLIST k8s-control-plane k8s-worker01 k8s-worker02 k8s-worker04  # widened REVIEW: ANY_V4 -> [k8s-control-plane, k8s-worker01, k8s-worker02, k8s-worker04]
 firru set-action policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-METALLB-METRICS deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-K8S-KUBE-PROXY deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-BGP --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-K8S-NODEPORT --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-tcp-BGP --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-tcp-K8S-NODEPORT --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker03_beg_05_berylia_org.yml allow-egress-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker03_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # k8s-worker04: policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml
@@ -476,14 +476,14 @@ firru set-source policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml all
 firru set-action policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-BGP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-METALLB-METRICS deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-K8S-KUBE-PROXY deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-BGP --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-K8S-NODEPORT --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-tcp-BGP --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-tcp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-tcp-K8S-API-SERVER --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-tcp-K8S-NODEPORT --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml allow-egress-udp-DOCKER-SWARM --from policies/r2-tightened/k8s-worker04_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # keycloak: policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/keycloak_bgp_05_berylia_org.yml
@@ -491,18 +491,18 @@ firru set-action policies/r1-synthesized/k8s-worker04_beg_05_berylia_org.yml all
 # firru set-source policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6003 answered flows in 22 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-tcp-TCP_22395 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-udp-KEYCLOAK-PING deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/keycloak_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/keycloak_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/keycloak_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/keycloak_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/keycloak_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/keycloak_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # lemonldapng: policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/lemonldapng_int_beg_05_berylia_org.yml
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:49Z
 # firru set-source policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-tcp-HTTP BEG_INT_12_GT  # pinned, narrowed: ANY -> [BEG_INT_12_GT]; the site scores tcp/80 (assumed: green-team activity, 6103 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-tcp-HTTPS BEG_INT_12_GT  # pinned, narrowed: ANY -> [BEG_INT_12_GT]; the site scores tcp/443 (assumed: green-team activity, 6070 answered flows in 22 of 22 hours of d1+night)
-# firru add-term policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/lemonldapng_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/lemonldapng_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/lemonldapng_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/lemonldapng_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/lemonldapng_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/lemonldapng_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/lemonldapng_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # lims: policies/r1-synthesized/lims_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/lims_bgp_05_berylia_org.yml
@@ -511,9 +511,9 @@ firru set-action policies/r1-synthesized/keycloak_bgp_05_berylia_org.yml allow-u
 # firru set-source policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6001 answered flows in 22 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-tcp-HTTP-ALT deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-tcp-TCP_8888 deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/lims_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/lims_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/lims_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/lims_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/lims_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/lims_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/lims_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # mail: policies/r1-synthesized/mail_int_baf_05_berylia_org.yml
 #   proposal: policies/r2-tightened/mail_int_baf_05_berylia_org.yml
@@ -545,30 +545,30 @@ firru set-action policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-u
 # firru set-action policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-RDP deny --log  # pinned, denied: no flows in the window; the site declares BAF_INT_GT, BAF_INT_MGMT, MGMT_HOSTS
 # firru set-action policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-LDAP-GC --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-LDAP-UDP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-LDAP-GC --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-udp-LDAP-UDP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mail_int_baf_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/mail_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # maintenance: policies/r1-synthesized/maintenance_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/maintenance_beg_05_berylia_org.yml
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:03Z to 2024-03-07T05:59:58Z
 # firru set-source policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-tcp-HTTP BEG_5_GT  # pinned, narrowed: ANY -> [BEG_5_GT]; the site scores tcp/80 (assumed: green-team activity, 6084 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-tcp-HTTPS BEG_5_GT  # pinned, narrowed: ANY -> [BEG_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6068 answered flows in 22 of 22 hours of d1+night)
-# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/maintenance_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/maintenance_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # mcs: policies/r1-synthesized/mcs_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/mcs_bgp_05_berylia_org.yml
@@ -591,10 +591,10 @@ firru set-action policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-tcp-WI
 firru set-action policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-udp-VXLAN deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-udp-DOCKER-SWARM deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/mcs_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # news: policies/r1-synthesized/news_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/news_beg_05_berylia_org.yml
@@ -602,18 +602,18 @@ firru set-action policies/r1-synthesized/mcs_bgp_05_berylia_org.yml allow-udp-DO
 # firru set-source policies/r1-synthesized/news_beg_05_berylia_org.yml allow-tcp-HTTP BEG_5_GT  # pinned, narrowed: ANY -> [BEG_5_GT]; the site scores tcp/80 (assumed: green-team activity, 6071 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/news_beg_05_berylia_org.yml allow-tcp-HTTPS BEG_5_GT  # pinned, narrowed: ANY -> [BEG_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6069 answered flows in 22 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/news_beg_05_berylia_org.yml allow-tcp-MYSQL deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/news_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/news_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/news_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/news_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/news_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/news_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/news_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/news_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/news_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/news_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/news_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/news_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # nextcloud: policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/nextcloud_bgp_05_berylia_org.yml
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:59Z
 # firru set-source policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-tcp-HTTP BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/80 (assumed: green-team activity, 6002 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6004 answered flows in 22 of 22 hours of d1+night)
-# firru add-term policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/nextcloud_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/nextcloud_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/nextcloud_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/nextcloud_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/nextcloud_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/nextcloud_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/nextcloud_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ns1: policies/r1-synthesized/ns1_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ns1_bgp_05_berylia_org.yml
@@ -622,9 +622,9 @@ firru set-action policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-tcp-DN
 firru set-action policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-tcp-TCP_5353 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-udp-DNS-UDP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/ns1_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/ns1_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ns1_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/ns1_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/ns1_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ns1_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ns1_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ns2: policies/r1-synthesized/ns2_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ns2_bgp_05_berylia_org.yml
@@ -633,9 +633,9 @@ firru set-action policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-tcp-DN
 firru set-action policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-tcp-TCP_5353 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-udp-DNS-UDP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/ns2_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/ns2_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ns2_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/ns2_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/ns2_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ns2_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # owncloud: policies/r1-synthesized/owncloud_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/owncloud_beg_05_berylia_org.yml
@@ -648,12 +648,12 @@ firru set-action policies/r1-synthesized/ns2_bgp_05_berylia_org.yml allow-udp-DN
 firru set-action policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-udp-NETBIOS-NS-LEGACY deny --log  # pinned, denied: no flows in the window; the site declares BEG_5_HOSTS
 # firru set-action policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY deny --log  # pinned, denied: no flows in the window; the site declares BEG_5_HOSTS
-# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/owncloud_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # salt-master: policies/r1-synthesized/salt-master_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/salt-master_beg_05_berylia_org.yml
@@ -663,10 +663,10 @@ firru set-action policies/r1-synthesized/owncloud_beg_05_berylia_org.yml allow-u
 # firru set-source policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-tcp-TCP_4505 gas-maintenance-terminal_beg_05_berylia_org  # pinned, widened: ANY_V4 -> [gas-maintenance-terminal_beg_05_berylia_org]; the site scores tcp/4505 (assumed: green-team activity, 1104 answered flows in 9 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-tcp-TCP_4506 BEG_17_HOSTS  # pinned, widened: ANY_V4 -> [BEG_17_HOSTS]; the site scores tcp/4506 (assumed: green-team activity, 1106 answered flows in 9 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-tcp-TCP_3333 deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/salt-master_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/salt-master_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # siem-server: policies/r1-synthesized/siem-server.yml
 #   proposal: policies/r2-tightened/siem-server.yml
@@ -680,9 +680,9 @@ firru set-action policies/r1-synthesized/siem-server.yml allow-udp-SYSLOG deny -
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:54Z
 # firru set-source policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-tcp-HTTP BAF_INT_GT  # pinned, narrowed: ANY -> [BAF_INT_GT]; the site scores tcp/80 (assumed: green-team activity, 6014 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-tcp-HTTPS BAF_INT_GT  # pinned, narrowed: ANY -> [BAF_INT_GT]; the site scores tcp/443 (assumed: green-team activity, 5997 answered flows in 22 of 22 hours of d1+night)
-# firru add-term policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/ticketdesk_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/ticketdesk_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ticketdesk_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/ticketdesk_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/ticketdesk_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ticketdesk_int_baf_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ticketdesk_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # visitor: policies/r1-synthesized/visitor_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/visitor_bgp_05_berylia_org.yml
@@ -690,19 +690,19 @@ firru set-action policies/r1-synthesized/siem-server.yml allow-udp-SYSLOG deny -
 # firru set-source policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-tcp-HTTP BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/80 (assumed: green-team activity, 6026 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 5999 answered flows in 22 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-tcp-TCP_5000 deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/visitor_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/visitor_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # whistleblowhub: policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/whistleblowhub_bgp_05_berylia_org.yml
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:09Z to 2024-03-07T05:59:50Z
 # firru set-source policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-tcp-HTTP BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/80 (assumed: green-team activity, 6033 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6000 answered flows in 22 of 22 hours of d1+night)
-# firru add-term policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/whistleblowhub_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/whistleblowhub_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/whistleblowhub_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/whistleblowhub_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/whistleblowhub_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/whistleblowhub_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/whistleblowhub_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws1-baf01: policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml
@@ -719,20 +719,20 @@ firru set-action policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml al
 # firru set-action policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-WINDOWS-CDP deny --log  # pinned, denied: no flows in the window; the site declares BAF_INT_HOSTS
 # firru set-action policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-HTTPS --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-LDAP-UDP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-HTTPS --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-udp-LDAP-UDP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-baf01_int_baf_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws1-baf01_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws1-beg01: policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml
@@ -749,18 +749,18 @@ firru set-action policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml al
 # firru set-action policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-WINDOWS-CDP deny --log  # pinned, denied: no flows in the window; the site declares BEG_INT_12_HOSTS
 # firru set-action policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-tcp-HTTP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-LDAP-UDP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-HTTP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-udp-LDAP-UDP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg01_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws1-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws1-beg02: policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml
@@ -777,19 +777,19 @@ firru set-action policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml al
 # firru set-action policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-WINDOWS-CDP deny --log  # pinned, denied: no flows in the window; the site declares BEG_INT_12_HOSTS
 # firru set-action policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-HTTP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-HTTPS --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-LDAP-UDP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-HTTP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-HTTPS --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-udp-LDAP-UDP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws1-beg02_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws1-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws2-beg01: policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml
@@ -806,35 +806,35 @@ firru set-action policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml al
 # firru set-action policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-udp-WINDOWS-CDP deny --log  # pinned, denied: no flows in the window; the site declares BEG_INT_12_HOSTS
 # firru set-action policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
 # firru set-action policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-udp-LLMNR deny --log  # pinned, denied: no flows in the window; the site declares LLMNR_SOURCES_V4, LLMNR_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-HTTP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-HTTPS --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-udp-LDAP-UDP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-HTTP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-HTTPS --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-udp-LDAP-UDP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg01_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws2-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws2-beg02: policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:00Z to 2024-03-07T05:59:56Z
 firru set-action policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-WINRM-UNCONFIGURED deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-HTTP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-ENDPOI --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-SMB --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-udp-LDAP-UDP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-HTTP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-SMB --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-udp-LDAP-UDP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-DGM-LEGACY --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-udp-NETBIOS-NS-LEGACY --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws2-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws3-baf05: policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml
@@ -842,15 +842,15 @@ firru set-action policies/r1-synthesized/ws2-beg02_int_beg_05_berylia_org.yml al
 firru set-action policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-tcp-LDAP-GC --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-tcp-LDAP-GC --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws3-baf05_int_baf_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws3-beg01: policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml
@@ -858,12 +858,12 @@ firru set-action policies/r1-synthesized/ws3-baf05_int_baf_05_berylia_org.yml al
 firru set-action policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws3-beg01_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws3-beg02: policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws3-beg02_int_beg_05_berylia_org.yml
@@ -871,9 +871,9 @@ firru set-action policies/r1-synthesized/ws3-beg01_int_beg_05_berylia_org.yml al
 firru set-action policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws3-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws3-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws3-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws3-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws3-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws3-beg02_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws3-beg03: policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml
@@ -881,14 +881,14 @@ firru set-action policies/r1-synthesized/ws3-beg02_int_beg_05_berylia_org.yml al
 firru set-action policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-tcp-HTTPS --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-tcp-HTTPS --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws3-beg03_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws3-beg04: policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml
@@ -896,13 +896,13 @@ firru set-action policies/r1-synthesized/ws3-beg03_int_beg_05_berylia_org.yml al
 firru set-action policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws3-beg04_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws3-beg05: policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml
 #   proposal: policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml
@@ -910,13 +910,13 @@ firru set-action policies/r1-synthesized/ws3-beg04_int_beg_05_berylia_org.yml al
 firru set-action policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-udp-NTP deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-udp-IPP deny --log  # denied unexercised: no flows in the window
 # firru set-action policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-tcp-DNS-TCP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-tcp-WINDOWS-RPC-DYNAMI --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-udp-NTP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-egress-tcp-DNS-TCP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-egress-tcp-KERBEROS-TCP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-GC --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-egress-tcp-LDAP-TCP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-egress-tcp-WINDOWS-RPC-DYNAMIC --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml allow-egress-udp-NTP --from policies/r2-tightened/ws3-beg05_int_beg_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # ws5-m365: policies/r1-synthesized/ws5-m365.yml
 #   proposal: policies/r2-tightened/ws5-m365.yml
@@ -928,9 +928,9 @@ firru set-action policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml al
 #   Flows: data/flows [--window night: 2024-03-06 17:00Z to 2024-03-07 06:00Z], 2024-03-06T17:00:01Z to 2024-03-07T05:59:57Z
 # firru set-action policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-tcp-RDP deny --log  # pinned, denied: no flows in the window; the site declares BGP_INT_GT, BGP_INT_MGMT, MGMT_HOSTS
 # firru set-action policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-udp-MDNS deny --log  # pinned, denied: no flows in the window; the site declares MDNS_SOURCES_V4, MDNS_SOURCES_V6
-# firru add-term policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/ws6-m365_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/ws6-m365_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/ws6-m365_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/ws6-m365_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/ws6-m365_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/ws6-m365_int_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/ws6-m365_int_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # www: policies/r1-synthesized/www_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/www_bgp_05_berylia_org.yml
@@ -938,9 +938,9 @@ firru set-action policies/r1-synthesized/ws3-beg05_int_beg_05_berylia_org.yml al
 # firru set-source policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-tcp-HTTP BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/80 (assumed: green-team activity, 6006 answered flows in 22 of 22 hours of d1+night)
 # firru set-source policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-tcp-HTTPS BGP_5_GT  # pinned, narrowed: ANY -> [BGP_5_GT]; the site scores tcp/443 (assumed: green-team activity, 6003 answered flows in 22 of 22 hours of d1+night)
 firru set-action policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-tcp-FTP-CONTROL deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/www_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/www_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/www_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/www_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/www_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/www_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/www_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
 
 # xroad-securityserver: policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml
 #   proposal: policies/r2-tightened/xroad-securityserver_bgp_05_berylia_org.yml
@@ -951,6 +951,6 @@ firru set-action policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org
 firru set-action policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-tcp-TCP_4000 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-tcp-TCP_5500 deny --log  # denied unexercised: no flows in the window
 firru set-action policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-tcp-TCP_5577 deny --log  # denied unexercised: no flows in the window
-# firru add-term policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-tcp-TCP_1514 --from policies/r2-tightened/xroad-securityserver_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-tcp-TCP_1515 --from policies/r2-tightened/xroad-securityserver_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
-# firru add-term policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-udp-DNS-UDP --from policies/r2-tightened/xroad-securityserver_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1514 --from policies/r2-tightened/xroad-securityserver_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-egress-tcp-TCP_1515 --from policies/r2-tightened/xroad-securityserver_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)
+# firru add-term policies/r1-synthesized/xroad-securityserver_bgp_05_berylia_org.yml allow-egress-udp-DNS-UDP --from policies/r2-tightened/xroad-securityserver_bgp_05_berylia_org.yml --direction out --defs def/  # egress proposed (added)

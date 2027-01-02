@@ -162,24 +162,24 @@ filters:
       targets:
         windows_advfirewall: out mixed
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 293 hits: dc1_int_beg_05_berylia_org (10.5.12.2) [never answered] | 291 hits: dc2_int_beg_05_berylia_org (10.5.12.3) [never answered]
-      - name: allow-icmp-ICMP
+      - name: allow-egress-icmp-ICMP
         protocol: icmp
         destination-address:
           - dc1_int_beg_05_berylia_org
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 293 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2) [286 unanswered] | 289 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) [26 unanswered] | 7 hits: beg_int_12 (2a07:1182:5:12::1) [never answered]
-      - name: allow-icmpv6-ICMPV6
+      - name: allow-egress-icmpv6-ICMPV6
         protocol: icmpv6
         destination-address:
           - beg_int_12
@@ -187,7 +187,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 28 hits: dc1_int_beg_05_berylia_org (10.5.12.2, 2a07:1182:5:12::2) | 28 hits: dc2_int_beg_05_berylia_org (10.5.12.3, 2a07:1182:5:12::3)
-      - name: allow-tcp-DNS-TCP
+      - name: allow-egress-tcp-DNS-TCP
         protocol: tcp
         destination-port: DNS-TCP
         destination-address:
@@ -196,24 +196,24 @@ filters:
         action: accept
 # [auto] 7 hits: EXTERNAL (2a02:26f0:e2::6854:9848)
 # [auto] ANY covers 1 unresolved dst: 1 address in 1 block, widest /128: 2a02:26f0:e2::6854:9848/128 (7 hits) -- a single destination: name it or deny it, ANY is not the answer either way
-      - name: allow-tcp-HTTP
+      - name: allow-egress-tcp-HTTP
         protocol: tcp
         destination-port: HTTP
         action: accept
 # [auto] 34 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2)
-      - name: allow-tcp-KERBEROS-TCP
+      - name: allow-egress-tcp-KERBEROS-TCP
         protocol: tcp
         destination-port: KERBEROS-TCP
         destination-address: dc1_int_beg_05_berylia_org
         action: accept
 # [auto] 52 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3)
-      - name: allow-tcp-LDAP-TCP
+      - name: allow-egress-tcp-LDAP-TCP
         protocol: tcp
         destination-port: LDAP-TCP
         destination-address: dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 1805 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2) | 19 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) | 2 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18)
-      - name: allow-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address:
@@ -222,7 +222,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 1796 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2) | 19 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) | 6 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18)
-      - name: allow-tcp-WINDOWS-RPC-ENDPOI
+      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
         protocol: tcp
         destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
         destination-address:
@@ -231,13 +231,13 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 350 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3)
-      - name: allow-tcp-WINDOWS-SMB
+      - name: allow-egress-tcp-WINDOWS-SMB
         protocol: tcp
         destination-port: WINDOWS-SMB
         destination-address: dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 3390 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2, 10.5.12.2) [22 unanswered] | 3183 hits: dc2_int_beg_05_berylia_org (10.5.12.3, 2a07:1182:5:12::3) [5 unanswered]
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         destination-address:
@@ -245,7 +245,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 33 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) | 32 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2)
-      - name: allow-udp-LDAP-UDP
+      - name: allow-egress-udp-LDAP-UDP
         protocol: udp
         destination-port: LDAP-UDP
         destination-address:
@@ -253,23 +253,23 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 65 hits: beg_int_12 (10.5.12.255) [never answered]
-      - name: allow-udp-NETBIOS-DGM-LEGACY
+      - name: allow-egress-udp-NETBIOS-DGM-LEGACY
         protocol: udp
         destination-port: NETBIOS-DGM-LEGACY
         destination-address: beg_int_12
         action: accept
 # [auto] 26 hits: beg_int_12 (10.5.12.255) [never answered]
-      - name: allow-udp-NETBIOS-NS-LEGACY
+      - name: allow-egress-udp-NETBIOS-NS-LEGACY
         protocol: udp
         destination-port: NETBIOS-NS-LEGACY
         destination-address: beg_int_12
         action: accept
 # [auto] 1 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2)
-      - name: allow-udp-NTP
+      - name: allow-egress-udp-NTP
         protocol: udp
         destination-port: NTP
         destination-address: dc1_int_beg_05_berylia_org
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept
