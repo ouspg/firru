@@ -1,0 +1,5 @@
+filters:
+- include: includes/CLIENTS.yml
+- include: includes/DMZ.yml
+- include: includes/MGMT.yml
+- include: includes/SERVERS.yml

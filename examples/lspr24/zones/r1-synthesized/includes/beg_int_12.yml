@@ -1,0 +1,229 @@
+metadata:
+  host: beg_int_12
+  zone: beg_int_12
+  hosts:
+  - adcs-beg_int_beg_05_berylia_org
+  - dc1_int_beg_05_berylia_org
+  - dc2_int_beg_05_berylia_org
+  - lemonldapng_int_beg_05_berylia_org
+  - ws1-beg01_int_beg_05_berylia_org
+  - ws1-beg02_int_beg_05_berylia_org
+  - ws2-beg01_int_beg_05_berylia_org
+  - ws2-beg02_int_beg_05_berylia_org
+  - ws3-beg01_int_beg_05_berylia_org
+  - ws3-beg02_int_beg_05_berylia_org
+  - ws3-beg03_int_beg_05_berylia_org
+  - ws3-beg04_int_beg_05_berylia_org
+  - ws3-beg05_int_beg_05_berylia_org
+filters_include_only:
+- header:
+    targets:
+      nftables: mixed forward ACCEPT noverbose
+  terms:
+  - name: beg_int_12-allow-icmp-any-shared
+    protocol: icmp
+    action: accept
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org lemonldapng_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
+  - name: beg_int_12-allow-icmpv6-any-shared
+    protocol: icmpv6
+    action: accept
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org lemonldapng_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-SSH-shared
+    protocol: tcp
+    destination-port: SSH
+    action: accept
+    source-address:
+    - BEG_INT_12_GT
+    - BEG_INT_12_MGMT
+    - MGMT_HOSTS
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org lemonldapng_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-HTTP-shared
+    protocol: tcp
+    destination-port: HTTP
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org lemonldapng_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER-shared
+    protocol: tcp
+    destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-WINDOWS-SMB-shared
+    protocol: tcp
+    destination-port: WINDOWS-SMB
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-RDP-shared
+    protocol: tcp
+    destination-port: RDP
+    action: accept
+    source-address:
+    - BEG_INT_12_GT
+    - BEG_INT_12_MGMT
+    - MGMT_HOSTS
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-WINRM-HTTP-shared
+    protocol: tcp
+    destination-port: WINRM-HTTP
+    action: accept
+    source-address:
+    - BEG_INT_12_GT
+    - BEG_INT_12_MGMT
+    - MGMT_HOSTS
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-WINDOWS-WINRM-UNCONFIGURED-shared
+    protocol: tcp
+    destination-port: WINDOWS-WINRM-UNCONFIGURED
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org
+  - name: beg_int_12-allow-udp-NTP-shared
+    protocol: udp
+    destination-port: NTP
+    action: accept
+    source-address: ANY
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
+  - name: beg_int_12-allow-udp-RDP-shared
+    protocol: udp
+    destination-port: RDP
+    action: accept
+    source-address:
+    - BEG_INT_12_GT
+    - BEG_INT_12_MGMT
+    - MGMT_HOSTS
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-DNS-TCP-shared
+    protocol: tcp
+    destination-port: DNS-TCP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-KERBEROS-TCP-shared
+    protocol: tcp
+    destination-port: KERBEROS-TCP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-LDAP-TCP-shared
+    protocol: tcp
+    destination-port: LDAP-TCP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-KERBEROS-KPASSWD-TCP-shared
+    protocol: tcp
+    destination-port: KERBEROS-KPASSWD-TCP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-WINDOWS-RPC-HTTPS-shared
+    protocol: tcp
+    destination-port: WINDOWS-RPC-HTTPS
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-LDAPS-shared
+    protocol: tcp
+    destination-port: LDAPS
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-LDAP-GC-shared
+    protocol: tcp
+    destination-port: LDAP-GC
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-LDAP-GC-SSL-shared
+    protocol: tcp
+    destination-port: LDAP-GC-SSL
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-tcp-WINDOWS-AD-ADWS-shared
+    protocol: tcp
+    destination-port: WINDOWS-AD-ADWS
+    action: accept
+    source-address:
+    - BEG_INT_12_GT
+    - BEG_INT_12_MGMT
+    - MGMT_HOSTS
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-udp-DNS-UDP-shared
+    protocol: udp
+    destination-port: DNS-UDP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-udp-KERBEROS-UDP-shared
+    protocol: udp
+    destination-port: KERBEROS-UDP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-udp-LDAP-UDP-shared
+    protocol: udp
+    destination-port: LDAP-UDP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-allow-udp-KERBEROS-KPASSWD-UDP-shared
+    protocol: udp
+    destination-port: KERBEROS-KPASSWD-UDP
+    action: accept
+    source-address: ANY
+    destination-address: dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org
+  - name: beg_int_12-lemonldapng_int_beg_05_berylia_org-allow-tcp-HTTPS
+    protocol: tcp
+    destination-port: HTTPS
+    action: accept
+    source-address: ANY
+    destination-address: lemonldapng_int_beg_05_berylia_org
+  - name: beg_int_12-allow-udp-IPP-shared
+    protocol: udp
+    destination-port: IPP
+    action: accept
+    source-address: ANY_V4
+    destination-address: ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: beg_int_12-deny-ext-tcp-NETBIOS-SSN-LEGACY
+    action: deny
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+    protocol: tcp
+    destination-port: NETBIOS-SSN-LEGACY
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: beg_int_12-deny-ext-tcp-WINDOWS-CDP
+    action: deny
+    destination-address: ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+    protocol: tcp
+    destination-port: WINDOWS-CDP
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: beg_int_12-deny-ext-udp-NETBIOS-DGM-LEGACY
+    action: deny
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+    protocol: udp
+    destination-port: NETBIOS-DGM-LEGACY
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: beg_int_12-deny-ext-udp-NETBIOS-NS-LEGACY
+    action: deny
+    destination-address: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+    protocol: udp
+    destination-port: NETBIOS-NS-LEGACY
+# intra-zone only — port is open on host(s) but no legitimate external traffic observed; host firewall handles intra-zone access
+  - name: beg_int_12-deny-ext-udp-WINDOWS-CDP
+    action: deny
+    destination-address: ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org
+    protocol: udp
+    destination-port: WINDOWS-CDP
+# Ghost host catch-all: drops traffic to addresses in beg_int_12 that no host policy covers. Every legitimate host should appear in policies/pol/.
+  - name: beg_int_12-drop-ghost-hosts
+    action: deny
+    destination-address: beg_int_12
+    destination-exclude: adcs-beg_int_beg_05_berylia_org dc1_int_beg_05_berylia_org dc2_int_beg_05_berylia_org lemonldapng_int_beg_05_berylia_org ws1-beg01_int_beg_05_berylia_org ws1-beg02_int_beg_05_berylia_org ws2-beg01_int_beg_05_berylia_org ws2-beg02_int_beg_05_berylia_org ws3-beg01_int_beg_05_berylia_org ws3-beg02_int_beg_05_berylia_org ws3-beg03_int_beg_05_berylia_org ws3-beg04_int_beg_05_berylia_org ws3-beg05_int_beg_05_berylia_org
+# INITIAL DEPLOYMENT: accept + log all unmatched traffic. Promote to log-drop (--terminal log-drop) once rules are stable.
+  - name: beg_int_12-log-accept-ANY
+    action: accept
+    logging: true
+    destination-address: beg_int_12

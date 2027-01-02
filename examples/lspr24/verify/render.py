@@ -43,6 +43,24 @@ def input_filter(doc):
     raise ValueError("no input filter")
 
 
+def zone_files(root):
+    """merge-zones' zone includes, zones/<variant>/includes/<zone>.yml, without
+    a firewall's own policy."""
+    for zpath in sorted(glob.glob(os.path.join(root, "zones", "*", "includes", "*.yml"))):
+        zdoc = yaml.safe_load(open(zpath))
+        if not (zdoc.get("metadata") or {}).get("firewall"):
+            yield os.path.basename(os.path.dirname(os.path.dirname(zpath))), zpath, zdoc
+
+
+def zone_ingress(zdoc):
+    """A zone's ingress filter: the first, on the forward hook (merge-zones)."""
+    return zdoc["filters_include_only"][0]
+
+
+def is_zone_terminal(t, zone):
+    return t["name"] == f"{zone}-log-accept-ANY"
+
+
 def clean(terms, platform):
     """(rendered terms named t<n>, {t<n>: original name})"""
     rendered, names = [], {}
@@ -67,13 +85,11 @@ pol_dir = os.path.join(out, "pol")
 os.makedirs(pol_dir)
 headers = {}
 
-for zpath in sorted(glob.glob(os.path.join(src, "zones", "*", "*.yml"))):
-    variant = os.path.basename(os.path.dirname(zpath))
-    zdoc = yaml.safe_load(open(zpath))
+for variant, zpath, zdoc in zone_files(src):
     zone = zdoc["metadata"]["zone"]
-    _, zterms = input_filter(zdoc)
+    zterms = zone_ingress(zdoc)["terms"]
     zterms = [({"name": "terminal-deny (was log-accept-ANY)", "action": "deny"}
-               if t["name"] == "log-accept-ANY" else t) for t in zterms]
+               if is_zone_terminal(t, zone) else t) for t in zterms]
     zterms, znames = clean(zterms, "nftables")
     for host in zdoc["metadata"]["hosts"]:
         hdoc = yaml.safe_load(open(os.path.join(src, "policies", variant, f"{host}.yml")))

@@ -1,6 +1,6 @@
 """Mutants of LSPR24 (zone, host) pairs for cross-checking exact.py against Batfish.
 
-Writes an LSPR24-shaped tree (zones/<variant>/<zone>.yml, policies/<variant>/
+Writes an LSPR24-shaped tree (zones/<variant>/includes/<zone>.yml, policies/<variant>/
 <host>.yml, def -> the real definitions) in which every zone file holds one
 host and carries one mutation, of the zone or of the host policy. A variant
 holds at most one mutant per zone, so device names stay unique.
@@ -29,17 +29,33 @@ def input_filter(doc):
     raise ValueError
 
 
+def zone_files(root):
+    """merge-zones' zone includes, zones/<variant>/includes/<zone>.yml, without
+    a firewall's own policy."""
+    for zpath in sorted(glob.glob(os.path.join(root, "zones", "*", "includes", "*.yml"))):
+        zdoc = yaml.safe_load(open(zpath))
+        if not (zdoc.get("metadata") or {}).get("firewall"):
+            yield os.path.basename(os.path.dirname(os.path.dirname(zpath))), zpath, zdoc
+
+
+def zone_ingress(zdoc):
+    """A zone's ingress filter: the first, on the forward hook (merge-zones)."""
+    return zdoc["filters_include_only"][0]
+
+
+def is_zone_terminal(t, zone):
+    return t["name"] == f"{zone}-log-accept-ANY"
+
+
 pairs = []
-for zpath in sorted(glob.glob(os.path.join(src, "zones", "*", "*.yml"))):
-    variant = os.path.basename(os.path.dirname(zpath))
-    z = yaml.safe_load(open(zpath))
+for variant, zpath, z in zone_files(src):
     for host in z["metadata"]["hosts"]:
         pairs.append((variant, zpath, host))
 
 
 def accepts(terms):
     return [i for i, t in enumerate(terms)
-            if t.get("action", "accept") == "accept" and t["name"] != "log-accept-ANY"]
+            if t.get("action", "accept") == "accept" and not t["name"].endswith("log-accept-ANY")]
 
 
 def mutate(kind, zf, hf, host):
@@ -95,13 +111,13 @@ while made < n:
         continue
     hdoc = yaml.safe_load(open(os.path.join(src, "policies", variant, f"{host}.yml")))
     kind = KINDS[made % len(KINDS)]
-    what = mutate(kind, input_filter(zdoc), input_filter(hdoc), host)
+    what = mutate(kind, zone_ingress(zdoc), input_filter(hdoc), host)
     if what is None:
         continue
     zdoc["metadata"]["hosts"] = [host]
     mv = f"m{vno:02d}"
     for sub, name, doc in (("zones", zone, zdoc), ("policies", host, hdoc)):
-        d = os.path.join(out, sub, mv)
+        d = os.path.join(out, sub, mv, "includes") if sub == "zones" else os.path.join(out, sub, mv)
         os.makedirs(d, exist_ok=True)
         yaml.safe_dump(doc, open(os.path.join(d, f"{name}.yml"), "w"), sort_keys=False)
     used.add((vno, zone))

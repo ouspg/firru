@@ -1,0 +1,97 @@
+metadata:
+  host: DMZ
+  zone: DMZ
+  hosts:
+  - mail1
+  - ns1
+  - web1
+filters_include_only:
+- header:
+    targets:
+      nftables: mixed forward ACCEPT noverbose
+  terms:
+  - name: DMZ-allow-icmp-any-shared
+    protocol: icmp
+    action: accept
+    destination-address: DMZ_HOSTS
+  - name: DMZ-allow-icmpv6-any-shared
+    protocol: icmpv6
+    action: accept
+    destination-address: DMZ_HOSTS
+  - name: DMZ-allow-tcp-SSH-shared
+    protocol: tcp
+    destination-port: SSH
+    action: accept
+    source-address:
+    - jump1
+    destination-address: DMZ_HOSTS
+  - name: DMZ-mail1-allow-tcp-SMTP
+    protocol: tcp
+    destination-port: SMTP
+    action: accept
+    source-address: ANY
+    destination-address: mail1
+  - name: DMZ-mail1-allow-tcp-POP3
+    protocol: tcp
+    destination-port: POP3
+    action: accept
+    source-address: ANY
+    destination-address: mail1
+  - name: DMZ-mail1-allow-tcp-IMAP
+    protocol: tcp
+    destination-port: IMAP
+    action: accept
+    source-address: ANY
+    destination-address: mail1
+  - name: DMZ-mail1-allow-tcp-IMAPS
+    protocol: tcp
+    destination-port: IMAPS
+    action: accept
+    source-address: ANY
+    destination-address: mail1
+  - name: DMZ-mail1-allow-tcp-POP3S
+    protocol: tcp
+    destination-port: POP3S
+    action: accept
+    source-address: ANY
+    destination-address: mail1
+  - name: DMZ-allow-udp-DHCP-CLIENT-shared
+    protocol: udp
+    destination-port: DHCP-CLIENT
+    action: accept
+    source-address: ANY_V4
+    destination-address: mail1 web1
+  - name: DMZ-ns1-allow-tcp-DNS-TCP
+    protocol: tcp
+    destination-port: DNS-TCP
+    action: accept
+    source-address: ANY
+    destination-address: ns1
+  - name: DMZ-ns1-allow-udp-DNS-UDP
+    protocol: udp
+    destination-port: DNS-UDP
+    action: accept
+    source-address: ANY
+    destination-address: ns1
+  - name: DMZ-web1-allow-tcp-HTTP
+    protocol: tcp
+    destination-port: HTTP
+    action: accept
+    source-address: ANY
+    destination-address: web1
+  - name: DMZ-web1-allow-tcp-HTTPS
+    protocol: tcp
+    destination-port: HTTPS
+    action: accept
+    source-address: ANY
+    destination-address: web1
+# Ghost host catch-all: drops traffic to addresses in DMZ that no host policy covers. Every legitimate host should appear in policies/pol/.
+  - name: DMZ-drop-ghost-hosts
+    action: deny
+    destination-address: DMZ
+    destination-exclude: mail1 ns1 web1
+# SETTLING: drop + log unmatched traffic to catch false positives. Promote to drop (--terminal drop) when the log has been quiet.
+  - name: DMZ-log-drop-ANY
+    action: deny
+    logging: true
+    destination-address: DMZ

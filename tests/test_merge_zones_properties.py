@@ -200,6 +200,9 @@ def term_matches(defs, term, src, dst, proto, port):
     if term.get("destination-port") is not None:
         if not term_covers(defs, term, proto, port):
             return False
+    for field, addr in (("source-exclude", src), ("destination-exclude", dst)):
+        if term.get(field) and addr_match(defs, term[field], addr):
+            return False
     return (addr_match(defs, term.get("source-address"), src)
             and addr_match(defs, term.get("destination-address"), dst))
 

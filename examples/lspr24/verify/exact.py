@@ -45,6 +45,24 @@ def input_filter(doc):
     raise ValueError("no input filter")
 
 
+def zone_files(root):
+    """merge-zones' zone includes, zones/<variant>/includes/<zone>.yml, without
+    a firewall's own policy."""
+    for zpath in sorted(glob.glob(os.path.join(root, "zones", "*", "includes", "*.yml"))):
+        zdoc = yaml.safe_load(open(zpath))
+        if not (zdoc.get("metadata") or {}).get("firewall"):
+            yield os.path.basename(os.path.dirname(os.path.dirname(zpath))), zpath, zdoc
+
+
+def zone_ingress(zdoc):
+    """A zone's ingress filter: the first, on the forward hook (merge-zones)."""
+    return zdoc["filters_include_only"][0]
+
+
+def is_zone_terminal(t, zone):
+    return t["name"] == f"{zone}-log-accept-ANY"
+
+
 def tokens(value):
     if value is None:
         return None
@@ -101,9 +119,12 @@ class Term:
         other_icmp = ICMP[10 - fam]
         self.absent = (self.src == [] or self.dst == []
                        or (self.protos is not None and self.protos <= {other_icmp}))
-        for k in ("source-port", "source-exclude", "destination-exclude"):
-            if t.get(k) is not None:
-                raise NotImplementedError(f"{k} in {self.name}")
+        # An exclude takes addresses out of the term (merge-zones' ghost drop
+        # excludes the zone's own hosts). One naming nothing here excludes nothing.
+        self.src_x = intervals(t.get("source-exclude"), fam) or []
+        self.dst_x = intervals(t.get("destination-exclude"), fam) or []
+        if t.get("source-port") is not None:
+            raise NotImplementedError(f"source-port in {self.name}")
 
     def matches(self, s, d, proto, port):
         if self.absent:
@@ -114,7 +135,8 @@ class Term:
             if port is None or not any(rp == proto and lo <= port <= hi
                                        for rp, lo, hi in self.ports):
                 return False
-        return in_ivs(s, self.src) and in_ivs(d, self.dst)
+        return (in_ivs(s, self.src) and in_ivs(d, self.dst)
+                and not in_ivs(s, self.src_x) and not in_ivs(d, self.dst_x))
 
 
 def verdict(terms, s, d, proto, port, windows=False):
@@ -156,12 +178,13 @@ def check_pair(hterms_raw, zterms_raw, zone_tok, host_tok, fam, windows):
         (int(n.network_address), int(n.broadcast_address))
         for n in map(ipaddress.ip_network, UNROUTABLE[fam])]
     allterms = hterms + zterms
-    srcs = [s for s in witnesses([t.src for t in allterms] + [excluded],
+    srcs = [s for s in witnesses([t.src for t in allterms] + [t.src_x for t in allterms]
+                                 + [excluded],
                                  0, 2 ** BITS[fam] - 1)
             if not in_ivs(s, excluded)]
     dsts = []
     for lo, hi in host_ivs:
-        dsts += witnesses([t.dst for t in allterms], lo, hi)
+        dsts += witnesses([t.dst for t in allterms] + [t.dst_x for t in allterms], lo, hi)
     protos = {"tcp", "udp", ICMP[fam], OTHER_PROTO}
     for t in allterms:
         if not t.absent:
@@ -198,13 +221,11 @@ def check_pair(hterms_raw, zterms_raw, zone_tok, host_tok, fam, windows):
 
 results = []
 order_sensitive = set()
-for zpath in sorted(glob.glob(os.path.join(src_dir, "zones", "*", "*.yml"))):
-    variant = os.path.basename(os.path.dirname(zpath))
-    zdoc = yaml.safe_load(open(zpath))
+for variant, zpath, zdoc in zone_files(src_dir):
     zone = zdoc["metadata"]["zone"]
-    _, zraw = input_filter(zdoc)
+    zraw = zone_ingress(zdoc)["terms"]
     zraw = [({"name": "terminal-deny (was log-accept-ANY)", "action": "deny"}
-             if t["name"] == "log-accept-ANY" else t) for t in zraw
+             if is_zone_terminal(t, zone) else t) for t in zraw
             if "nftables" not in (t.get("platform-exclude") or [])]
     for host in zdoc["metadata"]["hosts"]:
         hdoc = yaml.safe_load(open(os.path.join(src_dir, "policies", variant, f"{host}.yml")))

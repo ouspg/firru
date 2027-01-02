@@ -1,0 +1,313 @@
+table inet filtering_policies {
+    chain CLIENTS-allow-icmp-any-shared {
+        ip daddr { 10.20.3.21/32, 10.20.3.22/32, 10.20.3.23/32 } ip protocol icmp ct state new accept
+    }
+    chain CLIENTS-allow-icmpv6-any-shared {
+        ip6 daddr { 2001:db8:20:3::15/128, 2001:db8:20:3::16/128, 2001:db8:20:3::17/128 } meta l4proto icmpv6 accept
+    }
+    chain CLIENTS-ws1-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.3.21/32 tcp dport 135 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:3::15/128 tcp dport 135 ct state new accept
+    }
+    chain CLIENTS-ws1-allow-tcp-WINDOWS-SMB {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.3.21/32 tcp dport 445 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:3::15/128 tcp dport 445 ct state new accept
+    }
+    chain CLIENTS-ws1-allow-udp-NTP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.3.21/32 udp dport 123 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:3::15/128 udp dport 123 ct state new accept
+    }
+    chain CLIENTS-deny-ext-tcp-NETBIOS-SSN-LEGACY {
+        ip daddr 10.20.3.21/32 tcp dport 139 drop
+        ip6 daddr 2001:db8:20:3::15/128 tcp dport 139 drop
+    }
+    chain CLIENTS-deny-ext-udp-NETBIOS-DGM-LEGACY {
+        ip daddr 10.20.3.21/32 udp dport 138 drop
+        ip6 daddr 2001:db8:20:3::15/128 udp dport 138 drop
+    }
+    chain CLIENTS-deny-ext-udp-NETBIOS-NS-LEGACY {
+        ip daddr 10.20.3.21/32 udp dport 137 drop
+        ip6 daddr 2001:db8:20:3::15/128 udp dport 137 drop
+    }
+    chain CLIENTS-drop-ghost-hosts {
+        ip daddr { 10.20.3.0/28, 10.20.3.16/30, 10.20.3.20/32, 10.20.3.24/29, 10.20.3.32/27, 10.20.3.64/26, 10.20.3.128/25 } drop
+        ip6 daddr { 2001:db8:20:3::/124, 2001:db8:20:3::10/126, 2001:db8:20:3::14/128, 2001:db8:20:3::18/125, 2001:db8:20:3::20/123, 2001:db8:20:3::40/122, 2001:db8:20:3::80/121, 2001:db8:20:3::100/120, 2001:db8:20:3::200/119, 2001:db8:20:3::400/118, 2001:db8:20:3::800/117, 2001:db8:20:3::1000/116, 2001:db8:20:3::2000/115, 2001:db8:20:3::4000/114, 2001:db8:20:3::8000/113, 2001:db8:20:3::1:0/112, 2001:db8:20:3::2:0/111, 2001:db8:20:3::4:0/110, 2001:db8:20:3::8:0/109, 2001:db8:20:3::10:0/108, 2001:db8:20:3::20:0/107, 2001:db8:20:3::40:0/106, 2001:db8:20:3::80:0/105, 2001:db8:20:3::100:0/104, 2001:db8:20:3::200:0/103, 2001:db8:20:3::400:0/102, 2001:db8:20:3::800:0/101, 2001:db8:20:3::1000:0/100, 2001:db8:20:3::2000:0/99, 2001:db8:20:3::4000:0/98, 2001:db8:20:3::8000:0/97, 2001:db8:20:3:0:1::/96, 2001:db8:20:3:0:2::/95, 2001:db8:20:3:0:4::/94, 2001:db8:20:3:0:8::/93, 2001:db8:20:3:0:10::/92, 2001:db8:20:3:0:20::/91, 2001:db8:20:3:0:40::/90, 2001:db8:20:3:0:80::/89, 2001:db8:20:3:0:100::/88, 2001:db8:20:3:0:200::/87, 2001:db8:20:3:0:400::/86, 2001:db8:20:3:0:800::/85, 2001:db8:20:3:0:1000::/84, 2001:db8:20:3:0:2000::/83, 2001:db8:20:3:0:4000::/82, 2001:db8:20:3:0:8000::/81, 2001:db8:20:3:1::/80, 2001:db8:20:3:2::/79, 2001:db8:20:3:4::/78, 2001:db8:20:3:8::/77, 2001:db8:20:3:10::/76, 2001:db8:20:3:20::/75, 2001:db8:20:3:40::/74, 2001:db8:20:3:80::/73, 2001:db8:20:3:100::/72, 2001:db8:20:3:200::/71, 2001:db8:20:3:400::/70, 2001:db8:20:3:800::/69, 2001:db8:20:3:1000::/68, 2001:db8:20:3:2000::/67, 2001:db8:20:3:4000::/66, 2001:db8:20:3:8000::/65 } drop
+    }
+    chain CLIENTS-log-drop-ANY {
+        ip daddr 10.20.3.0/24 log prefix "CLIENTS-log-drop-ANY" drop
+        ip6 daddr 2001:db8:20:3::/64 log prefix "CLIENTS-log-drop-ANY" drop
+    }
+    chain root0 {
+        type filter hook forward priority 0; policy accept;
+        ct state established,related accept
+        jump CLIENTS-allow-icmp-any-shared
+        jump CLIENTS-allow-icmpv6-any-shared
+        jump CLIENTS-ws1-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
+        jump CLIENTS-ws1-allow-tcp-WINDOWS-SMB
+        jump CLIENTS-ws1-allow-udp-NTP
+        jump CLIENTS-deny-ext-tcp-NETBIOS-SSN-LEGACY
+        jump CLIENTS-deny-ext-udp-NETBIOS-DGM-LEGACY
+        jump CLIENTS-deny-ext-udp-NETBIOS-NS-LEGACY
+        jump CLIENTS-drop-ghost-hosts
+        jump CLIENTS-log-drop-ANY
+    }
+    chain DMZ-allow-icmp-any-shared {
+        ip daddr { 10.20.1.10/32, 10.20.1.11/32, 10.20.1.12/32 } ip protocol icmp ct state new accept
+    }
+    chain DMZ-allow-icmpv6-any-shared {
+        ip6 daddr { 2001:db8:20:1::a/128, 2001:db8:20:1::b/128, 2001:db8:20:1::c/128 } meta l4proto icmpv6 accept
+    }
+    chain DMZ-allow-tcp-SSH-shared {
+        ip saddr 10.20.9.10/32 ip daddr { 10.20.1.10/32, 10.20.1.11/32, 10.20.1.12/32 } tcp dport 22 ct state new accept
+        ip6 saddr 2001:db8:20:9::a/128 ip6 daddr { 2001:db8:20:1::a/128, 2001:db8:20:1::b/128, 2001:db8:20:1::c/128 } tcp dport 22 ct state new accept
+    }
+    chain DMZ-mail1-allow-tcp-SMTP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.11/32 tcp dport 25 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::b/128 tcp dport 25 ct state new accept
+    }
+    chain DMZ-mail1-allow-tcp-POP3 {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.11/32 tcp dport 110 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::b/128 tcp dport 110 ct state new accept
+    }
+    chain DMZ-mail1-allow-tcp-IMAP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.11/32 tcp dport 143 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::b/128 tcp dport 143 ct state new accept
+    }
+    chain DMZ-mail1-allow-tcp-IMAPS {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.11/32 tcp dport 993 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::b/128 tcp dport 993 ct state new accept
+    }
+    chain DMZ-mail1-allow-tcp-POP3S {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.11/32 tcp dport 995 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::b/128 tcp dport 995 ct state new accept
+    }
+    chain DMZ-allow-udp-DHCP-CLIENT-shared {
+        ip saddr 0.0.0.0/0 ip daddr { 10.20.1.10/32, 10.20.1.11/32 } udp dport 68 ct state new accept
+    }
+    chain DMZ-ns1-allow-tcp-DNS-TCP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.12/32 tcp dport 53 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::c/128 tcp dport 53 ct state new accept
+    }
+    chain DMZ-ns1-allow-udp-DNS-UDP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.12/32 udp dport 53 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::c/128 udp dport 53 ct state new accept
+    }
+    chain DMZ-web1-allow-tcp-HTTP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.10/32 tcp dport 80 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::a/128 tcp dport 80 ct state new accept
+    }
+    chain DMZ-web1-allow-tcp-HTTPS {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.1.10/32 tcp dport 443 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:1::a/128 tcp dport 443 ct state new accept
+    }
+    chain DMZ-drop-ghost-hosts {
+        ip daddr { 10.20.1.0/29, 10.20.1.8/31, 10.20.1.13/32, 10.20.1.14/31, 10.20.1.16/28, 10.20.1.32/27, 10.20.1.64/26, 10.20.1.128/25 } drop
+        ip6 daddr { 2001:db8:20:1::/125, 2001:db8:20:1::8/127, 2001:db8:20:1::d/128, 2001:db8:20:1::e/127, 2001:db8:20:1::10/124, 2001:db8:20:1::20/123, 2001:db8:20:1::40/122, 2001:db8:20:1::80/121, 2001:db8:20:1::100/120, 2001:db8:20:1::200/119, 2001:db8:20:1::400/118, 2001:db8:20:1::800/117, 2001:db8:20:1::1000/116, 2001:db8:20:1::2000/115, 2001:db8:20:1::4000/114, 2001:db8:20:1::8000/113, 2001:db8:20:1::1:0/112, 2001:db8:20:1::2:0/111, 2001:db8:20:1::4:0/110, 2001:db8:20:1::8:0/109, 2001:db8:20:1::10:0/108, 2001:db8:20:1::20:0/107, 2001:db8:20:1::40:0/106, 2001:db8:20:1::80:0/105, 2001:db8:20:1::100:0/104, 2001:db8:20:1::200:0/103, 2001:db8:20:1::400:0/102, 2001:db8:20:1::800:0/101, 2001:db8:20:1::1000:0/100, 2001:db8:20:1::2000:0/99, 2001:db8:20:1::4000:0/98, 2001:db8:20:1::8000:0/97, 2001:db8:20:1:0:1::/96, 2001:db8:20:1:0:2::/95, 2001:db8:20:1:0:4::/94, 2001:db8:20:1:0:8::/93, 2001:db8:20:1:0:10::/92, 2001:db8:20:1:0:20::/91, 2001:db8:20:1:0:40::/90, 2001:db8:20:1:0:80::/89, 2001:db8:20:1:0:100::/88, 2001:db8:20:1:0:200::/87, 2001:db8:20:1:0:400::/86, 2001:db8:20:1:0:800::/85, 2001:db8:20:1:0:1000::/84, 2001:db8:20:1:0:2000::/83, 2001:db8:20:1:0:4000::/82, 2001:db8:20:1:0:8000::/81, 2001:db8:20:1:1::/80, 2001:db8:20:1:2::/79, 2001:db8:20:1:4::/78, 2001:db8:20:1:8::/77, 2001:db8:20:1:10::/76, 2001:db8:20:1:20::/75, 2001:db8:20:1:40::/74, 2001:db8:20:1:80::/73, 2001:db8:20:1:100::/72, 2001:db8:20:1:200::/71, 2001:db8:20:1:400::/70, 2001:db8:20:1:800::/69, 2001:db8:20:1:1000::/68, 2001:db8:20:1:2000::/67, 2001:db8:20:1:4000::/66, 2001:db8:20:1:8000::/65 } drop
+    }
+    chain DMZ-log-drop-ANY {
+        ip daddr 10.20.1.0/24 log prefix "DMZ-log-drop-ANY" drop
+        ip6 daddr 2001:db8:20:1::/64 log prefix "DMZ-log-drop-ANY" drop
+    }
+    chain root1 {
+        type filter hook forward priority 0; policy accept;
+        ct state established,related accept
+        jump DMZ-allow-icmp-any-shared
+        jump DMZ-allow-icmpv6-any-shared
+        jump DMZ-allow-tcp-SSH-shared
+        jump DMZ-mail1-allow-tcp-SMTP
+        jump DMZ-mail1-allow-tcp-POP3
+        jump DMZ-mail1-allow-tcp-IMAP
+        jump DMZ-mail1-allow-tcp-IMAPS
+        jump DMZ-mail1-allow-tcp-POP3S
+        jump DMZ-allow-udp-DHCP-CLIENT-shared
+        jump DMZ-ns1-allow-tcp-DNS-TCP
+        jump DMZ-ns1-allow-udp-DNS-UDP
+        jump DMZ-web1-allow-tcp-HTTP
+        jump DMZ-web1-allow-tcp-HTTPS
+        jump DMZ-drop-ghost-hosts
+        jump DMZ-log-drop-ANY
+    }
+    chain MGMT-jump1-allow-icmp {
+        ip daddr 10.20.9.10/32 ip protocol icmp ct state new accept
+    }
+    chain MGMT-jump1-allow-icmpv6 {
+        ip6 daddr 2001:db8:20:9::a/128 meta l4proto icmpv6 accept
+    }
+    chain MGMT-jump1-allow-udp-DHCP-CLIENT {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.9.10/32 udp dport 68 ct state new accept
+    }
+    chain MGMT-deny-ext-tcp-SSH {
+        ip daddr 10.20.9.10/32 tcp dport 22 drop
+        ip6 daddr 2001:db8:20:9::a/128 tcp dport 22 drop
+    }
+    chain MGMT-drop-ghost-hosts {
+        ip daddr { 10.20.9.0/29, 10.20.9.8/31, 10.20.9.11/32, 10.20.9.12/30, 10.20.9.16/28, 10.20.9.32/27, 10.20.9.64/26, 10.20.9.128/25 } drop
+        ip6 daddr { 2001:db8:20:9::/125, 2001:db8:20:9::8/127, 2001:db8:20:9::b/128, 2001:db8:20:9::c/126, 2001:db8:20:9::10/124, 2001:db8:20:9::20/123, 2001:db8:20:9::40/122, 2001:db8:20:9::80/121, 2001:db8:20:9::100/120, 2001:db8:20:9::200/119, 2001:db8:20:9::400/118, 2001:db8:20:9::800/117, 2001:db8:20:9::1000/116, 2001:db8:20:9::2000/115, 2001:db8:20:9::4000/114, 2001:db8:20:9::8000/113, 2001:db8:20:9::1:0/112, 2001:db8:20:9::2:0/111, 2001:db8:20:9::4:0/110, 2001:db8:20:9::8:0/109, 2001:db8:20:9::10:0/108, 2001:db8:20:9::20:0/107, 2001:db8:20:9::40:0/106, 2001:db8:20:9::80:0/105, 2001:db8:20:9::100:0/104, 2001:db8:20:9::200:0/103, 2001:db8:20:9::400:0/102, 2001:db8:20:9::800:0/101, 2001:db8:20:9::1000:0/100, 2001:db8:20:9::2000:0/99, 2001:db8:20:9::4000:0/98, 2001:db8:20:9::8000:0/97, 2001:db8:20:9:0:1::/96, 2001:db8:20:9:0:2::/95, 2001:db8:20:9:0:4::/94, 2001:db8:20:9:0:8::/93, 2001:db8:20:9:0:10::/92, 2001:db8:20:9:0:20::/91, 2001:db8:20:9:0:40::/90, 2001:db8:20:9:0:80::/89, 2001:db8:20:9:0:100::/88, 2001:db8:20:9:0:200::/87, 2001:db8:20:9:0:400::/86, 2001:db8:20:9:0:800::/85, 2001:db8:20:9:0:1000::/84, 2001:db8:20:9:0:2000::/83, 2001:db8:20:9:0:4000::/82, 2001:db8:20:9:0:8000::/81, 2001:db8:20:9:1::/80, 2001:db8:20:9:2::/79, 2001:db8:20:9:4::/78, 2001:db8:20:9:8::/77, 2001:db8:20:9:10::/76, 2001:db8:20:9:20::/75, 2001:db8:20:9:40::/74, 2001:db8:20:9:80::/73, 2001:db8:20:9:100::/72, 2001:db8:20:9:200::/71, 2001:db8:20:9:400::/70, 2001:db8:20:9:800::/69, 2001:db8:20:9:1000::/68, 2001:db8:20:9:2000::/67, 2001:db8:20:9:4000::/66, 2001:db8:20:9:8000::/65 } drop
+    }
+    chain MGMT-log-drop-ANY {
+        ip daddr 10.20.9.0/24 log prefix "MGMT-log-drop-ANY" drop
+        ip6 daddr 2001:db8:20:9::/64 log prefix "MGMT-log-drop-ANY" drop
+    }
+    chain root2 {
+        type filter hook forward priority 0; policy accept;
+        ct state established,related accept
+        jump MGMT-jump1-allow-icmp
+        jump MGMT-jump1-allow-icmpv6
+        jump MGMT-jump1-allow-udp-DHCP-CLIENT
+        jump MGMT-deny-ext-tcp-SSH
+        jump MGMT-drop-ghost-hosts
+        jump MGMT-log-drop-ANY
+    }
+    chain SERVERS-allow-icmp-any-shared {
+        ip daddr { 10.20.2.10/32, 10.20.2.11/32, 10.20.2.12/32, 10.20.2.13/32, 10.20.2.14/32 } ip protocol icmp ct state new accept
+    }
+    chain SERVERS-allow-icmpv6-any-shared {
+        ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128, 2001:db8:20:2::c/128, 2001:db8:20:2::d/128, 2001:db8:20:2::e/128 } meta l4proto icmpv6 accept
+    }
+    chain SERVERS-allow-tcp-SSH-shared {
+        ip saddr 10.20.9.10/32 ip daddr { 10.20.2.13/32, 10.20.2.14/32 } tcp dport 22 ct state new accept
+        ip6 saddr 2001:db8:20:9::a/128 ip6 daddr { 2001:db8:20:2::d/128, 2001:db8:20:2::e/128 } tcp dport 22 ct state new accept
+    }
+    chain SERVERS-db1-allow-tcp-POSTGRES {
+        ip saddr 10.20.1.10/32 ip daddr 10.20.2.13/32 tcp dport 5432 ct state new accept
+        ip6 saddr 2001:db8:20:1::a/128 ip6 daddr 2001:db8:20:2::d/128 tcp dport 5432 ct state new accept
+    }
+    chain SERVERS-db1-allow-udp-DHCP-CLIENT {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.13/32 udp dport 68 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-DNS-TCP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 tcp dport 53 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 tcp dport 53 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-KERBEROS-TCP {
+        ip saddr { 10.20.3.21/32, 10.20.3.22/32, 10.20.3.23/32 } ip daddr 10.20.2.10/32 tcp dport 88 ct state new accept
+        ip6 saddr { 2001:db8:20:3::15/128, 2001:db8:20:3::16/128, 2001:db8:20:3::17/128 } ip6 daddr 2001:db8:20:2::a/128 tcp dport 88 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER {
+        ip saddr { 10.20.3.21/32, 10.20.3.22/32, 10.20.3.23/32 } ip daddr 10.20.2.10/32 tcp dport 135 ct state new accept
+        ip6 saddr { 2001:db8:20:3::15/128, 2001:db8:20:3::16/128, 2001:db8:20:3::17/128 } ip6 daddr 2001:db8:20:2::a/128 tcp dport 135 ct state new accept
+    }
+    chain SERVERS-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER-from-ANY-shared {
+        ip saddr 0.0.0.0/0 ip daddr { 10.20.2.11/32, 10.20.2.12/32 } tcp dport 135 ct state new accept
+        ip6 saddr ::/0 ip6 daddr { 2001:db8:20:2::b/128, 2001:db8:20:2::c/128 } tcp dport 135 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-LDAP-TCP {
+        ip saddr { 10.20.3.21/32, 10.20.3.22/32, 10.20.3.23/32 } ip daddr 10.20.2.10/32 tcp dport 389 ct state new accept
+        ip6 saddr { 2001:db8:20:3::15/128, 2001:db8:20:3::16/128, 2001:db8:20:3::17/128 } ip6 daddr 2001:db8:20:2::a/128 tcp dport 389 ct state new accept
+    }
+    chain SERVERS-allow-tcp-WINDOWS-SMB-from-CLIENTS_HOSTS-shared {
+        ip saddr { 10.20.3.21/32, 10.20.3.22/32, 10.20.3.23/32 } ip daddr { 10.20.2.10/32, 10.20.2.11/32 } tcp dport 445 ct state new accept
+        ip6 saddr { 2001:db8:20:3::15/128, 2001:db8:20:3::16/128, 2001:db8:20:3::17/128 } ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128 } tcp dport 445 ct state new accept
+    }
+    chain SERVERS-allow-tcp-WINDOWS-SMB-from-ANY-shared {
+        ip saddr 0.0.0.0/0 ip daddr { 10.20.2.12/32, 10.20.2.14/32 } tcp dport 445 ct state new accept
+        ip6 saddr ::/0 ip6 daddr { 2001:db8:20:2::c/128, 2001:db8:20:2::e/128 } tcp dport 445 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-KERBEROS-KPASSWD-TCP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 tcp dport 464 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 tcp dport 464 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-WINDOWS-RPC-HTTPS {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 tcp dport 593 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 tcp dport 593 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-LDAPS {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 tcp dport 636 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 tcp dport 636 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-LDAP-GC {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 tcp dport 3268 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 tcp dport 3268 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-LDAP-GC-SSL {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 tcp dport 3269 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 tcp dport 3269 ct state new accept
+    }
+    chain SERVERS-allow-tcp-WINRM-HTTP-shared {
+        ip saddr 10.20.9.10/32 ip daddr { 10.20.2.10/32, 10.20.2.11/32, 10.20.2.12/32 } tcp dport 5985 ct state new accept
+        ip6 saddr 2001:db8:20:9::a/128 ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128, 2001:db8:20:2::c/128 } tcp dport 5985 ct state new accept
+    }
+    chain SERVERS-dc1-allow-tcp-WINDOWS-AD-ADWS {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 tcp dport 9389 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 tcp dport 9389 ct state new accept
+    }
+    chain SERVERS-allow-tcp-WINDOWS-WINRM-UNCONFIGURED-shared {
+        ip saddr 0.0.0.0/0 ip daddr { 10.20.2.10/32, 10.20.2.11/32, 10.20.2.12/32 } tcp dport 47001 ct state new accept
+        ip6 saddr ::/0 ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128, 2001:db8:20:2::c/128 } tcp dport 47001 ct state new accept
+    }
+    chain SERVERS-dc1-allow-udp-DNS-UDP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 udp dport 53 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 udp dport 53 ct state new accept
+    }
+    chain SERVERS-dc1-allow-udp-KERBEROS-UDP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 udp dport 88 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 udp dport 88 ct state new accept
+    }
+    chain SERVERS-allow-udp-NTP-shared {
+        ip saddr 0.0.0.0/0 ip daddr { 10.20.2.10/32, 10.20.2.11/32, 10.20.2.12/32 } udp dport 123 ct state new accept
+        ip6 saddr ::/0 ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128, 2001:db8:20:2::c/128 } udp dport 123 ct state new accept
+    }
+    chain SERVERS-dc1-allow-udp-LDAP-UDP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 udp dport 389 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 udp dport 389 ct state new accept
+    }
+    chain SERVERS-dc1-allow-udp-KERBEROS-KPASSWD-UDP {
+        ip saddr 0.0.0.0/0 ip daddr 10.20.2.10/32 udp dport 464 ct state new accept
+        ip6 saddr ::/0 ip6 daddr 2001:db8:20:2::a/128 udp dport 464 ct state new accept
+    }
+    chain SERVERS-deny-ext-tcp-NETBIOS-SSN-LEGACY {
+        ip daddr { 10.20.2.10/32, 10.20.2.11/32, 10.20.2.12/32 } tcp dport 139 drop
+        ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128, 2001:db8:20:2::c/128 } tcp dport 139 drop
+    }
+    chain SERVERS-deny-ext-udp-NETBIOS-DGM-LEGACY {
+        ip daddr { 10.20.2.10/32, 10.20.2.11/32, 10.20.2.12/32 } udp dport 138 drop
+        ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128, 2001:db8:20:2::c/128 } udp dport 138 drop
+    }
+    chain SERVERS-deny-ext-udp-NETBIOS-NS-LEGACY {
+        ip daddr { 10.20.2.10/32, 10.20.2.11/32, 10.20.2.12/32 } udp dport 137 drop
+        ip6 daddr { 2001:db8:20:2::a/128, 2001:db8:20:2::b/128, 2001:db8:20:2::c/128 } udp dport 137 drop
+    }
+    chain SERVERS-drop-ghost-hosts {
+        ip daddr { 10.20.2.0/29, 10.20.2.8/31, 10.20.2.15/32, 10.20.2.16/28, 10.20.2.32/27, 10.20.2.64/26, 10.20.2.128/25 } drop
+        ip6 daddr { 2001:db8:20:2::/125, 2001:db8:20:2::8/127, 2001:db8:20:2::f/128, 2001:db8:20:2::10/124, 2001:db8:20:2::20/123, 2001:db8:20:2::40/122, 2001:db8:20:2::80/121, 2001:db8:20:2::100/120, 2001:db8:20:2::200/119, 2001:db8:20:2::400/118, 2001:db8:20:2::800/117, 2001:db8:20:2::1000/116, 2001:db8:20:2::2000/115, 2001:db8:20:2::4000/114, 2001:db8:20:2::8000/113, 2001:db8:20:2::1:0/112, 2001:db8:20:2::2:0/111, 2001:db8:20:2::4:0/110, 2001:db8:20:2::8:0/109, 2001:db8:20:2::10:0/108, 2001:db8:20:2::20:0/107, 2001:db8:20:2::40:0/106, 2001:db8:20:2::80:0/105, 2001:db8:20:2::100:0/104, 2001:db8:20:2::200:0/103, 2001:db8:20:2::400:0/102, 2001:db8:20:2::800:0/101, 2001:db8:20:2::1000:0/100, 2001:db8:20:2::2000:0/99, 2001:db8:20:2::4000:0/98, 2001:db8:20:2::8000:0/97, 2001:db8:20:2:0:1::/96, 2001:db8:20:2:0:2::/95, 2001:db8:20:2:0:4::/94, 2001:db8:20:2:0:8::/93, 2001:db8:20:2:0:10::/92, 2001:db8:20:2:0:20::/91, 2001:db8:20:2:0:40::/90, 2001:db8:20:2:0:80::/89, 2001:db8:20:2:0:100::/88, 2001:db8:20:2:0:200::/87, 2001:db8:20:2:0:400::/86, 2001:db8:20:2:0:800::/85, 2001:db8:20:2:0:1000::/84, 2001:db8:20:2:0:2000::/83, 2001:db8:20:2:0:4000::/82, 2001:db8:20:2:0:8000::/81, 2001:db8:20:2:1::/80, 2001:db8:20:2:2::/79, 2001:db8:20:2:4::/78, 2001:db8:20:2:8::/77, 2001:db8:20:2:10::/76, 2001:db8:20:2:20::/75, 2001:db8:20:2:40::/74, 2001:db8:20:2:80::/73, 2001:db8:20:2:100::/72, 2001:db8:20:2:200::/71, 2001:db8:20:2:400::/70, 2001:db8:20:2:800::/69, 2001:db8:20:2:1000::/68, 2001:db8:20:2:2000::/67, 2001:db8:20:2:4000::/66, 2001:db8:20:2:8000::/65 } drop
+    }
+    chain SERVERS-log-drop-ANY {
+        ip daddr 10.20.2.0/24 log prefix "SERVERS-log-drop-ANY" drop
+        ip6 daddr 2001:db8:20:2::/64 log prefix "SERVERS-log-drop-ANY" drop
+    }
+    chain root3 {
+        type filter hook forward priority 0; policy accept;
+        ct state established,related accept
+        jump SERVERS-allow-icmp-any-shared
+        jump SERVERS-allow-icmpv6-any-shared
+        jump SERVERS-allow-tcp-SSH-shared
+        jump SERVERS-db1-allow-tcp-POSTGRES
+        jump SERVERS-db1-allow-udp-DHCP-CLIENT
+        jump SERVERS-dc1-allow-tcp-DNS-TCP
+        jump SERVERS-dc1-allow-tcp-KERBEROS-TCP
+        jump SERVERS-dc1-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
+        jump SERVERS-allow-tcp-WINDOWS-RPC-ENDPOINT-MAPPER-from-ANY-shared
+        jump SERVERS-dc1-allow-tcp-LDAP-TCP
+        jump SERVERS-allow-tcp-WINDOWS-SMB-from-CLIENTS_HOSTS-shared
+        jump SERVERS-allow-tcp-WINDOWS-SMB-from-ANY-shared
+        jump SERVERS-dc1-allow-tcp-KERBEROS-KPASSWD-TCP
+        jump SERVERS-dc1-allow-tcp-WINDOWS-RPC-HTTPS
+        jump SERVERS-dc1-allow-tcp-LDAPS
+        jump SERVERS-dc1-allow-tcp-LDAP-GC
+        jump SERVERS-dc1-allow-tcp-LDAP-GC-SSL
+        jump SERVERS-allow-tcp-WINRM-HTTP-shared
+        jump SERVERS-dc1-allow-tcp-WINDOWS-AD-ADWS
+        jump SERVERS-allow-tcp-WINDOWS-WINRM-UNCONFIGURED-shared
+        jump SERVERS-dc1-allow-udp-DNS-UDP
+        jump SERVERS-dc1-allow-udp-KERBEROS-UDP
+        jump SERVERS-allow-udp-NTP-shared
+        jump SERVERS-dc1-allow-udp-LDAP-UDP
+        jump SERVERS-dc1-allow-udp-KERBEROS-KPASSWD-UDP
+        jump SERVERS-deny-ext-tcp-NETBIOS-SSN-LEGACY
+        jump SERVERS-deny-ext-udp-NETBIOS-DGM-LEGACY
+        jump SERVERS-deny-ext-udp-NETBIOS-NS-LEGACY
+        jump SERVERS-drop-ghost-hosts
+        jump SERVERS-log-drop-ANY
+    }
+}
+

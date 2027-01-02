@@ -1,7 +1,8 @@
 # Verifying the zone merge
 
-`firru merge-zones` turns per-host policies into one policy per zone for the
-central firewall. These scripts check, for every zone and every host in it,
+`firru merge-zones` turns per-host policies into transit policy for the
+central firewall, one include file per zone (`zones/<variant>/includes/`).
+These scripts check each zone's ingress filter, for every zone and every host in it,
 that the two layers agree on traffic from outside the zone:
 
 - **completeness**: whatever the host policy admits, the zone policy admits,
@@ -11,9 +12,10 @@ that the two layers agree on traffic from outside the zone:
 
 Traffic from inside the zone never crosses the central firewall, and loopback,
 link-local and multicast sources never cross any, so they are outside both.
-The committed zones end in `log-accept-ANY` (the first stage of the
+The committed zones end in `<zone>-log-accept-ANY` (the first stage of the
 progression), which admits everything; the checks read that terminal as a
-deny, which is what `--terminal drop` emits.
+deny, which is what `--terminal drop` emits. The ghost-host drop excludes the
+zone's own hosts, so traffic to a host reaches that terminal either way.
 
 Everything reads the committed `policies/` and `zones/`, so none of it needs
 the dataset download.
