@@ -124,7 +124,7 @@ filters:
         destination-address: siem-server
         action: accept
 # [auto] 4 hits: BAF_INT_GT (2a07:1182:5:11::250, 10.5.11.250) [1 unanswered]
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address: BAF_INT_GT

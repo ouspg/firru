@@ -115,7 +115,7 @@ filters:
         destination-address: siem-server
         action: accept
 # [auto] 150 hits: gas-hmi_beg_05_berylia_org (10.5.17.111)
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address: gas-hmi_beg_05_berylia_org

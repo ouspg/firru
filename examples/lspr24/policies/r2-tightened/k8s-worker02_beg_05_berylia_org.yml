@@ -154,7 +154,7 @@ filters:
         destination-address: k8s-control-plane_beg_05_berylia_org
         action: accept
 # [auto] 1560 hits: k8s-control-plane_beg_05_berylia_org (100.97.5.30)
-      - name: allow-egress-tcp-K8S-CONTROLLER-MAN
+      - name: allow-egress-tcp-K8S-CONTROLLER-MANAGER
         protocol: tcp
         destination-port: K8S-CONTROLLER-MANAGER
         destination-address: k8s-control-plane_beg_05_berylia_org
@@ -198,7 +198,7 @@ filters:
         destination-address: siem-server
         action: accept
 # [auto] 214 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 165 hits: k8s-worker04_beg_05_berylia_org (2a07:1182:5:20::34)
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address:

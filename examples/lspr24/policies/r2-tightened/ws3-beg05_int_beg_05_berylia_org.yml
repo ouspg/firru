@@ -133,7 +133,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 32 hits: BEG_INT_12_GT (10.5.12.250, 2a07:1182:5:12::250) [21 unanswered]
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address: BEG_INT_12_GT

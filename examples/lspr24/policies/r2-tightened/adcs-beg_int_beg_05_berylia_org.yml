@@ -200,7 +200,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 907 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2) | 19 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3)
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address:
@@ -208,7 +208,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 903 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2) | 17 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3)
-      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOI
+      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
         protocol: tcp
         destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
         destination-address:

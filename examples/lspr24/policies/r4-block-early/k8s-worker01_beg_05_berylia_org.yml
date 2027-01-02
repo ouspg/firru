@@ -152,7 +152,7 @@ filters:
         destination-address: siem-server
         action: accept
 # [auto] 174 hits: k8s-worker03_beg_05_berylia_org (100.97.5.33) | 138 hits: k8s-worker02_beg_05_berylia_org (2a07:1182:5:20::32)
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address:

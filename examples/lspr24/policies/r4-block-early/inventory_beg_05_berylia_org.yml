@@ -89,7 +89,7 @@ filters:
         destination-address: siem-server
         action: accept
 # [auto] 1 hits: MGMT_HOSTS (100.97.5.62) [never answered]
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address: MGMT_HOSTS

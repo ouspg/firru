@@ -292,12 +292,12 @@ filters:
         destination-address: dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 2021 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) | 24 hits: ws2-beg05_int_beg_05_berylia_org (2a07:1182:5:12::2a) | 21 hits: ws2-beg03_int_beg_05_berylia_org (2a07:1182:5:12::28) | 20 hits: ws2-beg04_int_beg_05_berylia_org (2a07:1182:5:12::29) | 14 hits: ws2-beg02_int_beg_05_berylia_org (2a07:1182:5:12::27) | 11 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18) | 11 hits: ws2-beg01_int_beg_05_berylia_org (2a07:1182:5:12::26) | 3 hits: mail_beg_05_berylia_org (100.97.5.5)
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         action: accept
 # [auto] 9 hits: adcs-beg_int_beg_05_berylia_org (2a07:1182:5:12::18)
-      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOI
+      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
         protocol: tcp
         destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
         destination-address: adcs-beg_int_beg_05_berylia_org
@@ -315,7 +315,7 @@ filters:
         destination-address: beg_int_12
         action: accept
 # [auto] 63 hits: dc2_int_beg_05_berylia_org (10.5.12.3, 2a07:1182:5:12::3) [55 unanswered] | 56 hits: ws2-beg01_int_beg_05_berylia_org (2a07:1182:5:12::26, 10.5.12.26) [4 unanswered] | 34 hits: ws2-beg04_int_beg_05_berylia_org (2a07:1182:5:12::29) | 26 hits: ws2-beg05_int_beg_05_berylia_org (2a07:1182:5:12::2a) | 21 hits: ws2-beg03_int_beg_05_berylia_org (2a07:1182:5:12::28) | 13 hits: ws2-beg02_int_beg_05_berylia_org (2a07:1182:5:12::27) | 2 hits: ws1-beg01_int_beg_05_berylia_org (10.5.12.21) [never answered] | 2 hits: ws1-beg04_int_beg_05_berylia_org (10.5.12.24) [never answered] | 1 hits: ws1-beg02_int_beg_05_berylia_org (10.5.12.22) [never answered]
-      - name: allow-egress-udp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-udp-WINDOWS-RPC-DYNAMIC
         protocol: udp
         destination-port: WINDOWS-RPC-DYNAMIC
         action: accept

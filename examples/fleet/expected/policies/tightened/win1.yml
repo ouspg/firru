@@ -130,7 +130,7 @@ filters:
         destination-address: dc1
         action: accept
 # [auto] 3 hits: dc1 (192.168.150.194)
-      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOI
+      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
         protocol: tcp
         destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
         destination-address: dc1

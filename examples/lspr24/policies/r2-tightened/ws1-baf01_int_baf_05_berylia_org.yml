@@ -229,7 +229,7 @@ filters:
         destination-address: siem-server
         action: accept
 # [auto] 369 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2) | 20 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3) | 1 hits: BAF_INT_GT (2a07:1182:5:11::250)
-      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMIC
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address:
@@ -238,7 +238,7 @@ filters:
           - dc2_int_baf_05_berylia_org
         action: accept
 # [auto] 19 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2) | 18 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3)
-      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOI
+      - name: allow-egress-tcp-WINDOWS-RPC-ENDPOINT-MAPPER
         protocol: tcp
         destination-port: WINDOWS-RPC-ENDPOINT-MAPPER
         destination-address:
