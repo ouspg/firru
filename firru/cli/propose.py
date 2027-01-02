@@ -46,7 +46,9 @@ from firru.cli.address_summarizer import (_default_asn_db, summarize,
 from firru.comments import TAG_AUTO, detached, tagged, set_term_comment, kept_comments_by_term
 from firru.site_profile import declared_sources, load_profile, scored_ports
 from firru.flows import Hits
-from firru.policy import DIR_IN, DIR_OUT, filter_directions, read_yaml
+from firru.policy import (
+    DIR_IN, DIR_OUT, EGRESS_PREFIX, filter_directions, read_yaml, warn_shared_names,
+)
 
 # ---------------------------------------------------------------------------
 # YAML setup
@@ -1043,9 +1045,9 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
 
     # Loopback + ICMP are always present regardless of observed flows
     for name, extra in [
-        ("allow-loopback", {"source-address": "LOOPBACK"}),
-        ("allow-icmp",     {"protocol": "icmp"}),
-        ("allow-icmpv6",   {"protocol": "icmpv6"}),
+        (f"{EGRESS_PREFIX}-loopback", {"source-address": "LOOPBACK"}),
+        (f"{EGRESS_PREFIX}-icmp",     {"protocol": "icmp"}),
+        (f"{EGRESS_PREFIX}-icmpv6",   {"protocol": "icmpv6"}),
     ]:
         t = CommentedMap()
         t["name"]   = name
@@ -1056,7 +1058,7 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
     if not egress_flows:
         t = CommentedMap()
         t.yaml_set_start_comment(tagged(TAG_AUTO, "no egress flows observed — placeholder kept"))
-        t["name"]   = "allow-ANY"
+        t["name"]   = f"{EGRESS_PREFIX}-ANY"
         t["action"] = "accept"
         terms.append(t)
         return terms
@@ -1075,9 +1077,9 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
         token_list, _ = best_tokens(annotations, annotator.group_members)
 
         term_name = (
-            f"allow-{proto}-{svc}"
+            f"{EGRESS_PREFIX}-{proto}-{svc}"
             if len(svc) < 18
-            else f"allow-{proto}-{svc[:18]}"
+            else f"{EGRESS_PREFIX}-{proto}-{svc[:18]}"
         )
         t = CommentedMap()
         notes = [comment]
@@ -1126,7 +1128,7 @@ def build_egress_terms(egress_flows, annotator, defs, dns_store=None, asn_db=Non
         note += (f"; unnamed ports only this allows: {listed}{more} -- name them "
                  f"(firru edit-services add) to get terms")
     fallback.yaml_set_start_comment(tagged(TAG_AUTO, note))
-    fallback["name"]   = "allow-ANY"
+    fallback["name"]   = f"{EGRESS_PREFIX}-ANY"
     fallback["action"] = "accept"
     terms.append(fallback)
 
@@ -1625,6 +1627,7 @@ Each line ends in its reason, so a posture is a grep:
       )
       with open(out_policy, "w") as f:
           yaml_handler.dump(policy, f)
+      warn_shared_names(out_policy, policy)
       print(f"Written: {out_policy}  "
             f"({all_n_changed} changed, {len(all_unused)} log-drop "
             f"candidate{'' if len(all_unused) == 1 else 's'})", file=sys.stderr)

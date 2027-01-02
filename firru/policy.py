@@ -9,6 +9,7 @@ scored port folded into a group token still resolves to the same surface
 (docs/comment-contract.md, "Term identity").
 """
 
+import sys
 from functools import lru_cache
 
 import yaml
@@ -230,6 +231,13 @@ _GENERATOR_DEFAULT = {
 }
 
 
+#: How a generated egress term's name starts. aerleon's nftables makes a chain
+#: of each term, named after it, and puts every filter of a family in one table.
+#: Two filters with a term `allow-udp-NTP` are then one chain holding both rules,
+#: jumped to from both hooks: the egress accept admits inbound traffic.
+EGRESS_PREFIX = "allow-egress"
+
+
 def _targets(filt):
     return (filt.get("header") or {}).get("targets") or {}
 
@@ -246,6 +254,33 @@ def _target_words(filt):
 def target_names(filt):
     """The generators a filter targets, for reporting one we could not read."""
     return sorted(str(g) for g in _targets(filt))
+
+
+def shared_term_names(doc):
+    """Term names two nftables filters of one table both use, sorted: each pair
+    compiles to a single chain that applies both terms at both hooks."""
+    owner, shared = {}, set()
+    for i, filt in enumerate((doc or {}).get("filters") or []):
+        options = _targets(filt).get("nftables")
+        if options is None:
+            continue
+        # The family is the table: `inet` and `inet6` rules never meet `mixed` ones.
+        words = _words(options)
+        family = next((f for f in ("inet", "inet6") if f in words), "mixed")
+        for term in filt.get("terms") or []:
+            if owner.setdefault((family, term.get("name")), i) != i:
+                shared.add(str(term.get("name")))
+    return sorted(shared)
+
+
+def warn_shared_names(path, doc):
+    """Say on stderr which names a policy about to be used shares."""
+    shared = shared_term_names(doc)
+    if shared:
+        print(f"Warning: {path}: {', '.join(shared)}: used in more than one filter. "
+              f"nftables makes one chain of each name, so the rules of both apply in "
+              f"both directions. Rename the egress terms ({EGRESS_PREFIX}-...)",
+              file=sys.stderr)
 
 
 def filter_directions(filt):
