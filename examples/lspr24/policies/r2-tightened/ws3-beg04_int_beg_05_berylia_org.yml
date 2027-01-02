@@ -77,24 +77,24 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 61 hits: dc1_int_beg_05_berylia_org (10.5.12.2) [never answered] | 53 hits: dc2_int_beg_05_berylia_org (10.5.12.3) [never answered]
-      - name: allow-icmp-ICMP
+      - name: allow-egress-icmp-ICMP
         protocol: icmp
         destination-address:
           - dc1_int_beg_05_berylia_org
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 106 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2) | 87 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3) [1 unanswered] | 47 hits: BEG_INT_12_GT (2a07:1182:5:12::250) | 8 hits: beg_int_12 (2a07:1182:5:12::1) [never answered]
-      - name: allow-icmpv6-ICMPV6
+      - name: allow-egress-icmpv6-ICMPV6
         protocol: icmpv6
         destination-address:
           - BEG_INT_12_GT
@@ -103,7 +103,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 43 hits: dc2_int_beg_05_berylia_org (10.5.12.3, 2a07:1182:5:12::3) | 4 hits: dc1_int_beg_05_berylia_org (2a07:1182:5:12::2)
-      - name: allow-tcp-DNS-TCP
+      - name: allow-egress-tcp-DNS-TCP
         protocol: tcp
         destination-port: DNS-TCP
         destination-address:
@@ -111,7 +111,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 21 hits: dc1_int_beg_05_berylia_org (10.5.12.2) | 21 hits: dc2_int_beg_05_berylia_org (10.5.12.3)
-      - name: allow-tcp-KERBEROS-TCP
+      - name: allow-egress-tcp-KERBEROS-TCP
         protocol: tcp
         destination-port: KERBEROS-TCP
         destination-address:
@@ -119,7 +119,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 10 hits: dc2_int_beg_05_berylia_org (10.5.12.3) | 7 hits: dc1_int_beg_05_berylia_org (10.5.12.2)
-      - name: allow-tcp-LDAP-GC
+      - name: allow-egress-tcp-LDAP-GC
         protocol: tcp
         destination-port: LDAP-GC
         destination-address:
@@ -127,7 +127,7 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 26 hits: dc2_int_beg_05_berylia_org (10.5.12.3) | 20 hits: dc1_int_beg_05_berylia_org (10.5.12.2)
-      - name: allow-tcp-LDAP-TCP
+      - name: allow-egress-tcp-LDAP-TCP
         protocol: tcp
         destination-port: LDAP-TCP
         destination-address:
@@ -135,13 +135,13 @@ filters:
           - dc2_int_beg_05_berylia_org
         action: accept
 # [auto] 16 hits: BEG_INT_12_GT (2a07:1182:5:12::250, 10.5.12.250) [4 unanswered]
-      - name: allow-tcp-WINDOWS-RPC-DYNAMI
+      - name: allow-egress-tcp-WINDOWS-RPC-DYNAMI
         protocol: tcp
         destination-port: WINDOWS-RPC-DYNAMIC
         destination-address: BEG_INT_12_GT
         action: accept
 # [auto] 7161 hits: dc1_int_beg_05_berylia_org (10.5.12.2, 2a07:1182:5:12::2) | 6618 hits: dc2_int_beg_05_berylia_org (2a07:1182:5:12::3, 10.5.12.3) [14 unanswered]
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         destination-address:
@@ -150,10 +150,10 @@ filters:
         action: accept
 # [auto] 87 hits: EXTERNAL (185.194.53.27, 193.40.133.134, 212.7.1.132, 193.40.0.5 and 3 more) [never answered]
 # [auto] ANY covers 7 unresolved dst: 7 addresses in 6 blocks, widest /16: 193.40.0.0/16 (3 dst, 35 hits), 212.7.1.128/29 (2 dst, 25 hits), 185.194.53.27/32 (19 hits), 2620:2d:4000:1::40/128 (8 hits) -- 7 addresses spread over 6 groups, largest 2: too scattered to name, so ANY stays
-      - name: allow-udp-NTP
+      - name: allow-egress-udp-NTP
         protocol: udp
         destination-port: NTP
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready; unnamed ports only this allows: tcp/33776 (1 hits, 1 dst), tcp/35780 (1 hits, 1 dst), tcp/36380 (1 hits, 1 dst), tcp/37016 (1 hits, 1 dst), tcp/37208 (1 hits, 1 dst), tcp/38558 (1 hits, 1 dst), tcp/38760 (1 hits, 1 dst), tcp/38884 (1 hits, 1 dst) and 11 more -- name them (firru edit-services add) to get terms
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

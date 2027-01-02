@@ -97,58 +97,58 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 286 hits: bgp_20 (2a07:1182:5:f20::1) | 239 hits: baf_105 (fe80::250:56ff:fe89:f32f)
-      - name: allow-icmpv6-ICMPV6
+      - name: allow-egress-icmpv6-ICMPV6
         protocol: icmpv6
         destination-address:
           - baf_105
           - bgp_20
         action: accept
 # [auto] 4405 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1514
+      - name: allow-egress-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
         destination-address: siem-server
         action: accept
 # [auto] 881 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1515
+      - name: allow-egress-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
         destination-address: siem-server
         action: accept
 # [auto] 390 hits: bgp_20 (10.5.20.35)
-      - name: allow-tcp-TCP_4532
+      - name: allow-egress-tcp-TCP_4532
         protocol: tcp
         destination-port: TCP_4532
         destination-address: bgp_20
         action: accept
 # [auto] 389 hits: bgp_20 (10.5.20.35)
-      - name: allow-tcp-TCP_4533
+      - name: allow-egress-tcp-TCP_4533
         protocol: tcp
         destination-port: TCP_4533
         destination-address: bgp_20
         action: accept
 # [auto] 72751 hits: EXTERNAL (100.95.95.4, 2a07:1181:95:95::4) [never answered]
 # [auto] ANY covers 2 unresolved dst: 2 addresses in 2 blocks, widest /32: 100.95.95.4/32 (39052 hits), 2a07:1181:95:95::4/128 (33699 hits) -- 1 of 2 sit in one group, so a named group would cover most of this
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         action: accept
 # [auto] 351 hits: EXTERNAL (193.40.133.134, 193.40.134.137, 2001:1b28:1:5::132, 2001:1b28:1:5::131 and 5 more) [never answered]
 # [auto] ANY covers 9 unresolved dst: 9 addresses in 8 blocks, widest /5: 2000::/5 (3 dst, 195 hits), 193.40.0.0/16 (3 dst, 153 hits), 185.0.0.0/8 (2 dst, 2 hits), 212.7.1.132/32 (1 hit) -- 9 addresses spread over 8 groups, largest 2: too scattered to name, so ANY stays
-      - name: allow-udp-NTP
+      - name: allow-egress-udp-NTP
         protocol: udp
         destination-port: NTP
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

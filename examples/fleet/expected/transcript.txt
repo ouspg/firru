@@ -59,14 +59,14 @@ mon1:
   postures: review-then-deploy takes `observed` only; block-early also takes `unexercised` and drops zero-evidence listeners (no data == can deny, log-drop as the net). CONTRADICTED and widenings are never runnable.
 win1:
   added (8) — new relations, safe to apply:
-    + allow-tcp-KERBEROS-TCP   out tcp/88             dest dc1
-    + allow-tcp-LDAP-TCP       out tcp/389            dest dc1
-    + allow-tcp-WINDOWS-RPC-ENDPOI out tcp/135            dest dc1
-    + allow-tcp-WINDOWS-SMB    out tcp/445            dest dc1
-    + allow-udp-DNS-UDP        out udp/53             dest dc1
-    + allow-udp-KERBEROS-UDP   out udp/88             dest dc1
-    + allow-udp-LDAP-UDP       out udp/389            dest dc1
-    + allow-udp-NTP            out udp/123            dest dc1
+    + allow-egress-tcp-KERBEROS-TCP out tcp/88             dest dc1
+    + allow-egress-tcp-LDAP-TCP out tcp/389            dest dc1
+    + allow-egress-tcp-WINDOWS-RPC-ENDPOI out tcp/135            dest dc1
+    + allow-egress-tcp-WINDOWS-SMB out tcp/445            dest dc1
+    + allow-egress-udp-DNS-UDP out udp/53             dest dc1
+    + allow-egress-udp-KERBEROS-UDP out udp/88             dest dc1
+    + allow-egress-udp-LDAP-UDP out udp/389            dest dc1
+    + allow-egress-udp-NTP     out udp/123            dest dc1
   narrowed (1) — fewer peers, safe to apply:
     > allow-tcp-SSH            tcp/22                 source ANY -> ADMIN  observed (16 flows)
   address family (1) — coverage changed:
@@ -305,14 +305,14 @@ mon1:
     # allow-tcp-MUNIN          tcp/4949               v4+v6 -> v4
 win1:
   added (8) — new relations, safe to apply:
-    + allow-tcp-KERBEROS-TCP   out tcp/88             dest dc1
-    + allow-tcp-LDAP-TCP       out tcp/389            dest dc1
-    + allow-tcp-WINDOWS-RPC-ENDPOI out tcp/135            dest dc1
-    + allow-tcp-WINDOWS-SMB    out tcp/445            dest dc1
-    + allow-udp-DNS-UDP        out udp/53             dest dc1
-    + allow-udp-KERBEROS-UDP   out udp/88             dest dc1
-    + allow-udp-LDAP-UDP       out udp/389            dest dc1
-    + allow-udp-NTP            out udp/123            dest dc1
+    + allow-egress-tcp-KERBEROS-TCP out tcp/88             dest dc1
+    + allow-egress-tcp-LDAP-TCP out tcp/389            dest dc1
+    + allow-egress-tcp-WINDOWS-RPC-ENDPOI out tcp/135            dest dc1
+    + allow-egress-tcp-WINDOWS-SMB out tcp/445            dest dc1
+    + allow-egress-udp-DNS-UDP out udp/53             dest dc1
+    + allow-egress-udp-KERBEROS-UDP out udp/88             dest dc1
+    + allow-egress-udp-LDAP-UDP out udp/389            dest dc1
+    + allow-egress-udp-NTP     out udp/123            dest dc1
 dc1:
   narrowed (9) — fewer peers, safe to apply:
     > allow-tcp-KERBEROS-TCP   tcp/88                 source ANY -> [ADMIN, win1]

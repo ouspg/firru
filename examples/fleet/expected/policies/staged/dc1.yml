@@ -164,11 +164,11 @@ filters:
       targets:
         windows_advfirewall: out mixed
     terms:
-      - name: allow-icmp
+      - name: allow-egress-icmp
         protocol: icmp
         action: accept
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         protocol: icmpv6
         action: accept
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

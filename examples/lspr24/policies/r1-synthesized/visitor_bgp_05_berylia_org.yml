@@ -53,14 +53,14 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         source-address: LOOPBACK
         action: accept
-      - name: allow-icmp
+      - name: allow-egress-icmp
         protocol: icmp
         action: accept
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         protocol: icmpv6
         action: accept
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

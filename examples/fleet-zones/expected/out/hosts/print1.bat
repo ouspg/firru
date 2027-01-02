@@ -21,6 +21,6 @@ netsh advfirewall firewall add rule name=i_allow-udp-LLMNR enable=yes interfacet
 : $Date:$
 : $Revision:$
 : mixed
-netsh advfirewall firewall add rule name=o_allow-icmp enable=yes interfacetype=any dir=out localip=any remoteip=any protocol=icmpv4 action=allow
-netsh advfirewall firewall add rule name=o_allow-icmpv6 enable=yes interfacetype=any dir=out localip=any remoteip=any protocol=icmpv6 action=allow
-netsh advfirewall firewall add rule name=o_allow-ANY enable=yes interfacetype=any dir=out localip=any remoteip=any protocol=any action=allow
+netsh advfirewall firewall add rule name=o_allow-egress-icmp enable=yes interfacetype=any dir=out localip=any remoteip=any protocol=icmpv4 action=allow
+netsh advfirewall firewall add rule name=o_allow-egress-icmpv6 enable=yes interfacetype=any dir=out localip=any remoteip=any protocol=icmpv6 action=allow
+netsh advfirewall firewall add rule name=o_allow-egress-ANY enable=yes interfacetype=any dir=out localip=any remoteip=any protocol=any action=allow

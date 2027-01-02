@@ -59,64 +59,64 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 345 hits: fw1-baf_5_berylia_org (2a07:1182:5:15::1) [never answered] | 284 hits: BAF_15_GT (2a07:1182:5:15::250)
-      - name: allow-icmpv6-ICMPV6
+      - name: allow-egress-icmpv6-ICMPV6
         protocol: icmpv6
         destination-address:
           - fw1-baf
           - BAF_15_GT
         action: accept
 # [auto] 233494 hits: baf_15 (10.5.15.31)
-      - name: allow-tcp-CEPH-OSD
+      - name: allow-egress-tcp-CEPH-OSD
         protocol: tcp
         destination-port: CEPH-OSD
         destination-address: baf_15
         action: accept
 # [auto] 2203 hits: map-ads_baf_05_berylia_org (10.5.15.34)
-      - name: allow-tcp-HTTP-ALT
+      - name: allow-egress-tcp-HTTP-ALT
         protocol: tcp
         destination-port: HTTP-ALT
         destination-address: map-ads_baf_05_berylia_org
         action: accept
 # [auto] 283 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1514
+      - name: allow-egress-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
         destination-address: siem-server
         action: accept
 # [auto] 56 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1515
+      - name: allow-egress-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
         destination-address: siem-server
         action: accept
 # [auto] 5984 hits: EXTERNAL (100.95.95.4, 2a07:1181:95:95::4, 192.5.5.241, 192.36.148.17 and 20 more) [never answered]
 # [auto] ANY covers 24 unresolved dst: 24 addresses in 24 blocks, widest /4: 100.95.95.4/32 (2960 hits), 2a07:1181:95:95::4/128 (2958 hits), 2001::/20 (11 dst, 36 hits), 192.0.0.0/4 (11 dst, 30 hits) -- one group per address, so no summary narrows it and ANY stays
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         action: accept
 # [auto] 183 hits: EXTERNAL (193.40.134.137, 193.40.133.134, 2a04:6f00:4::141, 2a10:1fc0:1::34f9:5fcf) [never answered]
 # [auto] ANY covers 4 unresolved dst: 4 addresses in 4 blocks, widest /32: 193.40.134.137/32 (48 hits), 193.40.133.134/32 (45 hits), 2a04:6f00:4::141/128 (45 hits), 2a10:1fc0:1::34f9:5fcf/128 (45 hits) -- one group per address, so no summary narrows it and ANY stays
-      - name: allow-udp-NTP
+      - name: allow-egress-udp-NTP
         protocol: udp
         destination-port: NTP
         action: accept
 # [auto] 389 hits: baf_15 (10.5.15.31) [never answered]
-      - name: allow-udp-UDP_5000
+      - name: allow-egress-udp-UDP_5000
         protocol: udp
         destination-port: UDP_5000
         destination-address: baf_15
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready; unnamed ports only this allows: udp/6000 (10 hits, 1 dst) -- name them (firru edit-services add) to get terms
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept

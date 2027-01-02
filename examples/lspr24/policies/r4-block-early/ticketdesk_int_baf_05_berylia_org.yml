@@ -59,43 +59,43 @@ filters:
       targets:
         nftables: mixed output noverbose
     terms:
-      - name: allow-loopback
+      - name: allow-egress-loopback
         action: accept
         source-address: LOOPBACK
-      - name: allow-icmp
+      - name: allow-egress-icmp
         action: accept
         protocol: icmp
-      - name: allow-icmpv6
+      - name: allow-egress-icmpv6
         action: accept
         protocol: icmpv6
 # [auto] 285 hits: dc2_int_baf_05_berylia_org (10.5.11.3) [never answered] | 243 hits: dc1_int_baf_05_berylia_org (10.5.11.2) [never answered]
-      - name: allow-icmp-ICMP
+      - name: allow-egress-icmp-ICMP
         protocol: icmp
         destination-address:
           - dc1_int_baf_05_berylia_org
           - dc2_int_baf_05_berylia_org
         action: accept
 # [auto] 517 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3, fe80::d993:d951:b0d2:6709) [1 unanswered] | 367 hits: dc1_int_baf_05_berylia_org (2a07:1182:5:11::2)
-      - name: allow-icmpv6-ICMPV6
+      - name: allow-egress-icmpv6-ICMPV6
         protocol: icmpv6
         destination-address:
           - dc1_int_baf_05_berylia_org
           - dc2_int_baf_05_berylia_org
         action: accept
 # [auto] 283 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1514
+      - name: allow-egress-tcp-TCP_1514
         protocol: tcp
         destination-port: TCP_1514
         destination-address: siem-server
         action: accept
 # [auto] 56 hits: siem-server (100.100.108.30) [never answered]
-      - name: allow-tcp-TCP_1515
+      - name: allow-egress-tcp-TCP_1515
         protocol: tcp
         destination-port: TCP_1515
         destination-address: siem-server
         action: accept
 # [auto] 7441 hits: dc2_int_baf_05_berylia_org (2a07:1182:5:11::3, 10.5.11.3) [1 unanswered] | 6680 hits: dc1_int_baf_05_berylia_org (10.5.11.2, 2a07:1182:5:11::2)
-      - name: allow-udp-DNS-UDP
+      - name: allow-egress-udp-DNS-UDP
         protocol: udp
         destination-port: DNS-UDP
         destination-address:
@@ -103,5 +103,5 @@ filters:
           - dc2_int_baf_05_berylia_org
         action: accept
 # [auto] review terms above, then replace with deny-ANY when ready
-      - name: allow-ANY
+      - name: allow-egress-ANY
         action: accept
